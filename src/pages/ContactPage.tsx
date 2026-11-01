@@ -77,7 +77,7 @@ export const ContactPage: React.FC = () => {
                 <div>
                   <strong className="text-[#262626] block">Phone & Hotline:</strong>
                   <a href="tel:+918126716179" className="text-[#650018] font-bold text-base hover:underline">
-                    +91 8126716179 / 8126716179
+                    +91 8126716179
                   </a>
                   <p className="text-[11px] text-[#6B7280]">Available 24 hours for active travelers</p>
                 </div>
@@ -103,8 +103,8 @@ export const ContactPage: React.FC = () => {
                 <Mail className="w-5 h-5 text-[#650018] shrink-0 mt-0.5" />
                 <div>
                   <strong className="text-[#262626] block">Email Correspondence:</strong>
-                  <a href="mailto:contact@nivasaindiajourney.com" className="text-[#262626] hover:underline">
-                    contact@nivasaindiajourney.com
+                  <a href="mailto:booking@nivasaindiajourney.com" className="text-[#262626] hover:underline">
+                    booking@nivasaindiajourney.com
                   </a>
                   <p className="text-[11px] text-[#6B7280]">Detailed proposals sent within 12 hours</p>
                 </div>
