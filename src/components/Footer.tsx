@@ -31,7 +31,7 @@ export const Footer: React.FC = () => {
               <div className="flex items-center gap-2.5 text-white/90">
                 <Mail className="w-4 h-4 text-[#DFCA95] shrink-0" />
                 <span>Email: </span>
-                <a href="mailto:contact@nivasaindiajourney.com" className="hover:underline">
+                <a href="mailto:booking@nivasaindiajourney.com" className="hover:underline">
                   booking@nivasaindiajourney.com
                 </a>
               </div>
