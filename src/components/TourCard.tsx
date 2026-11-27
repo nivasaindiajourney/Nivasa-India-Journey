@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Clock, MapPin, Check, ArrowRight, Sparkles, Shield, Car, Hotel, Utensils, Compass, Camera, ZoomIn } from 'lucide-react';
 import { TourPackage } from '../data/types';
 import { ImageLightboxModal, LightboxImage } from './ImageLightboxModal';
+import { priceLabel } from '../lib/price';
 
 interface TourCardProps {
   tour: TourPackage;
@@ -135,6 +136,7 @@ export const TourCard: React.FC<TourCardProps> = ({ tour, onEnquire }) => {
                   activeImageIndex === idx ? 'border-[#C6A15B] scale-110' : 'border-transparent opacity-60 hover:opacity-100'
                 }`}
                 title={`Preview photo ${idx + 1}`}
+                aria-label={`Show photo ${idx + 1} of ${tour.title}`}
               >
                 <img loading="lazy" decoding="async" src={img} alt="" className="w-full h-full object-cover" />
               </button>
@@ -261,7 +263,7 @@ export const TourCard: React.FC<TourCardProps> = ({ tour, onEnquire }) => {
               Private Custom Tour
             </span>
             <div className="text-sm font-bold text-[#650018] flex items-center gap-1">
-              <span>Quote on Request</span>
+              <span>{priceLabel(tour.startingPrice)}</span>
             </div>
             <span className="text-[10px] text-emerald-700 font-medium block">
               ✓ No hidden fees · Flexible dates

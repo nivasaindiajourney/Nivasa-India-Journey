@@ -94,7 +94,7 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({ isOpen, onClose, ini
         {/* Content body */}
         <div className="p-6 overflow-y-auto">
           {submitted ? (
-            <div className="text-center py-6 space-y-4">
+            <div role="status" className="text-center py-6 space-y-4">
               <div className="w-14 h-14 bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center mx-auto border border-emerald-200">
                 <CheckCircle className="w-8 h-8" />
               </div>
@@ -155,8 +155,8 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({ isOpen, onClose, ini
 
               {/* Package name indicator */}
               <div>
-                <label className="block font-medium text-[#262626] mb-1">Tour Package / Destination</label>
-                <input
+                <label htmlFor="enquiry-tour-package-destination" className="block font-medium text-[#262626] mb-1">Tour Package / Destination</label>
+                <input id="enquiry-tour-package-destination"
                   type="text"
                   value={destination}
                   onChange={(e) => setDestination(e.target.value)}
@@ -167,8 +167,8 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({ isOpen, onClose, ini
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-medium text-[#262626] mb-1">Your Full Name *</label>
-                  <input
+                  <label htmlFor="enquiry-your-full-name" className="block font-medium text-[#262626] mb-1">Your Full Name *</label>
+                  <input id="enquiry-your-full-name" autoComplete="name"
                     type="text"
                     placeholder="e.g. Rahul Sharma or Emma Watson"
                     value={fullName}
@@ -178,8 +178,8 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({ isOpen, onClose, ini
                   />
                 </div>
                 <div>
-                  <label className="block font-medium text-[#262626] mb-1">Phone / WhatsApp *</label>
-                  <input
+                  <label htmlFor="enquiry-phone-whatsapp" className="block font-medium text-[#262626] mb-1">Phone / WhatsApp *</label>
+                  <input id="enquiry-phone-whatsapp" autoComplete="tel"
                     type="tel"
                     placeholder="+91 9876543210"
                     value={phone}
@@ -192,8 +192,8 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({ isOpen, onClose, ini
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-medium text-[#262626] mb-1">Email Address</label>
-                  <input
+                  <label htmlFor="enquiry-email-address" className="block font-medium text-[#262626] mb-1">Email Address</label>
+                  <input id="enquiry-email-address" autoComplete="email"
                     type="email"
                     placeholder="name@example.com"
                     value={email}
@@ -202,8 +202,8 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({ isOpen, onClose, ini
                   />
                 </div>
                 <div>
-                  <label className="block font-medium text-[#262626] mb-1">Preferred Travel Date / Month</label>
-                  <input
+                  <label htmlFor="enquiry-preferred-travel-date-month" className="block font-medium text-[#262626] mb-1">Preferred Travel Date / Month</label>
+                  <input id="enquiry-preferred-travel-date-month"
                     type="text"
                     placeholder="e.g. November 2026 or Next Week"
                     value={travelDate}
@@ -215,8 +215,8 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({ isOpen, onClose, ini
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-medium text-[#262626] mb-1">Number of Travellers</label>
-                  <select
+                  <label htmlFor="enquiry-number-of-travellers" className="block font-medium text-[#262626] mb-1">Number of Travellers</label>
+                  <select id="enquiry-number-of-travellers"
                     value={travellers}
                     onChange={(e) => setTravellers(e.target.value)}
                     className="w-full px-3 py-2 border border-[#E8E1DA] rounded-md focus:border-[#650018] bg-white"
@@ -229,8 +229,8 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({ isOpen, onClose, ini
                   </select>
                 </div>
                 <div>
-                  <label className="block font-medium text-[#262626] mb-1">Hotel Category</label>
-                  <select
+                  <label htmlFor="enquiry-hotel-category" className="block font-medium text-[#262626] mb-1">Hotel Category</label>
+                  <select id="enquiry-hotel-category"
                     value={hotelCategory}
                     onChange={(e) => setHotelCategory(e.target.value)}
                     className="w-full px-3 py-2 border border-[#E8E1DA] rounded-md focus:border-[#650018] bg-white"
@@ -244,8 +244,8 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({ isOpen, onClose, ini
               </div>
 
               <div>
-                <label className="block font-medium text-[#262626] mb-1">Special Preferences / Requests</label>
-                <textarea
+                <label htmlFor="enquiry-special-preferences-requests" className="block font-medium text-[#262626] mb-1">Special Preferences / Requests</label>
+                <textarea id="enquiry-special-preferences-requests"
                   rows={3}
                   placeholder="e.g. Taj Mahal sunrise, specific dietary needs, pickup from Delhi airport..."
                   value={message}

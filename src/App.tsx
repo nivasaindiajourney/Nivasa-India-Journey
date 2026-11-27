@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate, useNavigate } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { MobileQuickBar } from './components/MobileQuickBar';
@@ -40,7 +40,7 @@ export default function App() {
   };
 
   return (
-    <Router>
+    <>
       <RouteSEO />
       <div className="min-h-screen flex flex-col bg-[#FAF7F2] text-[#262626] font-sans antialiased selection:bg-[#650018] selection:text-white pb-14 md:pb-0">
         {/* Responsive Header */}
@@ -140,32 +140,7 @@ export default function App() {
               path="/tour-packages/:slug"
               element={<PackageDetailPage onOpenEnquiry={handleOpenEnquiry} />}
             />
-            <Route
-              path="/rajasthan-tour-packages"
-              element={<PackageDetailPage onOpenEnquiry={handleOpenEnquiry} />}
-            />
-            <Route
-              path="/jaipur-tour-packages"
-              element={<PackageDetailPage onOpenEnquiry={handleOpenEnquiry} />}
-            />
-            <Route
-              path="/jaisalmer-tour-packages"
-              element={<PackageDetailPage onOpenEnquiry={handleOpenEnquiry} />}
-            />
-            <Route
-              path="/ranthambore-tour-packages"
-              element={<PackageDetailPage onOpenEnquiry={handleOpenEnquiry} />}
-            />
-            <Route
-              path="/golden-triangle-tour-with-udaipur"
-              element={<PackageDetailPage onOpenEnquiry={handleOpenEnquiry} />}
-            />
-            <Route
-              path="/same-day-agra-tour-from-delhi"
-              element={<PackageDetailPage onOpenEnquiry={handleOpenEnquiry} />}
-            />
-
-            {/* Retired URLs that never matched a package: redirect to the closest real page */}
+            {/* Retired and alias URLs: redirect to the canonical page (real 301s come from vercel.json) */}
             {Object.entries(REDIRECTS).map(([from, to]) => (
               <Route key={from} path={from} element={<Navigate to={to} replace />} />
             ))}
@@ -259,6 +234,6 @@ export default function App() {
           }}
         />
       </div>
-    </Router>
+    </>
   );
 }

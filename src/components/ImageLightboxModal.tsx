@@ -173,6 +173,7 @@ export const ImageLightboxModal: React.FC<ImageLightboxModalProps> = ({
                     : 'border-white/20 opacity-50 hover:opacity-100 hover:border-white/60'
                 }`}
                 title={`View ${img.title}`}
+                aria-label={`View ${img.title}`}
               >
                 <img
                   src={img.url}

@@ -28,6 +28,8 @@ import {
 import { getPackageBySlug, TOUR_PACKAGES } from '../data/packages';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { ImageLightboxModal, LightboxImage } from '../components/ImageLightboxModal';
+import { HeroVideo } from '../components/HeroVideo';
+import { priceLabel } from '../lib/price';
 
 interface PackageDetailPageProps {
   onOpenEnquiry: (packageName: string) => void;
@@ -157,10 +159,22 @@ export const PackageDetailPage: React.FC<PackageDetailPageProps> = ({ onOpenEnqu
         ]}
       />
 
+      {/* Title first, so the H1, duration and route are above the fold on every screen */}
+      <header className="space-y-2">
+        <div className="flex flex-wrap items-center gap-2 text-xs text-[#6B7280]">
+          <span className="text-[#650018] font-semibold">{tour.categoryLabel}</span>
+          <span aria-hidden="true">·</span>
+          <span>{tour.duration}</span>
+          <span aria-hidden="true">·</span>
+          <span>{tour.destination}</span>
+        </div>
+        <h1 className="font-serif text-2xl sm:text-4xl font-bold text-[#262626] leading-tight">{tour.title}</h1>
+      </header>
+
       {/* 2. MAKEMYTRIP-STYLE TOP MEDIA SHOWCASE (Video + Photo Collage) */}
       <section className="bg-white rounded-2xl border border-[#E8E1DA] p-3 sm:p-4 shadow-sm space-y-4 overflow-hidden">
         {/* Media Grid: 1 Large Hero Tile + 4 Secondary Monument Thumbnails */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 h-[380px] sm:h-[460px]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 h-[300px] sm:h-[460px]">
           {/* Main Hero Tile (Left 8 Cols) */}
           <div
             className={`lg:col-span-8 relative rounded-xl overflow-hidden bg-black group h-full ${
@@ -173,16 +187,7 @@ export const PackageDetailPage: React.FC<PackageDetailPageProps> = ({ onOpenEnqu
             }}
           >
             {mediaMode === 'video' ? (
-              <video
-                autoPlay
-                loop
-                muted
-                playsInline
-                poster={tour.featuredImage}
-                className="w-full h-full object-cover"
-              >
-                <source src="/videos/hero_heritage.mp4" type="video/mp4" />
-              </video>
+              <HeroVideo poster={tour.featuredImage} className="w-full h-full object-cover" />
             ) : (
               <img
                 src={allMediaImages[selectedPhotoIndex]?.url || tour.featuredImage}
@@ -202,7 +207,7 @@ export const PackageDetailPage: React.FC<PackageDetailPageProps> = ({ onOpenEnqu
               <div className="flex items-center gap-2">
                 <span className="bg-[#650018] text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-md shadow-sm flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5 text-[#DFCA95]" />
-                  <span>★ 4.9/5 MMT Verified Tour</span>
+                  <span>Private Chauffeur Tour</span>
                 </span>
                 <span className="hidden sm:inline-flex bg-black/60 backdrop-blur-md text-white text-xs px-2.5 py-1 rounded-md border border-white/20">
                   Customizable
@@ -374,18 +379,7 @@ export const PackageDetailPage: React.FC<PackageDetailPageProps> = ({ onOpenEnqu
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left Column: Title, Metadata, Summary */}
         <div className="lg:col-span-8 space-y-4">
-          {/* Metadata: Unboxed text with · separators */}
-          <div className="flex items-center gap-2 text-xs text-[#6B7280]">
-            <span className="text-[#650018] font-semibold">{tour.categoryLabel}</span>
-            <span aria-hidden="true">·</span>
-            <span>{tour.duration}</span>
-            <span aria-hidden="true">·</span>
-            <span>{tour.destination}</span>
-          </div>
-
-          <h1 className="font-serif text-2xl sm:text-4xl font-bold text-[#262626] leading-tight">
-            {tour.title}
-          </h1>
+          <h2 className="font-serif text-xl font-bold text-[#262626]">Tour Overview</h2>
 
           <p className="text-sm text-[#262626] leading-relaxed">
             {tour.overview}
@@ -403,11 +397,11 @@ export const PackageDetailPage: React.FC<PackageDetailPageProps> = ({ onOpenEnqu
             <span className="text-xs text-[#6B7280] block">Private Journey</span>
             <div className="flex items-baseline gap-2">
               <span className="font-serif text-xl sm:text-2xl font-bold text-[#650018]">
-                Quote on Request
+                {priceLabel(tour.startingPrice, ' per person')}
               </span>
             </div>
             <p className="text-[11px] text-[#6B7280] mt-1 leading-snug">
-              Bespoke quote tailored to your travel dates, party size & preferred stays
+              {tour.priceNote || 'Bespoke quote tailored to your travel dates, party size & preferred stays'}
             </p>
           </div>
 
@@ -446,6 +440,12 @@ export const PackageDetailPage: React.FC<PackageDetailPageProps> = ({ onOpenEnqu
             <p className="flex items-center gap-1.5">
               <ShieldCheck className="w-3.5 h-3.5 text-[#C6A15B]" />
               <span>Direct Booking with Local Tour Specialists</span>
+            </p>
+            <p className="flex items-center gap-1.5">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#C6A15B]" />
+              <Link to="/cancellation-policy" className="underline hover:text-[#650018] py-1">
+                Read our cancellation &amp; refund policy
+              </Link>
             </p>
           </div>
         </div>
@@ -775,7 +775,7 @@ export const PackageDetailPage: React.FC<PackageDetailPageProps> = ({ onOpenEnqu
                   <p className="text-xs text-[#6B7280] line-clamp-2">{pkg.overview}</p>
                 </div>
                 <div className="pt-3 border-t border-[#E8E1DA] flex items-center justify-between">
-                  <span className="text-xs font-semibold text-[#650018]">Quote on Request</span>
+                  <span className="text-xs font-semibold text-[#650018]">{priceLabel(pkg.startingPrice)}</span>
                   <Link
                     to={`/tour-packages/${pkg.slug}`}
                     className="text-xs text-[#650018] font-semibold hover:underline flex items-center gap-1"

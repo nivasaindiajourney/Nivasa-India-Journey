@@ -20,6 +20,7 @@ import {
 import { getOfferBySlug, ALL_OFFERS } from '../data/offers';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { ImageLightboxModal, LightboxImage } from '../components/ImageLightboxModal';
+import { priceLabel } from '../lib/price';
 
 interface OfferDetailPageProps {
   onOpenEnquiry: (context: string) => void;
@@ -215,7 +216,7 @@ export const OfferDetailPage: React.FC<OfferDetailPageProps> = ({ onOpenEnquiry 
               <div>
                 <span className="text-[11px] text-[#6B7280] block font-medium">Private Custom Package</span>
                 <span className="font-serif text-2xl font-bold text-[#650018]">
-                  Quote on Request
+                  {priceLabel(offer.offerPrice)}
                 </span>
                 <span className="text-[11px] text-emerald-700 font-medium block mt-0.5">
                   ✓ Tailored to your party size, dates & vehicle choice
@@ -376,7 +377,7 @@ export const OfferDetailPage: React.FC<OfferDetailPageProps> = ({ onOpenEnquiry 
                   <p className="text-xs text-[#6B7280] line-clamp-2">{rel.route}</p>
                 </div>
                 <div className="pt-3 border-t border-[#E8E1DA] mt-3 flex items-center justify-between text-xs">
-                  <span className="text-[#650018] font-bold">Quote on Request</span>
+                  <span className="text-[#650018] font-bold">{priceLabel(rel.offerPrice)}</span>
                   <span className="text-[#650018] font-semibold group-hover:underline flex items-center gap-1">
                     <span>View Offer</span>
                     <ArrowRight className="w-3 h-3" />

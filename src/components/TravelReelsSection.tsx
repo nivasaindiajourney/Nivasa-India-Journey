@@ -73,7 +73,7 @@ const REELS_DATA: ReelItem[] = [
     video: '/videos/delhi_tour.mp4',
     audioTrack: 'Old Delhi Street Vibes & Bells',
     description: 'Weaving through the sensory kaleidoscope of Khari Baoli spice market, historical silver havelis, and the colossal red walls of Jama Masjid.',
-    relatedPackageSlug: 'delhi-tour-packages'
+    relatedPackageSlug: 'old-new-delhi-private-city-tour'
   },
   {
     id: 'reel-6',

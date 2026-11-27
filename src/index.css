@@ -30,3 +30,13 @@ html {
 h1, h2, h3, .font-display {
   font-family: var(--font-serif);
 }
+
+/* Enlarges the touch area of small inline links (top bar, footer) to ~44px without changing layout. */
+.tap-target {
+  position: relative;
+}
+.tap-target::after {
+  content: '';
+  position: absolute;
+  inset: -14px -8px;
+}

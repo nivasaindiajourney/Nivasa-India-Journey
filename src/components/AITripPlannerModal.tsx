@@ -72,7 +72,7 @@ export const AITripPlannerModal: React.FC<AITripPlannerModalProps> = ({
           recommendedRoute = 'Delhi (1N) → Agra (1N) → Jaipur (2N) → Varanasi (3N)';
           summaryText = 'From royal palaces to the eternal spiritual ghats and evening Ganga Aarti in Varanasi.';
         } else {
-          matchedPackage = TOUR_PACKAGES.find(p => p.slug === 'rajasthan-tour-packages') || TOUR_PACKAGES[0];
+          matchedPackage = TOUR_PACKAGES.find(p => p.slug === 'royal-rajasthan-heritage-tour') || TOUR_PACKAGES[0];
           recommendationTitle = '8-Day Royal Rajasthan Heritage & Palaces Tour';
           recommendedRoute = 'Jaipur (2N) → Pushkar → Jodhpur (2N) → Ranakpur → Udaipur (3N)';
           summaryText = 'The grand tour of royal Rajputana across Jaipur, Jodhpur, and Udaipur with private chauffeur.';

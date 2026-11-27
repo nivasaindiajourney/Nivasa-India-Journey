@@ -1,6 +1,7 @@
 import { BlogPost } from './types';
+import { BLOG_POSTS_2027 } from './blogs2027';
 
-export const BLOG_POSTS: BlogPost[] = [
+const BASE_POSTS: BlogPost[] = [
   {
     slug: 'golden-triangle-tour-complete-guide',
     title: 'The Golden Triangle of India: Complete Travel Guide (Delhi, Agra & Jaipur)',
@@ -113,6 +114,9 @@ Security at the Taj Mahal is managed by the Central Industrial Security Force (C
     `
   }
 ];
+
+// Newest first
+export const BLOG_POSTS: BlogPost[] = [...BLOG_POSTS_2027, ...BASE_POSTS];
 
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {
   return BLOG_POSTS.find(b => b.slug === slug);

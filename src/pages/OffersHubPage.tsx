@@ -4,6 +4,7 @@ import { Clock, Check, ArrowRight } from 'lucide-react';
 import { RAJASTHAN_OFFERS, GOLDEN_TRIANGLE_OFFERS } from '../data/offers';
 import { TourOffer } from '../data/types';
 import { Breadcrumb } from '../components/Breadcrumb';
+import { priceLabel } from '../lib/price';
 
 interface OffersHubPageProps {
   onOpenEnquiry: (context: string) => void;
@@ -79,7 +80,7 @@ const OfferCardItem: React.FC<{
         <div>
           <span className="text-[10px] text-[#6B7280] block font-medium">Private Journey</span>
           <span className="font-serif font-bold text-[#650018] text-sm">
-            Quote on Request
+            {priceLabel(offer.offerPrice)}
           </span>
         </div>
 

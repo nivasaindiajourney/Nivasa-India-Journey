@@ -17,9 +17,10 @@ import {
   SlidersHorizontal,
   ChevronRight
 } from 'lucide-react';
-import { TOUR_PACKAGES } from '../data/packages';
+import { TOUR_PACKAGES, isInCategory } from '../data/packages';
 import { TourCard } from '../components/TourCard';
 import { Breadcrumb } from '../components/Breadcrumb';
+import { HeroVideo } from '../components/HeroVideo';
 
 interface TourListingPageProps {
   categoryFilter?: 'rajasthan' | 'golden-triangle' | 'agra-taj' | 'delhi' | 'same-day';
@@ -122,7 +123,7 @@ export const TourListingPage: React.FC<TourListingPageProps> = ({
   const filteredTours = useMemo(() => {
     return TOUR_PACKAGES.filter(pkg => {
       // Category filter (from URL route)
-      if (categoryFilter && pkg.category !== categoryFilter) return false;
+      if (categoryFilter && !isInCategory(pkg, categoryFilter)) return false;
 
       // Filter by duration
       if (selectedDuration === '1') {
@@ -191,16 +192,7 @@ export const TourListingPage: React.FC<TourListingPageProps> = ({
         {/* Background Video or Photo Gallery */}
         <div className="absolute inset-0 z-0">
           {mediaMode === 'video' ? (
-            <video
-              autoPlay
-              loop
-              muted
-              playsInline
-              poster="/images/taj_mahal_hero.jpg"
-              className="w-full h-full object-cover opacity-70"
-            >
-              <source src="/videos/hero_heritage.mp4" type="video/mp4" />
-            </video>
+            <HeroVideo poster="/images/taj_mahal_hero.jpg" className="w-full h-full object-cover opacity-70" />
           ) : (
             <img
               src={SCENIC_HERO_PHOTOS[activePhotoIdx].url}

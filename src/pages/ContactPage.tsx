@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Phone, Mail, MapPin, MessageCircle, Clock, ShieldCheck, CheckCircle } from 'lucide-react';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { submitEnquiry } from '../lib/submitEnquiry';
+import { BUSINESS, SITE_EMAIL, formattedAddress, hasAddress } from '../seo/siteConfig';
 
 export const ContactPage: React.FC = () => {
   const [name, setName] = useState('');
@@ -103,8 +104,8 @@ export const ContactPage: React.FC = () => {
                 <Mail className="w-5 h-5 text-[#650018] shrink-0 mt-0.5" />
                 <div>
                   <strong className="text-[#262626] block">Email Correspondence:</strong>
-                  <a href="mailto:booking@nivasaindiajourney.com" className="text-[#262626] hover:underline">
-                    booking@nivasaindiajourney.com
+                  <a href={`mailto:${SITE_EMAIL}`} className="text-[#262626] hover:underline">
+                    {SITE_EMAIL}
                   </a>
                   <p className="text-[11px] text-[#6B7280]">Detailed proposals sent within 12 hours</p>
                 </div>
@@ -121,8 +122,20 @@ export const ContactPage: React.FC = () => {
               <div className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-[#650018] shrink-0 mt-0.5" />
                 <div>
-                  <strong className="text-[#262626] block">Operating Bases:</strong>
-                  <p className="text-[#6B7280]">Central Hubs: New Delhi NCR & Jaipur (Rajasthan), India</p>
+                  <strong className="text-[#262626] block">{hasAddress() ? 'Office Address:' : 'Operating Bases:'}</strong>
+                  <p className="text-[#6B7280]">
+                    {hasAddress() ? formattedAddress() : `${BUSINESS.operatingBases} (Rajasthan), India`}
+                  </p>
+                  {BUSINESS.googleMapsUrl && (
+                    <a
+                      href={BUSINESS.googleMapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-block py-2 text-[#650018] font-semibold underline"
+                    >
+                      Get directions on Google Maps
+                    </a>
+                  )}
                 </div>
               </div>
             </div>
@@ -144,7 +157,7 @@ export const ContactPage: React.FC = () => {
           </p>
 
           {isSubmitted ? (
-            <div className="py-10 text-center space-y-4 bg-[#FAF7F2] rounded-lg border border-[#E8E1DA] p-6">
+            <div role="status" className="py-10 text-center space-y-4 bg-[#FAF7F2] rounded-lg border border-[#E8E1DA] p-6">
               <CheckCircle className="w-12 h-12 text-emerald-600 mx-auto" />
               <h3 className="font-serif text-xl font-bold text-[#650018]">Enquiry Successfully Sent!</h3>
               <p className="text-xs text-[#262626] max-w-sm mx-auto leading-relaxed">
@@ -185,8 +198,8 @@ export const ContactPage: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block font-medium text-[#262626] mb-1">Your Full Name *</label>
-                  <input
+                  <label htmlFor="contact-your-full-name" className="block font-medium text-[#262626] mb-1">Your Full Name *</label>
+                  <input id="contact-your-full-name" autoComplete="name"
                     type="text"
                     required
                     placeholder="e.g. Vikramaditya Rathore"
@@ -197,8 +210,8 @@ export const ContactPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block font-medium text-[#262626] mb-1">Phone / WhatsApp Number *</label>
-                  <input
+                  <label htmlFor="contact-phone-whatsapp-number" className="block font-medium text-[#262626] mb-1">Phone / WhatsApp Number *</label>
+                  <input id="contact-phone-whatsapp-number" autoComplete="tel"
                     type="tel"
                     required
                     placeholder="+91 8126716179"
@@ -211,8 +224,8 @@ export const ContactPage: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block font-medium text-[#262626] mb-1">Email Address</label>
-                  <input
+                  <label htmlFor="contact-email-address" className="block font-medium text-[#262626] mb-1">Email Address</label>
+                  <input id="contact-email-address" autoComplete="email"
                     type="email"
                     placeholder="email@example.com"
                     value={email}
@@ -222,8 +235,8 @@ export const ContactPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block font-medium text-[#262626] mb-1">Tour of Interest</label>
-                  <select
+                  <label htmlFor="contact-tour-of-interest" className="block font-medium text-[#262626] mb-1">Tour of Interest</label>
+                  <select id="contact-tour-of-interest"
                     value={destination}
                     onChange={(e) => setDestination(e.target.value)}
                     className="w-full px-3 py-2 border border-[#E8E1DA] rounded focus:border-[#650018] bg-white text-xs"
@@ -239,8 +252,8 @@ export const ContactPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block font-medium text-[#262626] mb-1">Trip Details & Questions</label>
-                <textarea
+                <label htmlFor="contact-trip-details-questions" className="block font-medium text-[#262626] mb-1">Trip Details & Questions</label>
+                <textarea id="contact-trip-details-questions"
                   rows={4}
                   placeholder="Tell us about your estimated travel dates, number of guests, preferred hotel style, or specific places you want to include..."
                   value={message}

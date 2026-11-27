@@ -6,12 +6,13 @@
   "scripts": {
     "dev": "concurrently -k -n web,mail -c cyan,magenta \"npm:dev:web\" \"npm:dev:server\"",
     "dev:web": "vite --port=3000 --host=0.0.0.0",
-    "build": "vite build && tsx scripts/postbuild.ts",
+    "build": "vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && tsx scripts/postbuild.ts",
     "preview": "vite preview",
     "clean": "rm -rf dist",
     "lint": "tsc --noEmit",
     "dev:server": "tsx watch server.ts",
-    "start": "tsx server.ts"
+    "start": "tsx server.ts",
+    "indexnow": "tsx scripts/indexnow.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

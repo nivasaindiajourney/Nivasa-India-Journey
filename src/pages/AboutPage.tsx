@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ShieldCheck, Award, Users, HeartHandshake, Phone, MessageCircle } from 'lucide-react';
 import { Breadcrumb } from '../components/Breadcrumb';
+import { SITE_EMAIL } from '../seo/siteConfig';
 
 interface AboutPageProps {
   onOpenEnquiry: () => void;
@@ -76,7 +77,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenEnquiry }) => {
         <div className="pt-4 border-t border-[#E8E1DA] flex flex-wrap items-center gap-4 text-xs font-medium">
           <span>Phone / WhatsApp: <a href="tel:+918126716179" className="text-[#650018] font-bold underline">8126716179</a></span>
           <span>·</span>
-          <span>Email: <a href="mailto:contact@nivasaindiajourney.com" className="hover:underline">contact@nivasaindiajourney.com</a></span>
+          <span>Email: <a href={`mailto:${SITE_EMAIL}`} className="hover:underline">{SITE_EMAIL}</a></span>
         </div>
       </section>
 

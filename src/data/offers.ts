@@ -1,6 +1,7 @@
 import { TourOffer } from './types';
+import { OFFERS_2027 } from './offers2027';
 
-export const RAJASTHAN_OFFERS: TourOffer[] = [
+const BASE_RAJASTHAN_OFFERS: TourOffer[] = [
   {
     id: 'off-raj-01',
     slug: 'royal-rajasthan-8d-offer',
@@ -18,7 +19,7 @@ export const RAJASTHAN_OFFERS: TourOffer[] = [
       '/images/day6_udaipur_lake_pichola.jpg',
       '/images/day3_pushkar_ghats.jpg'
     ],
-    relatedPackageSlug: 'rajasthan-tour-packages',
+    relatedPackageSlug: 'royal-rajasthan-heritage-tour',
     overview: 'Experience Rajasthan’s timeless majesty across terracotta palaces, blue alleyways, sacred lake ghats, and romantic waterside havelis. Includes private air-conditioned car, chauffeur, verified stays, and sunset cruise.',
     highlights: [
       'Private air-conditioned Sedan/SUV throughout with dedicated chauffeur',
@@ -109,7 +110,7 @@ export const RAJASTHAN_OFFERS: TourOffer[] = [
   }
 ];
 
-export const GOLDEN_TRIANGLE_OFFERS: TourOffer[] = [
+const BASE_GOLDEN_TRIANGLE_OFFERS: TourOffer[] = [
   {
     id: 'off-gt-01',
     slug: 'golden-triangle-5d-offer',
@@ -127,7 +128,7 @@ export const GOLDEN_TRIANGLE_OFFERS: TourOffer[] = [
       '/images/delhi_qutub_minar.jpg',
       '/images/agra_fort.jpg'
     ],
-    relatedPackageSlug: 'golden-triangle-tour-5-days',
+    relatedPackageSlug: 'golden-triangle-tour',
     overview: 'India’s premier cultural circuit connecting Old Delhi’s bazaar history, Agra’s ethereal Taj Mahal at dawn, and Jaipur’s royal terracotta palaces.',
     highlights: [
       'Sunrise view at the Taj Mahal with licensed guide',
@@ -216,6 +217,16 @@ export const GOLDEN_TRIANGLE_OFFERS: TourOffer[] = [
       'Clear advance confirmation required'
     ]
   }
+];
+
+// 2027 seasonal offers are listed first on the offer pages
+export const RAJASTHAN_OFFERS: TourOffer[] = [
+  ...OFFERS_2027.filter(o => o.category === 'rajasthan'),
+  ...BASE_RAJASTHAN_OFFERS
+];
+export const GOLDEN_TRIANGLE_OFFERS: TourOffer[] = [
+  ...OFFERS_2027.filter(o => o.category === 'golden-triangle'),
+  ...BASE_GOLDEN_TRIANGLE_OFFERS
 ];
 
 export const ALL_OFFERS: TourOffer[] = [...RAJASTHAN_OFFERS, ...GOLDEN_TRIANGLE_OFFERS];

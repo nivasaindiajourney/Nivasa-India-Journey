@@ -4,7 +4,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
   // --- RAJASTHAN TOURS ---
   {
     id: 'raj-01',
-    slug: 'rajasthan-tour-packages',
+    slug: 'royal-rajasthan-heritage-tour',
     title: 'Royal Rajasthan Heritage & Palaces Tour',
     category: 'rajasthan',
     categoryLabel: 'Rajasthan Tours',
@@ -628,6 +628,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
     title: 'Same Day Agra & Taj Mahal Sunrise Tour from Delhi',
     category: 'agra-taj',
     categoryLabel: 'Agra & Taj Mahal',
+    alsoListedIn: ['same-day'],
     destination: 'Agra · Taj Mahal · Agra Fort · Mehtab Bagh',
     duration: 'Same Day (12 to 14 Hours)',
     durationDays: 1,
@@ -683,7 +684,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
   },
   {
     id: 'agra-02',
-    slug: 'agra-tour-packages',
+    slug: 'agra-overnight-sunrise-taj-mahal-tour',
     title: 'Agra Heritage Overnight & Sunrise Taj Mahal Tour',
     category: 'agra-taj',
     categoryLabel: 'Agra & Taj Mahal',
@@ -736,7 +737,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
   // --- DELHI TOURS ---
   {
     id: 'del-01',
-    slug: 'delhi-tour-packages',
+    slug: 'old-new-delhi-private-city-tour',
     title: 'Old & New Delhi Comprehensive Private City Tour',
     category: 'delhi',
     categoryLabel: 'Delhi Tours',
@@ -790,7 +791,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
   // --- SAME DAY TOURS ---
   {
     id: 'sd-01',
-    slug: 'same-day-tours',
+    slug: 'jaipur-same-day-tour-from-delhi',
     title: 'Jaipur One Day Sightseeing from Delhi by Private Car',
     category: 'same-day',
     categoryLabel: 'Same Day Tours',
@@ -873,11 +874,16 @@ export const TOUR_PACKAGES: TourPackage[] = [
   }
 ];
 
+/** True when a tour belongs on a category listing page (primary category or alsoListedIn). */
+export function isInCategory(p: TourPackage, category: string): boolean {
+  return p.category === category || (p.alsoListedIn ?? []).includes(category as TourPackage['category']);
+}
+
 export function getPackageBySlug(slug: string): TourPackage | undefined {
   return TOUR_PACKAGES.find(p => p.slug === slug);
 }
 
 export function getPackagesByCategory(category: string): TourPackage[] {
   if (category === 'all') return TOUR_PACKAGES;
-  return TOUR_PACKAGES.filter(p => p.category === category);
+  return TOUR_PACKAGES.filter(p => isInCategory(p, category));
 }

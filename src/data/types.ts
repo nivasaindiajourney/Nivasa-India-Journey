@@ -15,6 +15,8 @@ export interface TourPackage {
   slug: string;
   title: string;
   category: 'rajasthan' | 'golden-triangle' | 'agra-taj' | 'delhi' | 'same-day';
+  /** Extra listing pages this tour also appears on (e.g. the Agra day trip is also a same-day tour). */
+  alsoListedIn?: TourPackage['category'][];
   categoryLabel: string;
   destination: string;
   duration: string;
@@ -69,6 +71,8 @@ export interface TourOffer {
   galleryImages?: string[];
   relatedPackageSlug?: string;
   overview?: string;
+  /** Shorter title for the browser tab / Google result when `title` is too long. */
+  seoTitle?: string;
 }
 
 export interface BlogPost {
@@ -80,6 +84,12 @@ export interface BlogPost {
   author: string;
   authorRole: string;
   publishDate: string;
+  /** Set when the article is substantively revised (e.g. 'December 2, 2026'). */
+  updatedDate?: string;
+  /** Shorter title for the browser tab / Google result when `title` is too long. */
+  seoTitle?: string;
+  /** Link to the author's bio page; when set, the author is marked up as a Person. */
+  authorUrl?: string;
   readTime: string;
   tags: string[];
   image: string;

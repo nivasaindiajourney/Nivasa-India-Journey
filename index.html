@@ -5,12 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#650018" />
     <meta name="author" content="Nivasa India Journey" />
-    <link
-      rel="icon"
-      type="image/png"
-      href="/assets/aistudio/image_d6df1cf1.png"
-    />
-    <link rel="apple-touch-icon" href="/assets/aistudio/image_d6df1cf1.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <!--seo:start-->
     <title>Nivasa India Journey | Rajasthan &amp; Golden Triangle Tours</title>
@@ -55,78 +52,55 @@
     />
     <!--seo:end-->
 
-    <!-- Google Fonts: Playfair Display + Inter -->
+    <!-- Google Fonts: Playfair Display + Inter (non-blocking; text shows in a fallback font until loaded) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
 
-    <!-- Sitewide structured data: the business itself (same on every page) -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "TravelAgency",
-        "@id": "https://nivasaindiajourney.com/#agency",
-        "name": "Nivasa India Journey",
-        "alternateName": "Nivasa India Journey Tours",
-        "description": "Nivasa India Journey is an India tour and travel agency specializing in Rajasthan heritage tours, Golden Triangle itineraries, Agra Taj Mahal sunrise excursions and bespoke North India private chauffeur journeys.",
-        "url": "https://nivasaindiajourney.com/",
-        "logo": "https://nivasaindiajourney.com/assets/aistudio/image_d6df1cf1.png",
-        "image": "https://nivasaindiajourney.com/og-default.jpg",
-        "telephone": "+918126716179",
-        "email": "contact@nivasaindiajourney.com",
-        "priceRange": "₹₹ - ₹₹₹₹",
-        "address": { "@type": "PostalAddress", "addressCountry": "IN" },
-        "knowsLanguage": ["en", "hi"],
-        "areaServed": [
-          { "@type": "Country", "name": "India" },
-          { "@type": "State", "name": "Rajasthan" },
-          { "@type": "City", "name": "Delhi" },
-          { "@type": "City", "name": "Agra" },
-          { "@type": "City", "name": "Jaipur" },
-          { "@type": "City", "name": "Udaipur" }
-        ],
-        "contactPoint": {
-          "@type": "ContactPoint",
-          "telephone": "+918126716179",
-          "email": "contact@nivasaindiajourney.com",
-          "contactType": "customer service",
-          "availableLanguage": ["English", "Hindi"]
-        }
-      }
-    </script>
+    <!-- Structured data for this page (TravelAgency + page-specific), injected by scripts/postbuild.ts -->
     <!--seo:jsonld-->
-    <!-- Google tag (gtag.js) -->
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=G-7WS23VKNQJ"
-    ></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
 
-      gtag("config", "G-7WS23VKNQJ");
-    </script>
-    <script
-      async
-      src="https://www.googletagmanager.com/gtm.js?id=GTM-NB969RV6"
-    ></script>
+    <!-- Google Analytics 4 (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7WS23VKNQJ"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag() {
         dataLayer.push(arguments);
       }
-      gtag("js", new Date());
+      gtag('js', new Date());
+      gtag('config', 'G-7WS23VKNQJ');
+    </script>
+
+    <!-- Google Tag Manager (official snippet). Do not also add a GA4 page-view tag inside this
+         container while gtag.js above is active, or page views will be counted twice. -->
+    <script>
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s),
+          dl = l != 'dataLayer' ? '&l=' + l : '';
+        j.async = true;
+        j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, 'script', 'dataLayer', 'GTM-NB969RV6');
     </script>
   </head>
   <body
     class="bg-[#FAF7F2] text-[#262626] font-sans antialiased selection:bg-[#650018] selection:text-white"
   >
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NB969RV6" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div id="root"></div>
     <!--seo:noscript-->
     <script type="module" src="/src/main.tsx"></script>

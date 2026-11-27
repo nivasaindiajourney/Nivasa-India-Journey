@@ -16,12 +16,13 @@ import {
   Compass,
   Play
 } from 'lucide-react';
-import { TOUR_PACKAGES } from '../data/packages';
+import { TOUR_PACKAGES, isInCategory } from '../data/packages';
 import { TourCard } from '../components/TourCard';
 import { DESTINATIONS } from '../data/destinations';
 import { BLOG_POSTS } from '../data/blogs';
 import { ALL_FAQS } from '../data/faqs';
 import { TravelReelsSection } from '../components/TravelReelsSection';
+import { HeroVideo } from '../components/HeroVideo';
 
 interface HomePageProps {
   onOpenEnquiry: (packageName?: string) => void;
@@ -34,7 +35,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenEnquiry, onOpenAIPlann
 
   const filteredPackages = selectedCategory === 'all'
     ? TOUR_PACKAGES
-    : TOUR_PACKAGES.filter(p => p.category === selectedCategory);
+    : TOUR_PACKAGES.filter(p => isInCategory(p, selectedCategory));
 
   return (
     <div className="space-y-16 sm:space-y-24">
@@ -42,16 +43,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenEnquiry, onOpenAIPlann
       <section className="relative min-h-[560px] sm:min-h-[640px] flex items-center bg-[#650018] text-white overflow-hidden border-b-2 border-[#C6A15B]">
         {/* Background Video with Poster Fallback */}
         <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none">
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            poster="/images/taj_mahal_hero.jpg"
-            className="w-full h-full object-cover scale-105"
-          >
-            <source src="/videos/hero_heritage.mp4" type="video/mp4" />
-          </video>
+          <HeroVideo poster="/images/taj_mahal_hero.jpg" className="w-full h-full object-cover scale-105" />
         </div>
 
         {/* Cinematic Deep Burgundy / Charcoal Gradient Scrim for Legibility */}
@@ -68,19 +60,19 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenEnquiry, onOpenAIPlann
 
             {/* Clean Majestic Headline */}
             <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight text-white drop-shadow-md">
-              Discover India’s Royal Heritage
+              Private Rajasthan &amp; Golden Triangle Tours
             </h1>
 
             {/* Concise Supporting Text */}
             <p className="text-sm sm:text-base text-white/90 leading-relaxed font-light drop-shadow-sm max-w-xl">
-              Private chauffeur journeys across Rajasthan, the Golden Triangle, and the Taj Mahal with handpicked heritage stays.
+              Discover India’s royal heritage with your own chauffeur: Rajasthan’s forts and palaces, the Golden Triangle and a Taj Mahal sunrise, with handpicked heritage stays.
             </p>
 
             {/* Streamlined Action Buttons */}
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <Link
                 to="/tour-packages"
-                className="px-6 py-3 bg-[#C6A15B] hover:bg-[#A3803C] text-[#262626] font-bold text-xs sm:text-sm rounded-md shadow-md transition-all transform hover:-translate-y-0.5 inline-flex items-center gap-2"
+                className="px-6 py-3.5 bg-[#C6A15B] hover:bg-[#A3803C] text-[#262626] font-bold text-xs sm:text-sm rounded-md shadow-md transition-all transform hover:-translate-y-0.5 inline-flex items-center gap-2"
               >
                 <span>Explore Tour Packages</span>
                 <ArrowRight className="w-4 h-4" />
@@ -90,7 +82,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenEnquiry, onOpenAIPlann
                 href="https://wa.me/918126716179?text=Hello%20Nivasa%20India%20Journey,%20I%20would%20like%20to%20plan%20a%20private%20tour."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-5 py-3 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-xs sm:text-sm rounded-md shadow-md transition-all inline-flex items-center gap-2"
+                className="px-5 py-3.5 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-xs sm:text-sm rounded-md shadow-md transition-all inline-flex items-center gap-2"
               >
                 <MessageCircle className="w-4 h-4" />
                 <span>WhatsApp: 8126716179</span>
@@ -98,7 +90,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenEnquiry, onOpenAIPlann
 
               <a
                 href="tel:+918126716179"
-                className="px-5 py-3 bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm rounded-md border border-white/30 backdrop-blur-xs transition-all inline-flex items-center gap-2"
+                className="px-5 py-3.5 bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm rounded-md border border-white/30 backdrop-blur-xs transition-all inline-flex items-center gap-2"
               >
                 <Phone className="w-4 h-4 text-[#DFCA95]" />
                 <span>Call +91 8126716179</span>
@@ -178,7 +170,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenEnquiry, onOpenAIPlann
             <span className="text-xs font-semibold uppercase tracking-wider text-[#C6A15B]">Curated Circuits</span>
             <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#650018]">Featured Tour Categories</h2>
           </div>
-          <Link to="/tour-packages" className="text-xs font-semibold text-[#650018] hover:underline flex items-center gap-1">
+          <Link to="/tour-packages" className="text-xs font-semibold text-[#650018] hover:underline flex items-center gap-1 py-3">
             <span>Browse All Itineraries</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
@@ -635,7 +627,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenEnquiry, onOpenAIPlann
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
             <button
               onClick={() => onOpenEnquiry('Final CTA Booking Quote')}
-              className="px-6 py-3 bg-[#C6A15B] hover:bg-[#A3803C] text-[#262626] font-semibold text-xs sm:text-sm rounded-md shadow-sm transition-colors cursor-pointer"
+              className="px-6 py-3.5 bg-[#C6A15B] hover:bg-[#A3803C] text-[#262626] font-semibold text-xs sm:text-sm rounded-md shadow-sm transition-colors cursor-pointer"
             >
               Request Custom Itinerary Quote
             </button>
@@ -643,14 +635,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenEnquiry, onOpenAIPlann
               href="https://wa.me/918126716179?text=Hello%20Nivasa%20India%20Journey,%20I%20would%20like%20to%20plan%20a%20tour."
               target="_blank"
               rel="noopener noreferrer"
-              className="px-5 py-3 bg-emerald-700 hover:bg-emerald-800 text-white font-medium text-xs sm:text-sm rounded-md shadow-sm transition-colors inline-flex items-center gap-2 cursor-pointer"
+              className="px-5 py-3.5 bg-emerald-700 hover:bg-emerald-800 text-white font-medium text-xs sm:text-sm rounded-md shadow-sm transition-colors inline-flex items-center gap-2 cursor-pointer"
             >
               <MessageCircle className="w-4 h-4" />
               <span>WhatsApp: 8126716179</span>
             </a>
             <a
               href="tel:+918126716179"
-              className="px-5 py-3 bg-white/10 hover:bg-white/20 text-white font-medium text-xs sm:text-sm rounded-md border border-white/20 transition-colors inline-flex items-center gap-2"
+              className="px-5 py-3.5 bg-white/10 hover:bg-white/20 text-white font-medium text-xs sm:text-sm rounded-md border border-white/20 transition-colors inline-flex items-center gap-2"
             >
               <Phone className="w-4 h-4 text-[#DFCA95]" />
               <span>Call 8126716179</span>

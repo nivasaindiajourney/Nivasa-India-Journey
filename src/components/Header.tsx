@@ -30,7 +30,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenEnquiry, onOpenAIPlanner }
             <span className="hidden sm:inline text-white/80">Private Tours & Bespoke Journeys Across India</span>
             <span className="inline-flex items-center gap-1.5 font-medium text-[#DFCA95]">
               <Phone className="w-3.5 h-3.5" />
-              Direct Support: <a href="tel:+918126716179" className="hover:underline font-semibold tracking-wide text-white">8126716179</a>
+              Direct Support: <a href="tel:+918126716179" className="tap-target hover:underline font-semibold tracking-wide text-white">8126716179</a>
             </span>
           </div>
           <div className="flex items-center gap-4 text-white/90">
@@ -38,7 +38,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenEnquiry, onOpenAIPlanner }
               href="https://wa.me/918126716179?text=Hello%20Nivasa%20India%20Journey,%20I%20would%20like%20to%20plan%20a%20tour."
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 hover:text-[#DFCA95] transition-colors"
+              className="tap-target inline-flex items-center gap-1 hover:text-[#DFCA95] transition-colors"
               aria-label="Chat on WhatsApp"
             >
               <MessageCircle className="w-3.5 h-3.5 text-emerald-400" />
@@ -61,8 +61,11 @@ export const Header: React.FC<HeaderProps> = ({ onOpenEnquiry, onOpenAIPlanner }
         {/* Zone 1: Brand Wordmark / Official Logo */}
         <Link to="/" onClick={closeMenu} className="flex items-center shrink-0" aria-label="Nivasa India Journey Home">
           <img
-            src="/assets/aistudio/image_d6df1cf1.png"
+            src="/logo.png"
             alt="Nivasa India Journey"
+            width={600}
+            height={324}
+            fetchPriority="high"
             className="h-14 sm:h-16 w-auto object-contain py-1"
           />
         </Link>
@@ -101,7 +104,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenEnquiry, onOpenAIPlanner }
                 </Link>
                 <div className="h-px bg-[#E8E1DA] my-1" />
                 <Link
-                  to="/tour-packages/rajasthan-tour-packages"
+                  to="/tour-packages/royal-rajasthan-heritage-tour"
                   onClick={() => setRajasthanDropdown(false)}
                   className="block px-4 py-2 text-sm text-[#262626] hover:bg-[#FAF7F2] hover:text-[#650018]"
                 >

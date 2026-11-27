@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Check, Phone, MessageCircle, ArrowRight, ChevronDown, ShieldCheck } from 'lucide-react';
 import { GOLDEN_TRIANGLE_OFFERS } from '../data/offers';
 import { Breadcrumb } from '../components/Breadcrumb';
+import { priceLabel } from '../lib/price';
 
 interface GoldenTriangleOffersPageProps {
   onOpenEnquiry: (packageName: string) => void;
@@ -50,7 +51,7 @@ export const GoldenTriangleOffersPage: React.FC<GoldenTriangleOffersPageProps> =
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#DFCA95]">
             <span>India’s Crown Circuit</span>
             <span aria-hidden="true">·</span>
-            <span>★ 4.9/5 MMT Style Holiday Pick</span>
+            <span>Handpicked Private Holiday</span>
           </div>
           <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight max-w-3xl text-balance">
             Golden Triangle Tour Packages & Exclusive Itinerary Offers
@@ -153,7 +154,7 @@ export const GoldenTriangleOffersPage: React.FC<GoldenTriangleOffersPageProps> =
                   <div>
                     <span className="text-xs text-[#6B7280] block">Private Journey</span>
                     <div className="font-serif text-xl sm:text-2xl font-bold text-[#650018]">
-                      Quote on Request
+                      {priceLabel(offer.offerPrice)}
                     </div>
                     <span className="text-xs text-emerald-700 font-medium mt-1 block">
                       Customized to your travel dates & party size

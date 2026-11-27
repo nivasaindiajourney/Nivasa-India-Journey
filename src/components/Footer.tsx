@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Phone, Mail, MapPin, MessageCircle, ShieldCheck, Clock, CheckCircle } from 'lucide-react';
+import { BUSINESS, SITE_EMAIL, SITE_NAME, formattedAddress, hasAddress } from '../seo/siteConfig';
 
 export const Footer: React.FC = () => {
   return (
@@ -12,8 +13,10 @@ export const Footer: React.FC = () => {
           <div className="lg:col-span-2 space-y-4">
             <Link to="/" className="inline-block">
               <img loading="lazy" decoding="async"
-                src="/assets/aistudio/image_3c3a7ed7.png"
+                src="/logo-footer.png"
                 alt="Nivasa India Journey"
+                width={600}
+                height={385}
                 className="h-16 w-auto object-contain rounded"
               />
             </Link>
@@ -31,13 +34,23 @@ export const Footer: React.FC = () => {
               <div className="flex items-center gap-2.5 text-white/90">
                 <Mail className="w-4 h-4 text-[#DFCA95] shrink-0" />
                 <span>Email: </span>
-                <a href="mailto:booking@nivasaindiajourney.com" className="hover:underline">
-                  booking@nivasaindiajourney.com
+                <a href={`mailto:${SITE_EMAIL}`} className="hover:underline">
+                  {SITE_EMAIL}
                 </a>
               </div>
               <div className="flex items-start gap-2.5 text-white/90">
                 <MapPin className="w-4 h-4 text-[#DFCA95] shrink-0 mt-0.5" />
-                <span>North India Hub: New Delhi & Jaipur (Rajasthan), India</span>
+                <span>
+                  {hasAddress() ? formattedAddress() : `Operating bases: ${BUSINESS.operatingBases}, India`}
+                  {BUSINESS.googleMapsUrl && (
+                    <>
+                      {' · '}
+                      <a href={BUSINESS.googleMapsUrl} target="_blank" rel="noopener noreferrer" className="underline">
+                        View on Google Maps
+                      </a>
+                    </>
+                  )}
+                </span>
               </div>
             </div>
           </div>
@@ -45,24 +58,24 @@ export const Footer: React.FC = () => {
           {/* Column 2: Rajasthan Tours */}
           <div className="space-y-3">
             <h3 className="font-serif text-lg font-semibold text-[#DFCA95]">Rajasthan Tours</h3>
-            <ul className="space-y-2 text-sm text-white/80">
+            <ul className="space-y-0.5 text-sm text-white/80">
               <li>
-                <Link to="/tour-packages/rajasthan-tour-packages" className="hover:text-white transition-colors">
+                <Link to="/tour-packages/royal-rajasthan-heritage-tour" className="inline-block py-1.5 hover:text-white transition-colors">
                   Royal Heritage & Palaces (8D/7N)
                 </Link>
               </li>
               <li>
-                <Link to="/tour-packages/jaisalmer-tour-packages" className="hover:text-white transition-colors">
+                <Link to="/tour-packages/jaisalmer-tour-packages" className="inline-block py-1.5 hover:text-white transition-colors">
                   Jaisalmer Desert & Dunes (4D/3N)
                 </Link>
               </li>
               <li>
-                <Link to="/tour-packages/jaipur-tour-packages" className="hover:text-white transition-colors">
+                <Link to="/tour-packages/jaipur-tour-packages" className="inline-block py-1.5 hover:text-white transition-colors">
                   Jaipur Pink City Weekend (3D/2N)
                 </Link>
               </li>
               <li>
-                <Link to="/tour-packages/ranthambore-tour-packages" className="hover:text-white transition-colors">
+                <Link to="/tour-packages/ranthambore-tour-packages" className="inline-block py-1.5 hover:text-white transition-colors">
                   Ranthambore Tiger Safari (3D/2N)
                 </Link>
               </li>
@@ -77,29 +90,29 @@ export const Footer: React.FC = () => {
           {/* Column 3: Golden Triangle & Agra */}
           <div className="space-y-3">
             <h3 className="font-serif text-lg font-semibold text-[#DFCA95]">Golden Triangle</h3>
-            <ul className="space-y-2 text-sm text-white/80">
+            <ul className="space-y-0.5 text-sm text-white/80">
               <li>
-                <Link to="/tour-packages/golden-triangle-tour" className="hover:text-white transition-colors">
+                <Link to="/tour-packages/golden-triangle-tour" className="inline-block py-1.5 hover:text-white transition-colors">
                   Classic Circuit (5D/4N)
                 </Link>
               </li>
               <li>
-                <Link to="/tour-packages/golden-triangle-tour-with-udaipur" className="hover:text-white transition-colors">
+                <Link to="/tour-packages/golden-triangle-tour-with-udaipur" className="inline-block py-1.5 hover:text-white transition-colors">
                   With Udaipur Extension (7D/6N)
                 </Link>
               </li>
               <li>
-                <Link to="/tour-packages/golden-triangle-tour-with-varanasi" className="hover:text-white transition-colors">
+                <Link to="/tour-packages/golden-triangle-tour-with-varanasi" className="inline-block py-1.5 hover:text-white transition-colors">
                   With Varanasi Spiritual (8D/7N)
                 </Link>
               </li>
               <li>
-                <Link to="/tour-packages/same-day-agra-tour-from-delhi" className="hover:text-white transition-colors">
+                <Link to="/tour-packages/same-day-agra-tour-from-delhi" className="inline-block py-1.5 hover:text-white transition-colors">
                   Same Day Taj Mahal from Delhi
                 </Link>
               </li>
               <li>
-                <Link to="/tour-packages/delhi-tour-packages" className="hover:text-white transition-colors">
+                <Link to="/tour-packages/old-new-delhi-private-city-tour" className="inline-block py-1.5 hover:text-white transition-colors">
                   Old & New Delhi City Tour
                 </Link>
               </li>
@@ -114,39 +127,39 @@ export const Footer: React.FC = () => {
           {/* Column 4: Quick Links & Policies */}
           <div className="space-y-3">
             <h3 className="font-serif text-lg font-semibold text-[#DFCA95]">Company & Legal</h3>
-            <ul className="space-y-2 text-sm text-white/80">
+            <ul className="space-y-0.5 text-sm text-white/80">
               <li>
-                <Link to="/about-us" className="hover:text-white transition-colors">
+                <Link to="/about-us" className="inline-block py-1.5 hover:text-white transition-colors">
                   About Nivasa
                 </Link>
               </li>
               <li>
-                <Link to="/destinations" className="hover:text-white transition-colors">
+                <Link to="/destinations" className="inline-block py-1.5 hover:text-white transition-colors">
                   Destination Guides
                 </Link>
               </li>
               <li>
-                <Link to="/travel-blog" className="hover:text-white transition-colors">
+                <Link to="/travel-blog" className="inline-block py-1.5 hover:text-white transition-colors">
                   Travel Blog & Tips
                 </Link>
               </li>
               <li>
-                <Link to="/travel-faqs" className="hover:text-white transition-colors">
+                <Link to="/travel-faqs" className="inline-block py-1.5 hover:text-white transition-colors">
                   Travel FAQs
                 </Link>
               </li>
               <li>
-                <Link to="/cancellation-policy" className="hover:text-white transition-colors">
+                <Link to="/cancellation-policy" className="inline-block py-1.5 hover:text-white transition-colors">
                   Cancellation Policy
                 </Link>
               </li>
               <li>
-                <Link to="/terms-and-conditions" className="hover:text-white transition-colors">
+                <Link to="/terms-and-conditions" className="inline-block py-1.5 hover:text-white transition-colors">
                   Terms & Conditions
                 </Link>
               </li>
               <li>
-                <Link to="/privacy-policy" className="hover:text-white transition-colors">
+                <Link to="/privacy-policy" className="inline-block py-1.5 hover:text-white transition-colors">
                   Privacy Policy
                 </Link>
               </li>
@@ -177,7 +190,35 @@ export const Footer: React.FC = () => {
 
         {/* Copyright */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-white/60 gap-4">
-          <p>© {new Date().getFullYear()} Nivasa India Journey. All rights reserved.</p>
+          <div className="space-y-1 text-center sm:text-left">
+            <p>
+              © {new Date().getFullYear()} {BUSINESS.legalName || SITE_NAME}. All rights reserved.
+            </p>
+            {(BUSINESS.credentials.gstin ||
+              BUSINESS.credentials.ministryOfTourismApproval ||
+              BUSINESS.credentials.memberships.length > 0) && (
+              <p>
+                {[
+                  BUSINESS.credentials.gstin && `GSTIN: ${BUSINESS.credentials.gstin}`,
+                  BUSINESS.credentials.ministryOfTourismApproval &&
+                    `Ministry of Tourism approval: ${BUSINESS.credentials.ministryOfTourismApproval}`,
+                  BUSINESS.credentials.memberships.length > 0 &&
+                    `Member: ${BUSINESS.credentials.memberships.join(', ')}`
+                ]
+                  .filter(Boolean)
+                  .join(' · ')}
+              </p>
+            )}
+            {BUSINESS.sameAs.some(url => url !== BUSINESS.googleMapsUrl) && (
+              <p className="flex flex-wrap gap-x-3 justify-center sm:justify-start">
+                {BUSINESS.sameAs.filter(url => url !== BUSINESS.googleMapsUrl).map(url => (
+                  <a key={url} href={url} target="_blank" rel="noopener noreferrer me" className="hover:underline py-2">
+                    {new URL(url).hostname.replace(/^www\./, '')}
+                  </a>
+                ))}
+              </p>
+            )}
+          </div>
           <p className="flex items-center gap-2">
             <span>Specializing in Rajasthan, Golden Triangle, Agra & North India</span>
             <span>·</span>

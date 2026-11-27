@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { Clock, Calendar, Check, ArrowRight, MessageCircle, Phone, Compass } from 'lucide-react';
 import { getBlogPostBySlug, BLOG_POSTS } from '../data/blogs';
 import { Breadcrumb } from '../components/Breadcrumb';
+import { MarkdownContent } from '../components/MarkdownContent';
 
 interface BlogDetailPageProps {
   onOpenEnquiry: (context?: string) => void;
@@ -78,10 +79,8 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ onOpenEnquiry, o
         </div>
 
         {/* Article Body */}
-        <div className="prose prose-stone max-w-none text-xs sm:text-sm text-[#262626] leading-relaxed space-y-4">
-          <div className="whitespace-pre-line font-normal text-[#262626]">
-            {post.content}
-          </div>
+        <div className="max-w-none text-sm sm:text-base text-[#262626] leading-relaxed space-y-4">
+          <MarkdownContent content={post.content} />
         </div>
 
         {/* Planning Assistance CTA Box */}
