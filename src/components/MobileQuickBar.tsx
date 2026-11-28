@@ -8,6 +8,7 @@ interface MobileQuickBarProps {
 export const MobileQuickBar: React.FC<MobileQuickBarProps> = ({ onOpenEnquiry }) => {
   return (
     <aside
+      data-track-location="mobile_bar"
       aria-label="Quick contact actions"
       className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-t border-[#E8E1DA] px-3 py-2 shadow-lg"
     >

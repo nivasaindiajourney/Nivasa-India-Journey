@@ -1,3 +1,5 @@
+import { trackEvent } from './analytics';
+
 export interface EnquiryPayload {
   source: 'enquiry-modal' | 'contact-page';
   fullName: string;
@@ -31,6 +33,11 @@ export async function submitEnquiry(payload: EnquiryPayload): Promise<void> {
     }
     if (!res.ok || !data.ok) {
       throw new Error(data.error || 'Something went wrong. Please call or WhatsApp us on +91 8126716179.');
+    }
+    // Conversion for GTM. The server also answers ok to bots that fill the honeypot, so skip those.
+    // Only the form and tour name are sent: never the visitor's name, phone, email or message.
+    if (!payload.website) {
+      trackEvent('generate_lead', { form_source: payload.source, tour_name: payload.destination || 'not set' });
     }
   } catch (err: any) {
     if (err?.name === 'AbortError') {
