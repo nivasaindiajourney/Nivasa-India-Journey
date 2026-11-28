@@ -83,7 +83,7 @@ const DESTINATIONS_LIST = [
     id: 'pushkar',
     name: 'Pushkar',
     tagline: 'Holy Ghats',
-    image: '/images/pushkar_ghats.jpg',
+    image: '/images/day3_pushkar_ghats.jpg',
     keywords: ['pushkar', 'brahma', 'lake']
   },
   {
