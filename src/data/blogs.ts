@@ -1,5 +1,7 @@
 import { BlogPost } from './types';
 import { BLOG_POSTS_2027 } from './blogs2027';
+import { BLOG_POSTS_DAY_TRIPS_2027 } from './blogsDayTrips2027';
+import { BLOG_POSTS_FIRST_TIMERS_2027 } from './blogsFirstTimers2027';
 
 const BASE_POSTS: BlogPost[] = [
   {
@@ -116,7 +118,34 @@ Security at the Taj Mahal is managed by the Central Industrial Security Force (C
 ];
 
 // Newest first
-export const BLOG_POSTS: BlogPost[] = [...BLOG_POSTS_2027, ...BASE_POSTS];
+export const BLOG_POSTS: BlogPost[] = [
+  ...BLOG_POSTS_FIRST_TIMERS_2027,
+  ...BLOG_POSTS_DAY_TRIPS_2027,
+  ...BLOG_POSTS_2027,
+  ...BASE_POSTS
+];
+
+/** Travel guides shown on each tour page (tour slug -> blog slugs), so tours and guides link both ways. */
+const GUIDES_FOR_PACKAGE: Record<string, string[]> = {
+  'same-day-agra-tour-from-delhi': ['same-day-agra-tour-from-delhi-2027', 'taj-mahal-sunrise-tour-guide', 'best-day-trips-from-delhi-2027'],
+  'agra-overnight-sunrise-taj-mahal-tour': ['same-day-agra-tour-from-delhi-2027', 'taj-mahal-sunrise-tour-guide', 'mathura-vrindavan-day-trip-2027'],
+  'jaipur-same-day-tour-from-delhi': ['jaipur-day-trip-from-delhi-2027', 'best-day-trips-from-delhi-2027', 'best-places-to-visit-rajasthan'],
+  'old-new-delhi-private-city-tour': ['one-day-delhi-itinerary-2027', 'best-day-trips-from-delhi-2027', 'golden-triangle-tour-2027-guide'],
+  'mathura-vrindavan-same-day-tour': ['mathura-vrindavan-day-trip-2027', 'best-day-trips-from-delhi-2027', 'same-day-agra-tour-from-delhi-2027'],
+  'golden-triangle-tour': ['golden-triangle-tour-package-2027', 'golden-triangle-tour-2027-guide', 'first-time-in-india-2027'],
+  'golden-triangle-tour-with-udaipur': ['golden-triangle-tour-package-2027', 'india-tour-packages-first-time-2027', 'golden-triangle-tour-2027-guide'],
+  'golden-triangle-tour-with-varanasi': ['golden-triangle-tour-package-2027', 'india-tour-packages-first-time-2027', 'how-to-plan-a-trip-to-india-2027'],
+  'jaipur-tour-packages': ['jaipur-day-trip-from-delhi-2027', 'rajasthan-trip-plan-2027', 'best-places-to-visit-rajasthan'],
+  'royal-rajasthan-heritage-tour': ['india-tour-packages-first-time-2027', 'best-places-to-visit-rajasthan', 'rajasthan-trip-plan-2027'],
+  'jaisalmer-tour-packages': ['best-places-to-visit-rajasthan', 'rajasthan-trip-plan-2027'],
+  'ranthambore-tour-packages': ['rajasthan-trip-plan-2027', 'best-places-to-visit-rajasthan', 'golden-triangle-tour-2027-guide']
+};
+
+export function getGuidesForPackage(packageSlug: string): BlogPost[] {
+  return (GUIDES_FOR_PACKAGE[packageSlug] || [])
+    .map(slug => BLOG_POSTS.find(b => b.slug === slug))
+    .filter((b): b is BlogPost => Boolean(b));
+}
 
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {
   return BLOG_POSTS.find(b => b.slug === slug);

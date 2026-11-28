@@ -317,7 +317,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenEnquiry, onOpenAIPlann
               to="/tour-packages"
               className="text-xs font-semibold text-[#650018] hover:text-[#4d0012] flex items-center gap-1 whitespace-nowrap cursor-pointer"
             >
-              <span>View All ({TOUR_PACKAGES.length})</span>
+              <span>View All {TOUR_PACKAGES.length} Tour Packages</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>

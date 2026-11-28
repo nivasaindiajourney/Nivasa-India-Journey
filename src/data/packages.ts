@@ -150,6 +150,8 @@ export const TOUR_PACKAGES: TourPackage[] = [
       }
     ],
     inclusions: [
+      'Meet & assist on arrival and departure at the airport or railway station',
+      'Dedicated tour escort / trip coordinator who manages hotel check-ins, guides and timings for you',
       '7 Nights accommodation in 3-Star / 4-Star Heritage properties',
       'Daily authentic buffet breakfast and royal dinners at hotels',
       'All transfers and sightseeing in a dedicated private AC Sedan / Crysta SUV',
@@ -272,6 +274,8 @@ export const TOUR_PACKAGES: TourPackage[] = [
       }
     ],
     inclusions: [
+      'Meet & assist on arrival and departure at the airport or railway station',
+      'Dedicated tour escort / trip coordinator who manages hotel check-ins, guides and timings for you',
       '2 Nights in Jaisalmer heritage city hotel + 1 Night in luxury Swiss desert tent',
       'Daily breakfast, evening hi-tea at camp, and traditional Rajasthani dinners',
       'Sunset camel safari on Sam Sand Dunes',
@@ -349,6 +353,8 @@ export const TOUR_PACKAGES: TourPackage[] = [
       }
     ],
     inclusions: [
+      'Meet & assist on arrival and departure at the airport or railway station',
+      'Dedicated tour escort / trip coordinator who manages hotel check-ins, guides and timings for you',
       '2 Nights in premier heritage hotel in Jaipur',
       'Breakfast and dinner included daily',
       'Private air-conditioned car for entire duration',
@@ -418,6 +424,8 @@ export const TOUR_PACKAGES: TourPackage[] = [
       }
     ],
     inclusions: [
+      'Meet & assist on arrival and departure at the airport or railway station',
+      'Dedicated tour escort / trip coordinator who manages hotel check-ins, guides and timings for you',
       '2 Nights accommodation in air-conditioned jungle cottage',
       'All meals (2 Breakfasts, 2 Lunches, 2 Dinners)',
       '2 Forest Department approved Jungle Safaris with permits and naturalist',
@@ -510,6 +518,8 @@ export const TOUR_PACKAGES: TourPackage[] = [
       }
     ],
     inclusions: [
+      'Meet & assist on arrival and departure at the airport or railway station',
+      'Dedicated tour escort / trip coordinator who manages hotel check-ins, guides and timings for you',
       '4 Nights accommodation in carefully verified 4-Star / Heritage hotels',
       'Daily breakfast and lavish dinners at hotels',
       'Private air-conditioned Sedan/SUV throughout with professional chauffeur',
@@ -570,7 +580,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
       { day: 6, title: 'Regal Udaipur Sightseeing & Lake Boat Cruise', description: 'City Palace, Jagdish Temple, Saheliyon Ki Bari, and Lake Pichola boat cruise.', stay: 'Udaipur Lakeview Hotel', meals: 'Breakfast & Dinner', image: '/images/udaipur_lake_palace.jpg', timeOfDay: 'Full Day', approxDuration: '6 Hours' },
       { day: 7, title: 'Departure from Udaipur', description: 'Breakfast; drop-off at Udaipur Airport (UDR) for your connecting flight.', meals: 'Breakfast', image: '/images/royal_heritage_haveli.jpg', timeOfDay: 'Morning Departure', approxDuration: 'Transfer' }
     ],
-    inclusions: ['6 Nights hotel stays with breakfast and dinners', 'All intercity private transportation', 'Local monument guides', 'Lake Pichola boat cruise'],
+    inclusions: ['6 Nights hotel stays with breakfast and dinners', 'All intercity private transportation', 'Local monument guides', 'Lake Pichola boat cruise', 'Meet & assist on arrival and departure at the airport or railway station', 'Dedicated tour escort / trip coordinator who manages hotel check-ins, guides and timings for you'],
     exclusions: ['Airfare', 'Monument entry tickets', 'Personal expenses'],
     transportDetails: 'Private air-conditioned Crysta SUV / Sedan.',
     bestTimeToVisit: 'October to March.',
@@ -610,7 +620,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
       { day: 7, title: 'Sunrise Ganges Boat Ride & Sarnath Excursion', description: 'Dawn boat ride on Ganges, afternoon tour of Sarnath Buddhist stupas and museum.', stay: 'Varanasi Heritage Hotel', meals: 'Breakfast & Dinner', image: '/images/varanasi_ganga_aarti.jpg', timeOfDay: 'Dawn 05:30 AM', approxDuration: '6 Hours' },
       { day: 8, title: 'Varanasi Departure', description: 'Airport drop-off for flight to Delhi or onward home destination.', meals: 'Breakfast', image: '/images/varanasi_ganga_aarti.jpg', timeOfDay: 'Morning Departure', approxDuration: 'Transfer' }
     ],
-    inclusions: ['7 Nights accommodation in 3/4 Star verified hotels', 'Daily breakfast & dinner', 'Private AC vehicle throughout', 'Sunrise Ganges boat ride', 'Local guides'],
+    inclusions: ['7 Nights accommodation in 3/4 Star verified hotels', 'Daily breakfast & dinner', 'Private AC vehicle throughout', 'Sunrise Ganges boat ride', 'Local guides', 'Meet & assist on arrival and departure at the airport or railway station', 'Dedicated tour escort / trip coordinator who manages hotel check-ins, guides and timings for you'],
     exclusions: ['Monument tickets', 'Personal shopping and gratuities'],
     transportDetails: 'Private vehicle for city sightseeing and intercity travel.',
     bestTimeToVisit: 'October to March.',
@@ -723,7 +733,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
         approxDuration: '7 Hours'
       }
     ],
-    inclusions: ['1 Night 4-star hotel stay in Agra with breakfast & dinner', 'Private AC vehicle throughout', 'Licensed guide in Agra & Fatehpur Sikri'],
+    inclusions: ['1 Night 4-star hotel stay in Agra with breakfast & dinner', 'Private AC vehicle throughout', 'Licensed guide in Agra & Fatehpur Sikri', 'Meet & assist on arrival and departure at the airport or railway station', 'Dedicated tour escort / trip coordinator who manages hotel check-ins, guides and timings for you'],
     exclusions: ['Monument entry tickets', 'Personal expenses'],
     transportDetails: 'Private Sedan/SUV.',
     bestTimeToVisit: 'All year except Friday (Taj Mahal closed Fridays).',

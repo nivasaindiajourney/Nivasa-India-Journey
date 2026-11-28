@@ -536,7 +536,7 @@ export function getMetaForPath(rawPath: string): RouteMeta {
       ogType: 'article',
       h1: post.title,
       lastmod: modified,
-      sourceFiles: ['src/data/blogs.ts'],
+      sourceFiles: ['src/data/blogs.ts', 'src/data/blogs2027.ts', 'src/data/blogsDayTrips2027.ts', 'src/data/blogsFirstTimers2027.ts'],
       jsonLd: [
         crumbsLd([
           { name: 'Travel Blog', path: '/travel-blog' },

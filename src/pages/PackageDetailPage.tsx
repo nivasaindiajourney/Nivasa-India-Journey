@@ -26,6 +26,7 @@ import {
   ZoomIn
 } from 'lucide-react';
 import { getPackageBySlug, TOUR_PACKAGES } from '../data/packages';
+import { getGuidesForPackage } from '../data/blogs';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { ImageLightboxModal, LightboxImage } from '../components/ImageLightboxModal';
 import { HeroVideo } from '../components/HeroVideo';
@@ -143,6 +144,7 @@ export const PackageDetailPage: React.FC<PackageDetailPageProps> = ({ onOpenEnqu
   const relatedPackages = TOUR_PACKAGES.filter(
     p => p.category === tour.category && p.slug !== tour.slug
   ).slice(0, 3);
+  const guides = getGuidesForPackage(tour.slug);
 
   const whatsAppQuoteUrl = `https://wa.me/918126716179?text=${encodeURIComponent(
     `Hello Nivasa India Journey, I am interested in booking: "${tour.title}" (${tour.duration}). Please send full quote & customized plan.`
@@ -784,6 +786,38 @@ export const PackageDetailPage: React.FC<PackageDetailPageProps> = ({ onOpenEnqu
                   </Link>
                 </div>
               </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* 8b. Travel guides for this tour */}
+      {guides.length > 0 && (
+        <section className="space-y-6 pt-4">
+          <div className="border-b border-[#E8E1DA] pb-3">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#C6A15B]">Plan Your Trip</span>
+            <h2 className="font-serif text-xl font-bold text-[#650018]">Travel Guides for This Tour</h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {guides.map(post => (
+              <Link
+                key={post.slug}
+                to={`/travel-blog/${post.slug}`}
+                className="group bg-white rounded-lg border border-[#E8E1DA] overflow-hidden flex flex-col hover:shadow-md transition-shadow"
+              >
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src={post.image}
+                  alt={post.title}
+                  className="h-36 w-full object-cover"
+                />
+                <div className="p-5 space-y-2">
+                  <span className="text-xs text-[#6B7280]">{post.readTime}</span>
+                  <h3 className="font-serif font-bold text-base text-[#262626] group-hover:text-[#650018]">{post.title}</h3>
+                  <p className="text-xs text-[#6B7280] line-clamp-2">{post.excerpt}</p>
+                </div>
+              </Link>
             ))}
           </div>
         </section>
