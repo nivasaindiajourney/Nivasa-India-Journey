@@ -27,6 +27,7 @@ import {
 } from 'lucide-react';
 import { getPackageBySlug, TOUR_PACKAGES } from '../data/packages';
 import { getGuidesForPackage } from '../data/blogs';
+import { DESTINATIONS } from '../data/destinations';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { ImageLightboxModal, LightboxImage } from '../components/ImageLightboxModal';
 import { HeroVideo } from '../components/HeroVideo';
@@ -145,6 +146,10 @@ export const PackageDetailPage: React.FC<PackageDetailPageProps> = ({ onOpenEnqu
     p => p.category === tour.category && p.slug !== tour.slug
   ).slice(0, 3);
   const guides = getGuidesForPackage(tour.slug);
+  // City guides for every destination this tour visits (tour -> /destinations/<city> back-link)
+  const cityGuides = DESTINATIONS.filter(d =>
+    `${tour.destination} ${tour.title}`.toLowerCase().includes(d.name.toLowerCase())
+  );
 
   const whatsAppQuoteUrl = `https://wa.me/918126716179?text=${encodeURIComponent(
     `Hello Nivasa India Journey, I am interested in booking: "${tour.title}" (${tour.duration}). Please send full quote & customized plan.`
@@ -817,6 +822,28 @@ export const PackageDetailPage: React.FC<PackageDetailPageProps> = ({ onOpenEnqu
                   <h3 className="font-serif font-bold text-base text-[#262626] group-hover:text-[#650018]">{post.title}</h3>
                   <p className="text-xs text-[#6B7280] line-clamp-2">{post.excerpt}</p>
                 </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* 8c. City guides for the destinations on this tour */}
+      {cityGuides.length > 0 && (
+        <section className="space-y-4 pt-4">
+          <div className="border-b border-[#E8E1DA] pb-3">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#C6A15B]">Destination Guides</span>
+            <h2 className="font-serif text-xl font-bold text-[#650018]">Explore the Cities on This Tour</h2>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            {cityGuides.map(d => (
+              <Link
+                key={d.slug}
+                to={`/destinations/${d.slug}`}
+                className="inline-flex items-center gap-2 bg-white border border-[#E8E1DA] rounded-full px-4 py-2 text-sm text-[#262626] hover:text-[#650018] hover:border-[#650018]"
+              >
+                <MapPin className="w-4 h-4 text-[#C6A15B]" />
+                {d.name} travel guide
               </Link>
             ))}
           </div>

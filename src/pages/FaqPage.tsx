@@ -64,6 +64,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onOpenEnquiry }) => {
             <div key={idx} className="bg-white rounded-lg border border-[#E8E1DA] overflow-hidden">
               <button
                 onClick={() => setOpenIndex(isOpen ? null : idx)}
+                aria-expanded={isOpen}
                 className="w-full text-left p-5 flex items-start justify-between gap-4 font-serif font-semibold text-sm sm:text-base text-[#262626] hover:text-[#650018] cursor-pointer"
               >
                 <span>{faq.question}</span>
@@ -71,11 +72,13 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onOpenEnquiry }) => {
                   className={`w-4 h-4 text-[#C6A15B] shrink-0 mt-1 transition-transform ${isOpen ? 'rotate-180' : ''}`}
                 />
               </button>
-              {isOpen && (
-                <div className="px-5 pb-5 text-xs sm:text-sm text-[#6B7280] leading-relaxed border-t border-[#FAF7F2] pt-3">
-                  {faq.answer}
-                </div>
-              )}
+              {/* Always in the HTML (crawlers see every answer); collapsed ones are just hidden */}
+              <div
+                hidden={!isOpen}
+                className="px-5 pb-5 text-xs sm:text-sm text-[#6B7280] leading-relaxed border-t border-[#FAF7F2] pt-3"
+              >
+                {faq.answer}
+              </div>
             </div>
           );
         })}

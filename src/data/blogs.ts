@@ -111,7 +111,7 @@ Security at the Taj Mahal is managed by the Central Industrial Security Force (C
 
 ### Top Photographic Perspectives
 1. **The Classic Charbagh Reflection**: Capture the marble dome reflected in the central lotus pool before crowds gather.
-2. **The Western Mosque Archway**: Frame the white marble facade through the dark red sandstone Mughal arch of the Kau Ban mosque for dramatic contrast.
+2. **The Western Mosque Archway**: Frame the white marble facade through the dark red sandstone Mughal arch of the mosque on the western side of the Taj complex for dramatic contrast.
 3. **Mehtab Bagh Across the River**: In the late afternoon or evening, cross the Yamuna to the Moonlight Garden for a panoramic silhouette view without crowds.
     `
   }
