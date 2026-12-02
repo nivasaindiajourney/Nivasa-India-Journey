@@ -4,6 +4,7 @@ import { ALL_OFFERS, getOfferBySlug } from '../data/offers';
 import { BLOG_POSTS, getBlogPostBySlug } from '../data/blogs';
 import { ALL_FAQS } from '../data/faqs';
 import { LANDING_PAGES, getLandingPageBySlug } from '../data/landingPages';
+import { alternatesFor, type SiteLang } from './hreflang';
 import {
   SITE_NAME,
   SITE_URL,
@@ -30,6 +31,8 @@ export interface RouteMeta {
   lastmod?: string; // YYYY-MM-DD; when absent, postbuild uses the git date of sourceFiles
   sourceFiles?: string[]; // repo files whose last commit date is this page's lastmod
   preloadImage?: string; // likely LCP image, preloaded with high priority
+  lang: SiteLang; // page language (sets <html lang>, og:locale)
+  alternates: { hreflang: string; path: string }[]; // hreflang links, [] when none
 }
 
 /* ---------- helpers ---------- */
@@ -171,7 +174,9 @@ const make = (partial: Partial<RouteMeta> & Pick<RouteMeta, 'path' | 'title' | '
   ogType: 'website',
   noindex: false,
   inSitemap: true,
+  lang: 'en',
   ...partial,
+  alternates: partial.noindex ? [] : alternatesFor(partial.canonicalPath ?? partial.path),
   // The business node goes on every page so each page's references to #agency resolve
   jsonLd: [agencyLd(), ...(partial.jsonLd ?? [])]
 });
@@ -415,10 +420,17 @@ export function getMetaForPath(rawPath: string): RouteMeta {
       description: clip(landing.metaDescription, 158),
       ogImage: absUrl(landing.image),
       h1: landing.h1,
+      lang: landing.lang ?? 'en',
       preloadImage: landing.image,
       sourceFiles: [
         'src/pages/LandingPageView.tsx',
-        landing.kind === 'cab' ? 'src/data/landingCabRoutes.ts' : 'src/data/landingTours.ts'
+        landing.lang === 'fr'
+          ? 'src/data/landingFr.ts'
+          : landing.lang === 'de'
+            ? 'src/data/landingDe.ts'
+            : landing.kind === 'cab'
+              ? 'src/data/landingCabRoutes.ts'
+              : 'src/data/landingTours.ts'
       ],
       jsonLd: [
         crumbsLd(crumbs),

@@ -22,6 +22,7 @@ import { ALL_OFFERS } from '../src/data/offers';
 import { BLOG_POSTS } from '../src/data/blogs';
 import { ALL_FAQS } from '../src/data/faqs';
 import { LANDING_PAGES } from '../src/data/landingPages';
+import { OG_LOCALE, HTML_LANG } from '../src/seo/hreflang';
 
 const DIST = path.resolve('dist');
 const { render: renderApp } = (await import(pathToFileURL(path.resolve('dist-ssr/entry-server.js')).href)) as {
@@ -88,6 +89,7 @@ const seoBlock = (m: RouteMeta): string => {
     `<meta name="description" content="${esc(m.description)}" />`,
     `<meta name="robots" content="${robots}" />`,
     ...(m.noindex ? [] : [`<link rel="canonical" href="${canonical}" />`]),
+    ...m.alternates.map(a => `<link rel="alternate" hreflang="${a.hreflang}" href="${absUrl(a.path)}" />`),
     ...(m.preloadImage ? [`<link rel="preload" as="image" href="${esc(m.preloadImage)}" fetchpriority="high" />`] : []),
     `<meta property="og:title" content="${esc(m.title)}" />`,
     `<meta property="og:description" content="${esc(m.description)}" />`,
@@ -96,7 +98,7 @@ const seoBlock = (m: RouteMeta): string => {
     `<meta property="og:image" content="${esc(m.ogImage)}" />`,
     `<meta property="og:image:alt" content="${esc(m.h1)}" />`,
     `<meta property="og:site_name" content="${SITE_NAME}" />`,
-    `<meta property="og:locale" content="en_IN" />`,
+    `<meta property="og:locale" content="${OG_LOCALE[m.lang]}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${esc(m.title)}" />`,
     `<meta name="twitter:description" content="${esc(m.description)}" />`,
@@ -111,6 +113,7 @@ const jsonLdBlock = (m: RouteMeta): string =>
 
 const render = (m: RouteMeta, appHtml: string): string =>
   template
+    .replace('<html lang="en-IN">', `<html lang="${HTML_LANG[m.lang]}">`)
     .replace(/<!--seo:start-->[\s\S]*?<!--seo:end-->/, `<!--seo:start-->\n    ${seoBlock(m)}\n    <!--seo:end-->`)
     // No structured data on error pages
     .replace('<!--seo:jsonld-->', m.noindex ? '' : jsonLdBlock(m))
@@ -171,10 +174,16 @@ const llms = [
   ...TOUR_PACKAGES.map(p => link(p.title, `/tour-packages/${p.slug}`, `${p.duration}, ${p.destination}`)),
   '',
   '## Private cab routes and car with driver',
-  ...LANDING_PAGES.filter(p => p.kind === 'cab').map(p => link(p.h1, `/${p.slug}`, p.intro.split('. ')[0])),
+  ...LANDING_PAGES.filter(p => p.kind === 'cab' && (p.lang ?? 'en') === 'en').map(p => link(p.h1, `/${p.slug}`, p.intro.split('. ')[0])),
   '',
   '## Tour guides by region',
-  ...LANDING_PAGES.filter(p => p.kind === 'tour').map(p => link(p.h1, `/${p.slug}`, p.intro.split('. ')[0])),
+  ...LANDING_PAGES.filter(p => p.kind === 'tour' && (p.lang ?? 'en') === 'en').map(p => link(p.h1, `/${p.slug}`, p.intro.split('. ')[0])),
+  '',
+  '## En français',
+  ...LANDING_PAGES.filter(p => p.lang === 'fr').map(p => link(p.h1, `/${p.slug}`)),
+  '',
+  '## Auf Deutsch',
+  ...LANDING_PAGES.filter(p => p.lang === 'de').map(p => link(p.h1, `/${p.slug}`)),
   '',
   '## Destinations',
   ...DESTINATIONS.map(d => link(d.name, `/destinations/${d.slug}`, d.tagline)),

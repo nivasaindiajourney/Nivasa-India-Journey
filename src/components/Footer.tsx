@@ -213,6 +213,15 @@ export const Footer: React.FC = () => {
                 </li>
               ))}
             </ul>
+            <p className="text-white/70 text-xs flex flex-wrap items-center gap-x-3">
+              <span>In other languages:</span>
+              <Link to="/fr/circuit-inde" hrefLang="fr" lang="fr" className="inline-block py-1 hover:text-white underline">
+                Circuit en Inde (Français)
+              </Link>
+              <Link to="/de/indien-rundreise" hrefLang="de" lang="de" className="inline-block py-1 hover:text-white underline">
+                Indien Rundreise (Deutsch)
+              </Link>
+            </p>
           </div>
         </div>
 

@@ -101,8 +101,10 @@ export interface BlogPost {
  * Built for one search intent from reports/Tour lead keywords for 2027.md.
  */
 export interface LandingPage {
-  /** URL path without the leading slash, e.g. 'delhi-to-agra-cab'. */
+  /** URL path without the leading slash, e.g. 'delhi-to-agra-cab' or 'fr/circuit-rajasthan'. */
   slug: string;
+  /** Page language. Defaults to 'en'. French/German pages live under /fr/ and /de/. */
+  lang?: 'en' | 'fr' | 'de';
   /** 'cab' = city-to-city or car-with-driver service; 'tour' = tour-package style landing page. */
   kind: 'cab' | 'tour';
   /** Visible H1. Contains the primary keyword. */

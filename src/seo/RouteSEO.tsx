@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { getMetaForPath } from './routeMeta';
 import { absUrl, SITE_NAME } from './siteConfig';
+import { OG_LOCALE, HTML_LANG } from './hreflang';
 
 const upsertMeta = (attr: 'name' | 'property', key: string, content: string) => {
   let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
@@ -55,7 +56,17 @@ export const RouteSEO = () => {
     upsertMeta('property', 'og:image', meta.ogImage);
     upsertMeta('property', 'og:image:alt', meta.h1 || SITE_NAME);
     upsertMeta('property', 'og:site_name', SITE_NAME);
-    upsertMeta('property', 'og:locale', 'en_IN');
+    upsertMeta('property', 'og:locale', OG_LOCALE[meta.lang]);
+    document.documentElement.lang = HTML_LANG[meta.lang];
+
+    document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach(n => n.remove());
+    meta.alternates.forEach(a => {
+      const l = document.createElement('link');
+      l.rel = 'alternate';
+      l.hreflang = a.hreflang;
+      l.href = absUrl(a.path);
+      document.head.appendChild(l);
+    });
 
     upsertMeta('name', 'twitter:card', 'summary_large_image');
     upsertMeta('name', 'twitter:title', meta.title);
