@@ -2,6 +2,7 @@ import { BlogPost } from './types';
 import { BLOG_POSTS_2027 } from './blogs2027';
 import { BLOG_POSTS_DAY_TRIPS_2027 } from './blogsDayTrips2027';
 import { BLOG_POSTS_FIRST_TIMERS_2027 } from './blogsFirstTimers2027';
+import { BLOG_POSTS_EVENTS_2027 } from './blogsEvents2027';
 
 const BASE_POSTS: BlogPost[] = [
   {
@@ -119,6 +120,7 @@ Security at the Taj Mahal is managed by the Central Industrial Security Force (C
 
 // Newest first
 export const BLOG_POSTS: BlogPost[] = [
+  ...BLOG_POSTS_EVENTS_2027,
   ...BLOG_POSTS_FIRST_TIMERS_2027,
   ...BLOG_POSTS_DAY_TRIPS_2027,
   ...BLOG_POSTS_2027,

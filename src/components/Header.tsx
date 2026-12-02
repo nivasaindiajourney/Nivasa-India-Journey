@@ -57,7 +57,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenEnquiry, onOpenAIPlanner }
       </div>
 
       {/* Main Top Bar (Follows 3-zone Top Bar Contract) */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between gap-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between gap-4 xl:gap-8">
         {/* Zone 1: Brand Wordmark / Official Logo */}
         <Link to="/" onClick={closeMenu} className="flex items-center shrink-0" aria-label="Nivasa India Journey Home">
           <img
@@ -71,10 +71,10 @@ export const Header: React.FC<HeaderProps> = ({ onOpenEnquiry, onOpenAIPlanner }
         </Link>
 
         {/* Zone 2: Navigation Links (Single-line, clean typography) */}
-        <nav className="hidden lg:flex items-center gap-6 text-[14px] font-medium text-[#262626]">
+        <nav className="hidden lg:flex items-center gap-4 xl:gap-5 2xl:gap-6 text-[13px] xl:text-[14px] font-medium text-[#262626]">
           <Link
             to="/"
-            className={`whitespace-nowrap transition-colors hover:text-[#650018] ${isActive('/') ? 'text-[#650018] font-semibold border-b-2 border-[#650018] pb-1' : ''}`}
+            className={`hidden 2xl:inline whitespace-nowrap transition-colors hover:text-[#650018] ${isActive('/') ? 'text-[#650018] font-semibold border-b-2 border-[#650018] pb-1' : ''}`}
           >
             Home
           </Link>
@@ -200,7 +200,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenEnquiry, onOpenAIPlanner }
 
           <Link
             to="/agra-tour-packages"
-            className={`whitespace-nowrap transition-colors hover:text-[#650018] ${location.pathname.includes('agra') ? 'text-[#650018] font-semibold' : ''}`}
+            className={`whitespace-nowrap transition-colors hover:text-[#650018] ${location.pathname.startsWith('/agra') ? 'text-[#650018] font-semibold' : ''}`}
           >
             Agra & Taj Mahal
           </Link>
@@ -213,8 +213,15 @@ export const Header: React.FC<HeaderProps> = ({ onOpenEnquiry, onOpenAIPlanner }
           </Link>
 
           <Link
+            to="/car-rental-with-driver"
+            className={`whitespace-nowrap transition-colors hover:text-[#650018] ${/cab|taxi|car-rental/.test(location.pathname) ? 'text-[#650018] font-semibold' : ''}`}
+          >
+            Cabs
+          </Link>
+
+          <Link
             to="/destinations"
-            className={`whitespace-nowrap transition-colors hover:text-[#650018] ${location.pathname.includes('destinations') ? 'text-[#650018] font-semibold' : ''}`}
+            className={`hidden xl:inline whitespace-nowrap transition-colors hover:text-[#650018] ${location.pathname.includes('destinations') ? 'text-[#650018] font-semibold' : ''}`}
           >
             Destinations
           </Link>
@@ -228,7 +235,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenEnquiry, onOpenAIPlanner }
 
           <Link
             to="/travel-blog"
-            className={`whitespace-nowrap transition-colors hover:text-[#650018] ${location.pathname.includes('blog') ? 'text-[#650018] font-semibold' : ''}`}
+            className={`hidden xl:inline whitespace-nowrap transition-colors hover:text-[#650018] ${location.pathname.includes('blog') ? 'text-[#650018] font-semibold' : ''}`}
           >
             Blog
           </Link>
@@ -302,6 +309,12 @@ export const Header: React.FC<HeaderProps> = ({ onOpenEnquiry, onOpenAIPlanner }
               </Link>
               <Link to="/same-day-tours" onClick={closeMenu} className="py-1 border-b border-[#E8E1DA]/50">
                 Same Day Tours
+              </Link>
+              <Link to="/car-rental-with-driver" onClick={closeMenu} className="py-1 border-b border-[#E8E1DA]/50">
+                Cabs & Car Hire with Driver
+              </Link>
+              <Link to="/north-india-tour-packages" onClick={closeMenu} className="py-1 border-b border-[#E8E1DA]/50">
+                North India Tour Packages
               </Link>
               <Link to="/destinations" onClick={closeMenu} className="py-1 border-b border-[#E8E1DA]/50">
                 All Destinations

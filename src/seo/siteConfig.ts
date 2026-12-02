@@ -24,12 +24,12 @@ export const BUSINESS = {
     addressCountry: 'IN'
   },
   geo: { latitude: '', longitude: '' }, // from Google Maps, 5 decimals
-  googleMapsUrl: 'https://share.google/YoElJemRnwqV4k7D2', // Google Business Profile
+  googleMapsUrl: 'https://share.google/BTWTdtsWmWBy6bXes', // Google Business Profile
   /** Public profile URLs: Google Business Profile, TripAdvisor, Instagram, Facebook, YouTube, LinkedIn… */
-  sameAs: ['https://share.google/YoElJemRnwqV4k7D2'] as string[],
+  sameAs: ['https://share.google/BTWTdtsWmWBy6bXes'] as string[],
   /** Registrations you actually hold, shown in the footer and About page. */
   credentials: {
-    gstin: '',
+    gstin: '09JOTPS7627B1Z5',
     ministryOfTourismApproval: '', // MoT approval / recognition number
     memberships: [] as string[] // e.g. ['IATO', 'ADTOI']
   },

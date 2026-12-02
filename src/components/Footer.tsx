@@ -172,8 +172,52 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
+        {/* Popular routes & regional tours (crawlable links to the keyword landing pages) */}
+        <div className="py-8 border-b border-white/10 grid grid-cols-1 md:grid-cols-2 gap-8 text-sm">
+          <div className="space-y-3">
+            <h3 className="font-serif text-lg font-semibold text-[#DFCA95]">
+              <Link to="/car-rental-with-driver" className="hover:underline">Cabs &amp; Car Hire with Driver</Link>
+            </h3>
+            <ul className="flex flex-wrap gap-x-4 gap-y-1 text-white/80">
+              {[
+                ['Delhi to Agra Cab', '/delhi-to-agra-cab'],
+                ['Delhi to Jaipur Cab', '/delhi-to-jaipur-cab'],
+                ['Delhi to Vrindavan Cab', '/delhi-to-vrindavan-cab'],
+                ['Delhi to Haridwar Taxi', '/delhi-to-haridwar-taxi'],
+                ['Delhi to Dehradun Taxi', '/delhi-to-dehradun-taxi'],
+                ['Delhi to Khatu Shyam Cab', '/delhi-to-khatu-shyam-cab'],
+                ['Jaipur to Udaipur Taxi', '/jaipur-to-udaipur-taxi'],
+                ['Jaipur Taxi Service', '/jaipur-taxi-service']
+              ].map(([label, to]) => (
+                <li key={to}>
+                  <Link to={to} className="inline-block py-1 hover:text-white transition-colors">{label}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="space-y-3">
+            <h3 className="font-serif text-lg font-semibold text-[#DFCA95]">
+              <Link to="/north-india-tour-packages" className="hover:underline">North India Tour Packages</Link>
+            </h3>
+            <ul className="flex flex-wrap gap-x-4 gap-y-1 text-white/80">
+              {[
+                ['Luxury India Tours', '/luxury-india-tours'],
+                ['Golden Triangle with Ranthambore', '/tour-packages/golden-triangle-tour-with-ranthambore'],
+                ['Varanasi Tour Packages', '/varanasi-tour-packages'],
+                ['Udaipur Tour Packages', '/udaipur-tour-packages'],
+                ['Mathura Vrindavan Tour Packages', '/mathura-vrindavan-tour-packages'],
+                ['Rajasthan Tour from Mumbai & Pune', '/rajasthan-tour-package-from-mumbai']
+              ].map(([label, to]) => (
+                <li key={to}>
+                  <Link to={to} className="inline-block py-1 hover:text-white transition-colors">{label}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
         {/* Trust Badges Bar */}
-        <div className="py-6 border-b border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-white/85">
+        <div className="py-6 border-b border-white/10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 items-center gap-4 text-xs text-white/85">
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-4 h-4 text-[#DFCA95] shrink-0" />
             <span>Verified Commercial AC Chauffeur Fleet</span>
@@ -185,6 +229,20 @@ export const Footer: React.FC = () => {
           <div className="flex items-center gap-2">
             <Clock className="w-4 h-4 text-[#DFCA95] shrink-0" />
             <span>24/7 Dedicated Support at 8126716179</span>
+          </div>
+          {/* Tourist Friendly 2026 award badge */}
+          <div className="flex justify-start lg:justify-end">
+            <a href="https://tourist.com/p/89513?s=website" target="_blank" rel="noopener">
+              <img
+                loading="lazy"
+                decoding="async"
+                src="https://partners.tourist.com/badge/89513.svg?variant=award&theme=light&msg=discount&lang=en&v=2"
+                width={132}
+                height={156}
+                alt="Tourist Friendly – up to 20% off with Tourist Card"
+                style={{ border: 0, width: 132, maxWidth: '100%', height: 'auto' }}
+              />
+            </a>
           </div>
         </div>
 

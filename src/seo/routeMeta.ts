@@ -3,6 +3,7 @@ import { DESTINATIONS, getDestinationBySlug } from '../data/destinations';
 import { ALL_OFFERS, getOfferBySlug } from '../data/offers';
 import { BLOG_POSTS, getBlogPostBySlug } from '../data/blogs';
 import { ALL_FAQS } from '../data/faqs';
+import { LANDING_PAGES, getLandingPageBySlug } from '../data/landingPages';
 import {
   SITE_NAME,
   SITE_URL,
@@ -207,9 +208,9 @@ const LISTINGS: ListingDef[] = [
   {
     path: '/golden-triangle-tour',
     category: 'golden-triangle',
-    title: 'Golden Triangle Tour Packages: Delhi, Agra, Jaipur',
+    title: 'Golden Triangle Tour of India: Delhi, Agra & Jaipur Packages',
     description:
-      'Private Golden Triangle tours from Delhi to Agra and Jaipur, with Taj Mahal sunrise and optional Udaipur or Varanasi extensions. Chauffeur-driven and customizable.',
+      'Private Golden Triangle India tour packages: Delhi, Agra and Jaipur with Taj Mahal sunrise, plus Ranthambore, Udaipur or Varanasi extensions. Chauffeur-driven.',
     h1: 'Golden Triangle Tours (Delhi · Agra · Jaipur)',
     crumb: 'Golden Triangle Tours'
   },
@@ -399,6 +400,51 @@ export function getMetaForPath(rawPath: string): RouteMeta {
           ...offerLd(tour.startingPrice, canonicalPath)
         },
         ...(tour.faqs && tour.faqs.length ? [faqLd(tour.faqs)] : [])
+      ]
+    });
+  }
+
+  /* Keyword landing pages (top-level /<slug>) */
+  const landing = getLandingPageBySlug(path.slice(1));
+  if (landing) {
+    const crumbs = [...(landing.parent ? [landing.parent] : []), { name: landing.h1, path }];
+    const areaServed = landing.areaServed.map(name => ({ '@type': 'Place', name }));
+    return make({
+      path,
+      title: buildTitle(landing.seoTitle),
+      description: clip(landing.metaDescription, 158),
+      ogImage: absUrl(landing.image),
+      h1: landing.h1,
+      preloadImage: landing.image,
+      sourceFiles: [
+        'src/pages/LandingPageView.tsx',
+        landing.kind === 'cab' ? 'src/data/landingCabRoutes.ts' : 'src/data/landingTours.ts'
+      ],
+      jsonLd: [
+        crumbsLd(crumbs),
+        landing.kind === 'cab'
+          ? {
+              '@context': 'https://schema.org',
+              '@type': 'Service',
+              name: landing.h1,
+              serviceType: 'Private car with driver (taxi service)',
+              description: landing.intro,
+              url: absUrl(path),
+              image: absUrl(landing.image),
+              provider: providerRef,
+              areaServed
+            }
+          : {
+              '@context': 'https://schema.org',
+              '@type': 'TouristTrip',
+              name: landing.h1,
+              description: landing.intro,
+              url: absUrl(path),
+              image: absUrl(landing.image),
+              provider: providerRef,
+              itinerary: { '@type': 'ItemList', itemListElement: areaServed.map((a, i) => ({ '@type': 'ListItem', position: i + 1, item: a })) }
+            },
+        ...(landing.faqs.length ? [faqLd(landing.faqs)] : [])
       ]
     });
   }
@@ -630,6 +676,7 @@ export function getAllPaths(): string[] {
   const paths = new Set<string>(['/']);
   LISTINGS.forEach(l => paths.add(l.path));
   TOUR_PACKAGES.forEach(p => paths.add(`/tour-packages/${p.slug}`));
+  LANDING_PAGES.forEach(p => paths.add(`/${p.slug}`));
   paths.add('/destinations');
   DESTINATIONS.forEach(d => paths.add(`/destinations/${d.slug}`));
   paths.add('/offers');

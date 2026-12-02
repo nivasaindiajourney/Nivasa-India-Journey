@@ -21,6 +21,8 @@ import { ContactPage } from './pages/ContactPage';
 import { FaqPage } from './pages/FaqPage';
 import { PolicyPage } from './pages/PolicyPage';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { LandingPageView } from './pages/LandingPageView';
+import { LANDING_PAGES } from './data/landingPages';
 import { RouteSEO } from './seo/RouteSEO';
 import { REDIRECTS } from './seo/routeMeta';
 
@@ -143,6 +145,15 @@ export default function App() {
             {/* Retired and alias URLs: redirect to the canonical page (real 301s come from vercel.json) */}
             {Object.entries(REDIRECTS).map(([from, to]) => (
               <Route key={from} path={from} element={<Navigate to={to} replace />} />
+            ))}
+
+            {/* Keyword landing pages: cab routes, car with driver, long-tail tour pages (src/data/landingPages.ts) */}
+            {LANDING_PAGES.map(p => (
+              <Route
+                key={p.slug}
+                path={`/${p.slug}`}
+                element={<LandingPageView page={p} onOpenEnquiry={handleOpenEnquiry} />}
+              />
             ))}
 
             {/* Destinations */}

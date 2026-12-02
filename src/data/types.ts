@@ -96,6 +96,47 @@ export interface BlogPost {
   keyTakeaways: string[];
 }
 
+/**
+ * A keyword landing page served at a top-level URL (e.g. /delhi-to-agra-cab).
+ * Built for one search intent from reports/Tour lead keywords for 2027.md.
+ */
+export interface LandingPage {
+  /** URL path without the leading slash, e.g. 'delhi-to-agra-cab'. */
+  slug: string;
+  /** 'cab' = city-to-city or car-with-driver service; 'tour' = tour-package style landing page. */
+  kind: 'cab' | 'tour';
+  /** Visible H1. Contains the primary keyword. */
+  h1: string;
+  /** <title> base (brand is appended automatically when it fits). Aim for 45-55 characters. */
+  seoTitle: string;
+  /** Meta description, 140-158 characters, with the keyword and a call to action. */
+  metaDescription: string;
+  /** Primary keyword the page targets (for reference and llms.txt). */
+  primaryKeyword: string;
+  /** Short eyebrow label above the H1, e.g. 'Delhi → Agra · Private Cab'. */
+  kicker: string;
+  /** 2-3 sentence answer-first intro shown under the H1. */
+  intro: string;
+  /** Hero image path under /public, e.g. '/images/taj_mahal_hero.jpg'. */
+  image: string;
+  imageAlt: string;
+  /** 3-6 at-a-glance facts (distance, drive time, best for...). */
+  quickFacts: { label: string; value: string }[];
+  /** Main body in the MarkdownContent dialect (## / ### headings, lists, tables, **bold**, [links](/path)). */
+  content: string;
+  faqs: { question: string; answer: string }[];
+  /** Internal links to related tours, routes and guides. */
+  related: { label: string; path: string }[];
+  /** Parent page for the breadcrumb, e.g. { name: 'Car Rental with Driver', path: '/car-rental-with-driver' }. */
+  parent?: { name: string; path: string };
+  /** Prefilled WhatsApp message. */
+  whatsappText: string;
+  /** Context label passed to the enquiry form. */
+  enquiryContext: string;
+  /** Places the service covers (schema.org areaServed). */
+  areaServed: string[];
+}
+
 export interface FAQItem {
   question: string;
   answer: string;

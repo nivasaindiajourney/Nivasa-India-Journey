@@ -21,6 +21,7 @@ import { DESTINATIONS } from '../src/data/destinations';
 import { ALL_OFFERS } from '../src/data/offers';
 import { BLOG_POSTS } from '../src/data/blogs';
 import { ALL_FAQS } from '../src/data/faqs';
+import { LANDING_PAGES } from '../src/data/landingPages';
 
 const DIST = path.resolve('dist');
 const { render: renderApp } = (await import(pathToFileURL(path.resolve('dist-ssr/entry-server.js')).href)) as {
@@ -168,6 +169,12 @@ const llms = [
   '',
   '## Tour packages',
   ...TOUR_PACKAGES.map(p => link(p.title, `/tour-packages/${p.slug}`, `${p.duration}, ${p.destination}`)),
+  '',
+  '## Private cab routes and car with driver',
+  ...LANDING_PAGES.filter(p => p.kind === 'cab').map(p => link(p.h1, `/${p.slug}`, p.intro.split('. ')[0])),
+  '',
+  '## Tour guides by region',
+  ...LANDING_PAGES.filter(p => p.kind === 'tour').map(p => link(p.h1, `/${p.slug}`, p.intro.split('. ')[0])),
   '',
   '## Destinations',
   ...DESTINATIONS.map(d => link(d.name, `/destinations/${d.slug}`, d.tagline)),

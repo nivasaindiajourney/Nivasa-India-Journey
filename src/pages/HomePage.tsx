@@ -115,7 +115,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenEnquiry, onOpenAIPlann
 
       {/* 2. 4-COLUMN TRUST STRIP */}
       <section className="max-w-7xl mx-auto px-4 sm:px-8">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 p-6 bg-white rounded-xl border border-[#E8E1DA] shadow-xs">
+        <div className="flex flex-col lg:flex-row items-center gap-6 p-6 bg-white rounded-xl border border-[#E8E1DA] shadow-xs">
+        <div className="flex-1 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
           <div className="space-y-1">
             <div className="flex items-center gap-2 text-[#650018] font-serif text-base font-semibold">
               <Shield className="w-4 h-4 text-[#C6A15B]" />
@@ -155,6 +156,19 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenEnquiry, onOpenAIPlann
               Direct phone & WhatsApp concierge assistance throughout your tour at 8126716179.
             </p>
           </div>
+        </div>
+
+          {/* Tourist Friendly 2026 award badge */}
+          <a href="https://tourist.com/p/89513?s=website" target="_blank" rel="noopener" className="shrink-0">
+            <img
+              decoding="async"
+              src="https://partners.tourist.com/badge/89513.svg?variant=award&theme=light&msg=discount&lang=en&v=2"
+              width={132}
+              height={156}
+              alt="Tourist Friendly – up to 20% off with Tourist Card"
+              style={{ border: 0, width: 132, maxWidth: '100%', height: 'auto' }}
+            />
+          </a>
         </div>
       </section>
 

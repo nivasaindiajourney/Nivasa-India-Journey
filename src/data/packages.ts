@@ -881,6 +881,145 @@ export const TOUR_PACKAGES: TourPackage[] = [
     faqs: [
       { question: 'Are temples open throughout the day in Mathura and Vrindavan?', answer: 'Most temples close their main sanctum between 12:00 PM and 04:00 PM for afternoon bhog. We organize the itinerary so you visit open shrines and lunch during midday.' }
     ]
+  },
+
+  // --- GOLDEN TRIANGLE + WILDLIFE ---
+  {
+    id: 'gt-04',
+    slug: 'golden-triangle-tour-with-ranthambore',
+    title: 'Golden Triangle Tour with Ranthambore Tiger Safari',
+    category: 'golden-triangle',
+    alsoListedIn: ['rajasthan'],
+    categoryLabel: 'Golden Triangle Tours',
+    destination: 'Delhi · Agra · Ranthambore · Jaipur',
+    duration: '7 Days / 6 Nights',
+    durationDays: 7,
+    durationNights: 6,
+    startingPrice: 'Quote on Request',
+    priceNote: 'Includes private AC car and driver throughout, 2 nights near Ranthambore and jungle safaris booked for you',
+    overview: 'A Golden Triangle tour with Ranthambore adds two nights in tiger country to the classic Delhi, Agra and Jaipur circuit. You see Delhi’s Mughal and colonial monuments, the Taj Mahal at sunrise and Jaipur’s hill forts, and in between you take open-vehicle jungle safaris in Ranthambore National Park, one of the best-known places in India to see a wild tiger. The same private car and driver stay with you from Delhi arrival to Delhi departure.',
+    idealFor: 'First-time visitors who want wildlife as well as monuments, families with older children, photographers and couples.',
+    highlights: [
+      'Taj Mahal at sunrise with a licensed monument guide',
+      'Jungle safaris in Ranthambore National Park in an open Gypsy or Canter, with a forest department naturalist',
+      'Chance to see tigers, leopards, sloth bears, sambar and spotted deer, crocodiles and a wide range of birds',
+      'Optional visit to the hilltop Ranthambore Fort inside the reserve',
+      'Amber Fort, City Palace and Hawa Mahal in Jaipur',
+      'Old Delhi by cycle rickshaw and Humayun’s Tomb'
+    ],
+    itinerary: [
+      {
+        day: 1,
+        title: 'Delhi Arrival & Capital Sightseeing',
+        description: 'Your driver meets you at Delhi Airport (DEL) or your hotel. Depending on your arrival time, visit Old Delhi (Jama Masjid and a cycle rickshaw ride through Chandni Chowk), then New Delhi: India Gate, Humayun’s Tomb and Qutub Minar. If you land late, we move the sightseeing to the next morning before the drive to Agra.',
+        stay: 'Hotel, Delhi',
+        meals: 'Dinner included',
+        image: '/images/delhi_humayun_tomb.jpg',
+        timeOfDay: 'Afternoon & Evening',
+        approxDuration: '5-6 Hours'
+      },
+      {
+        day: 2,
+        title: 'Delhi to Agra, Agra Fort & Mehtab Bagh',
+        description: 'Drive to Agra on the Yamuna Expressway (about 3.5 to 4 hours). Afternoon guided visit to Agra Fort, then sunset at Mehtab Bagh across the Yamuna river from the Taj Mahal. Please note the Taj Mahal is closed on Fridays, so we plan the dates so that your sunrise visit on Day 3 does not fall on a Friday.',
+        stay: 'Hotel, Agra',
+        meals: 'Breakfast & Dinner',
+        image: '/images/agra_fort.jpg',
+        timeOfDay: 'Morning Drive + Afternoon Sightseeing',
+        approxDuration: '4h Drive, 3h Sightseeing'
+      },
+      {
+        day: 3,
+        title: 'Taj Mahal Sunrise & Drive to Ranthambore via Fatehpur Sikri',
+        description: 'Visit the Taj Mahal at sunrise with your guide, then return to the hotel for breakfast. Drive towards Ranthambore (Sawai Madhopur), stopping at Fatehpur Sikri, Emperor Akbar’s sandstone capital. The drive takes most of the afternoon (about 5 to 6 hours plus stops). Evening at leisure at your hotel near the park.',
+        stay: 'Wildlife resort / hotel, Ranthambore',
+        meals: 'Breakfast & Dinner',
+        image: '/images/taj_mahal_sunrise.jpg',
+        timeOfDay: 'Sunrise + Afternoon Drive',
+        approxDuration: '2.5h Monument, 6h Drive'
+      },
+      {
+        day: 4,
+        title: 'Morning & Afternoon Jungle Safaris in Ranthambore',
+        description: 'Early morning safari into your allotted zone of Ranthambore National Park with a forest department naturalist and driver. Each safari lasts about three hours. Back to the hotel for breakfast and rest, then a second safari in the afternoon. Tiger sightings are never guaranteed, but the park is also good for leopards, sloth bears, deer, crocodiles and birds.',
+        stay: 'Wildlife resort / hotel, Ranthambore',
+        meals: 'Breakfast & Dinner',
+        image: '/images/ranthambore_tiger.jpg',
+        timeOfDay: 'Dawn & Afternoon Safaris',
+        approxDuration: '2 Safaris of about 3 Hours'
+      },
+      {
+        day: 5,
+        title: 'Optional Morning Safari or Ranthambore Fort, Drive to Jaipur',
+        description: 'Take a third morning safari (if you have chosen one) or visit the hilltop Ranthambore Fort and the Ganesh temple inside the reserve. After breakfast, drive to Jaipur (about 3.5 to 4 hours). Evening free to walk the bazaars near Hawa Mahal.',
+        stay: 'Heritage Hotel, Jaipur',
+        meals: 'Breakfast & Dinner',
+        image: '/images/hawa_mahal_jaipur.jpg',
+        timeOfDay: 'Morning + Afternoon Drive',
+        approxDuration: '4h Drive'
+      },
+      {
+        day: 6,
+        title: 'Full Day Jaipur Sightseeing',
+        description: 'Guided visit to Amber Fort and its mirror hall (Sheesh Mahal), a photo stop at Jal Mahal, then the City Palace, Jantar Mantar and the façade of Hawa Mahal. Late afternoon free for shopping for block-printed textiles, quilts and gems.',
+        stay: 'Heritage Hotel, Jaipur',
+        meals: 'Breakfast & Dinner',
+        image: '/images/amber_fort_jaipur.jpg',
+        timeOfDay: 'Full Day Sightseeing',
+        approxDuration: '7 Hours'
+      },
+      {
+        day: 7,
+        title: 'Jaipur to Delhi & Departure',
+        description: 'After breakfast, drive back to Delhi (about 5 to 6 hours depending on traffic). Drop at Delhi Airport for your onward flight or at your Delhi hotel.',
+        meals: 'Breakfast included',
+        image: '/images/delhi_qutub_minar.jpg',
+        timeOfDay: 'Morning Drive',
+        approxDuration: '5-6 Hours'
+      }
+    ],
+    inclusions: [
+      'Meet & assist on arrival and departure at the airport or railway station',
+      'Dedicated tour escort / trip coordinator who manages hotel check-ins, guides, safaris and timings for you',
+      '6 Nights accommodation (Delhi 1, Agra 1, Ranthambore 2, Jaipur 2) in verified hotels of your chosen category',
+      'Daily breakfast and dinners at hotels',
+      'Private air-conditioned Sedan/SUV with professional chauffeur from Delhi pickup to Delhi drop',
+      'Fuel, tolls, parking, interstate taxes and driver allowances',
+      'Licensed monument guides in Delhi, Agra and Jaipur',
+      'Ranthambore jungle safaris as per itinerary (Gypsy or Canter, booked for you on the official forest department portal, subject to availability)'
+    ],
+    exclusions: ['Monument entry tickets', 'Camera fees charged by the forest department, if any', 'Lunches and personal expenses', 'Tips to driver, guides and safari crew'],
+    transportDetails: 'Dedicated AC car (Dzire/Etios for 2-3 pax; Innova Crysta for 4-6 pax) from Delhi pickup to Delhi drop. Safaris inside the park are in forest department vehicles: an open 6-seat Gypsy or a larger open Canter.',
+    bestTimeToVisit: 'October to June. Ranthambore’s core safari zones close for the monsoon (roughly July to September). October to March is the most comfortable; April to June is hot but often good for tiger sightings as animals come to water. Taj Mahal is closed on Fridays.',
+    featuredImage: '/images/ranthambore_tiger.jpg',
+    galleryImages: [
+      '/images/ranthambore_tiger.jpg',
+      '/images/taj_mahal_sunrise.jpg',
+      '/images/amber_fort_jaipur.jpg',
+      '/images/hawa_mahal_jaipur.jpg'
+    ],
+    faqs: [
+      {
+        question: 'How far in advance should Ranthambore safaris be booked?',
+        answer: 'Safari permits are issued in limited numbers on the Rajasthan forest department’s official portal and sell out early in peak months. Send us your dates as early as you can, ideally a few months ahead for October to March, so we can book the safaris with your passport or ID details.'
+      },
+      {
+        question: 'Is a tiger sighting guaranteed?',
+        answer: 'No. Ranthambore is one of the better parks in India for seeing tigers, but they are wild animals and no operator can guarantee a sighting. Two or three safaris improve your chances.'
+      },
+      {
+        question: 'Can I do this tour during the monsoon?',
+        answer: 'Ranthambore’s core zones close for the monsoon, roughly July to September. In those months we suggest the classic Golden Triangle or the Udaipur extension instead.'
+      },
+      {
+        question: 'What is the difference between a Gypsy and a Canter safari?',
+        answer: 'A Gypsy is an open 6-seat jeep; a Canter is a larger open vehicle shared by about 20 people. Gypsies are quieter and more flexible but harder to get. Both follow the same forest department routes and timings.'
+      },
+      {
+        question: 'Does the tour work if I arrive on a Thursday or Friday?',
+        answer: 'Yes, we simply arrange the order of days so you are in Agra on a day the Taj Mahal is open. It is closed every Friday.'
+      }
+    ]
   }
 ];
 
