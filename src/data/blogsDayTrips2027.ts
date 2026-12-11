@@ -25,7 +25,7 @@ export const BLOG_POSTS_DAY_TRIPS_2027: BlogPost[] = [
     author: 'Nivasa Travel Team',
     authorRole: 'Agra & Taj Mahal Tour Planners',
     tags: ['Same Day Agra Tour', 'Taj Mahal Day Trip from Delhi', 'Agra 2027', 'Taj Mahal Sunrise', 'First Time in India'],
-    image: '/images/taj_mahal_sunrise.jpg',
+    image: '/images/agra_fort_jahangiri_mahal.jpg',
     keyTakeaways: [
       'A same-day Agra tour from Delhi is very doable: about 3.5 to 4 hours each way by car on the Yamuna Expressway, or about 1 hour 40 minutes by fast train.',
       'The Taj Mahal is closed every Friday. Plan your Agra day for Saturday to Thursday.',

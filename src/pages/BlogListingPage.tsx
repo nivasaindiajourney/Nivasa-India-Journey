@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Calendar, Clock, ArrowRight } from 'lucide-react';
 import { BLOG_POSTS } from '../data/blogs';
 import { Breadcrumb } from '../components/Breadcrumb';
+import { imageVariant, variantErrorHandler } from '../components/ImageLightboxModal';
 
 export const BlogListingPage: React.FC = () => {
   return (
@@ -27,8 +28,28 @@ export const BlogListingPage: React.FC = () => {
         {BLOG_POSTS.map(post => (
           <article
             key={post.slug}
-            className="bg-white rounded-xl border border-[#E8E1DA] p-6 hover:border-[#650018] transition-colors flex flex-col justify-between group"
+            className="bg-white rounded-xl border border-[#E8E1DA] overflow-hidden hover:border-[#650018] transition-colors flex flex-col group"
           >
+            {post.image && (
+              <Link
+                to={`/travel-blog/${post.slug}`}
+                className="block aspect-[16/9] overflow-hidden bg-[#FAF7F2]"
+                tabIndex={-1}
+                aria-hidden="true"
+              >
+                <img
+                  src={imageVariant(post.image, 'w800')}
+                  onError={variantErrorHandler(post.image, post.image)}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  width={640}
+                  height={360}
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </Link>
+            )}
+            <div className="p-6 flex flex-col justify-between flex-1">
             <div className="space-y-3">
               {/* Clean unboxed metadata with · separators */}
               <div className="flex items-center gap-2 text-xs text-[#6B7280]">
@@ -64,6 +85,7 @@ export const BlogListingPage: React.FC = () => {
                 <span>Read Guide</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
+            </div>
             </div>
           </article>
         ))}

@@ -21,7 +21,7 @@ export const BLOG_POSTS_2027: BlogPost[] = [
     author: 'Nivasa Travel Team',
     authorRole: 'Golden Triangle Tour Planners',
     tags: ['Golden Triangle Tour 2027', 'India Travel 2027', 'Taj Mahal', 'India e-Visa', 'Private Driver India', 'First Time in India'],
-    image: '/images/taj_mahal_sunrise.jpg',
+    image: '/images/delhi_qutub_minar.jpg',
     keyTakeaways: [
       'The best time for a Golden Triangle tour in 2027 is October to March, when days in Delhi, Agra and Jaipur are dry and pleasant.',
       'Plan 6 to 7 days: it allows a Taj Mahal sunrise, a full day in Jaipur and no rushed 10-hour drives.',
@@ -125,7 +125,7 @@ Flights and your India e-Visa timing first, then your tour. If you travel in Dec
     author: 'Nivasa Travel Team',
     authorRole: 'Rajasthan Tour Planners',
     tags: ['Rajasthan Trip Plan 2027', 'Long Weekends 2027', 'Rajasthan Tour Package from Delhi', 'Rajasthan Family Tour', 'Pushkar Mela 2027'],
-    image: '/images/amber_fort_jaipur.jpg',
+    image: '/images/jodhpur_mehrangarh.jpg',
     keyTakeaways: [
       'October to March is the best time to visit Rajasthan; Udaipur and Mount Abu are also lovely in the monsoon.',
       'Holi week 2027 is a big opportunity: Holi is on Monday 22 March and Good Friday on 26 March, so 3 days of leave gives you 9 days off.',

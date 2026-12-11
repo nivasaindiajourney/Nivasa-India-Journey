@@ -30,7 +30,7 @@ export const BLOG_POSTS_FIRST_TIMERS_2027: BlogPost[] = [
     author: 'Nivasa Travel Team',
     authorRole: 'Golden Triangle Tour Planners',
     tags: ['Golden Triangle Tour Package 2027', 'Golden Triangle Tour Price', 'India Tour Package', 'Private Tour India', 'Delhi Agra Jaipur'],
-    image: '/images/amber_fort_jaipur.jpg',
+    image: '/images/agra_fort.jpg',
     keyTakeaways: [
       'A Golden Triangle package covers Delhi, Agra and Jaipur, usually in 5 to 7 days, starting and ending in Delhi.',
       'Price depends mainly on four things: hotel category, number of days, private or group, and the season.',

@@ -16,7 +16,7 @@ const BASE_POSTS: BlogPost[] = [
     author: 'Nivasa Travel Team',
     authorRole: 'Rajasthan Regional Curator',
     tags: ['Rajasthan', 'Jaipur', 'Udaipur', 'Jodhpur', 'Jaisalmer'],
-    image: '/images/hawa_mahal_jaipur.jpg',
+    image: '/images/jodhpur_blue_city.jpg',
     keyTakeaways: [
       'Jaipur is best for architectural grandeur, shopping, and grand hilltop fortresses.',
       'Udaipur is unmatched for romance, lake cruises, and serene palace views.',

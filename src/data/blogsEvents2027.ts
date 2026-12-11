@@ -31,7 +31,7 @@ export const BLOG_POSTS_EVENTS_2027: BlogPost[] = [
     author: 'Nivasa Travel Team',
     authorRole: 'Mathura & Vrindavan Tour Planners',
     tags: ['Holi 2027', 'Vrindavan Holi', 'Lathmar Holi 2027', 'Barsana Holi', 'Mathura Vrindavan'],
-    image: '/images/mathura_vrindavan.jpg',
+    image: '/images/braj_holi_barsana.jpg',
     keyTakeaways: [
       'Holi 2027 falls on Monday 22 March, with Holika Dahan bonfires on Sunday 21 March. Some government holiday lists give Tuesday 23 March.',
       'Lathmar Holi in Barsana and Nandgaon is expected between 16 and 18 March 2027. Local temples announce the exact days, so confirm them in February.',
@@ -207,7 +207,7 @@ Tell us your travel dates through our [contact page](/contact) or on WhatsApp. W
     author: 'Nivasa Travel Team',
     authorRole: 'Rajasthan Tour Planners',
     tags: ['Gangaur Festival', 'Gangaur 2027', 'Mewar Festival', 'Jaipur', 'Udaipur', 'Rajasthan Festivals'],
-    image: '/images/udaipur_lake_palace.jpg',
+    image: '/images/rajasthan_folk_dance.jpg',
     keyTakeaways: [
       'Gangaur 2027 falls on Friday 9 April, according to Drik Panchang. The 18-day festival begins the day after Holi, on 23 March 2027.',
       'In Jaipur, the royal Gangaur procession usually leaves the City Palace area in the evening on Gangaur and on the following day.',
