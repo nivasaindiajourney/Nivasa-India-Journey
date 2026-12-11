@@ -7,8 +7,9 @@ import nodemailer, { type Transporter } from 'nodemailer';
 export interface EnquiryInput {
   source: string;
   fullName: string;
-  phone: string;
-  email?: string;
+  /** Optional: international visitors often prefer email. Validated only when given. */
+  phone?: string;
+  email: string;
   destination?: string;
   travelDate?: string;
   travellers?: string;
@@ -34,11 +35,11 @@ export function validateEnquiry(body: any): { ok: true; data: EnquiryInput } | {
   };
 
   if (data.fullName.length < 2) return { ok: false, error: 'Please enter your full name.' };
-  if (!/^[+()\d][\d\s\-().+]{6,28}$/.test(data.phone) || data.phone.replace(/\D/g, '').length < 7) {
-    return { ok: false, error: 'Please enter a valid phone / WhatsApp number.' };
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email)) {
+    return { ok: false, error: 'Please enter a valid email address so we can send your itinerary.' };
   }
-  if (data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email)) {
-    return { ok: false, error: 'Please enter a valid email address, or leave it blank.' };
+  if (data.phone && (!/^[+()\d][\d\s\-().+]{6,28}$/.test(data.phone) || data.phone.replace(/\D/g, '').length < 7)) {
+    return { ok: false, error: 'Please enter a valid phone / WhatsApp number with country code, or leave it blank.' };
   }
   return { ok: true, data };
 }
@@ -101,8 +102,8 @@ const SOURCE_LABEL: Record<string, string> = {
 function buildOwnerEmail(d: EnquiryInput) {
   const rows: [string, string][] = [
     ['Name', d.fullName],
-    ['Phone / WhatsApp', d.phone],
-    ['Email', d.email || 'Not provided'],
+    ['Email', d.email],
+    ['Phone / WhatsApp', d.phone || 'Not provided'],
     ['Tour / Destination', d.destination || 'Not specified'],
     ['Travel date', d.travelDate || 'Flexible / not specified'],
     ['Travellers', d.travellers || 'Not specified'],
@@ -110,9 +111,10 @@ function buildOwnerEmail(d: EnquiryInput) {
     ['Message', d.message || '(none)'],
     ['Submitted from', SOURCE_LABEL[d.source] || d.source]
   ];
-  const waNumber = d.phone.replace(/\D/g, '');
+  const waNumber = (d.phone || '').replace(/\D/g, '');
+  const waLink = waNumber ? `https://wa.me/${waNumber}` : '';
 
-  const text = rows.map(([k, v]) => `${k}: ${v}`).join('\n') + `\n\nWhatsApp: https://wa.me/${waNumber}`;
+  const text = rows.map(([k, v]) => `${k}: ${v}`).join('\n') + (waLink ? `\n\nWhatsApp: ${waLink}` : '');
   const html = `<div style="font-family:Arial,Helvetica,sans-serif;max-width:620px;margin:auto;border:1px solid #E8E1DA;border-radius:8px;overflow:hidden">
   <div style="background:#650018;color:#fff;padding:16px 20px"><h2 style="margin:0;font-size:18px">New tour enquiry</h2>
   <p style="margin:4px 0 0;font-size:12px;color:#DFCA95">${esc(d.destination || 'General enquiry')}</p></div>
@@ -124,17 +126,22 @@ function buildOwnerEmail(d: EnquiryInput) {
     )
     .join('')}
   </table>
-  <div style="padding:16px 20px"><a href="https://wa.me/${waNumber}" style="background:#047857;color:#fff;text-decoration:none;padding:10px 16px;border-radius:6px;font-size:13px;display:inline-block">Reply on WhatsApp</a></div>
+  <div style="padding:16px 20px">${
+    waLink
+      ? `<a href="${waLink}" style="background:#047857;color:#fff;text-decoration:none;padding:10px 16px;border-radius:6px;font-size:13px;display:inline-block">Reply on WhatsApp</a>`
+      : `<a href="mailto:${esc(d.email)}" style="background:#650018;color:#fff;text-decoration:none;padding:10px 16px;border-radius:6px;font-size:13px;display:inline-block">Reply by email</a>`
+  }</div>
 </div>`;
   return { text, html };
 }
 
 function buildAutoReply(d: EnquiryInput) {
+  const via = d.phone ? `by email or on ${d.phone}` : 'by email';
   const text = `Dear ${d.fullName},
 
 Thank you for contacting Nivasa India Journey. We have received your enquiry${
     d.destination ? ` for "${d.destination}"` : ''
-  } and our travel specialist will contact you on ${d.phone} with a customised itinerary and quote within a few hours.
+  } and our travel specialist will contact you ${via} with a customised itinerary and quote within a few hours.
 
 For anything urgent, call or WhatsApp us on +91 8126716179.
 
@@ -143,7 +150,7 @@ Nivasa India Journey
 https://nivasaindiajourney.com`;
   const html = `<div style="font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:auto;font-size:14px;line-height:1.6;color:#262626">
   <h2 style="color:#650018;margin-bottom:8px">Thank you, ${esc(d.fullName)}</h2>
-  <p>We have received your enquiry${d.destination ? ` for <strong>${esc(d.destination)}</strong>` : ''}. Our travel specialist will contact you on <strong>${esc(d.phone)}</strong> with a customised itinerary and quote within a few hours.</p>
+  <p>We have received your enquiry${d.destination ? ` for <strong>${esc(d.destination)}</strong>` : ''}. Our travel specialist will contact you ${d.phone ? `by email or on <strong>${esc(d.phone)}</strong>` : 'by email'} with a customised itinerary and quote within a few hours.</p>
   <p>For anything urgent, call or WhatsApp us on <a href="tel:+918126716179" style="color:#650018">+91 8126716179</a>.</p>
   <p style="margin-top:24px">Warm regards,<br><strong>Nivasa India Journey</strong><br><a href="https://nivasaindiajourney.com" style="color:#650018">nivasaindiajourney.com</a></p>
 </div>`;
@@ -165,8 +172,8 @@ export async function sendEnquiryEmails(d: EnquiryInput): Promise<void> {
   const info = await t.sendMail({
     from: `"${fromName} Website" <${user}>`,
     to,
-    replyTo: d.email ? `"${oneLine(d.fullName).replace(/"/g, '')}" <${d.email}>` : undefined,
-    subject: oneLine(`New Enquiry: ${d.destination || 'General'} | ${d.fullName} | ${d.phone}`),
+    replyTo: `"${oneLine(d.fullName).replace(/"/g, '')}" <${d.email}>`,
+    subject: oneLine(`New Enquiry: ${d.destination || 'General'} | ${d.fullName} | ${d.phone || d.email}`),
     text: owner.text,
     html: owner.html
   });

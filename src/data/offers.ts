@@ -111,42 +111,7 @@ const BASE_RAJASTHAN_OFFERS: TourOffer[] = [
 ];
 
 const BASE_GOLDEN_TRIANGLE_OFFERS: TourOffer[] = [
-  {
-    id: 'off-gt-01',
-    slug: 'golden-triangle-5d-offer',
-    category: 'golden-triangle',
-    title: '5-Day Classic Golden Triangle (Delhi · Agra · Jaipur)',
-    duration: '5 Days / 4 Nights',
-    offerPrice: 'Quote on Request',
-    savings: 'Complimentary Licensed Monument Guides',
-    validity: 'Valid year-round (except Friday Taj Mahal closure)',
-    route: 'Delhi (1N) → Agra (1N) → Fatehpur Sikri → Jaipur (2N) → Delhi',
-    image: '/images/taj_mahal_hero.jpg',
-    galleryImages: [
-      '/images/taj_mahal_hero.jpg',
-      '/images/amber_fort_jaipur.jpg',
-      '/images/delhi_qutub_minar.jpg',
-      '/images/agra_fort.jpg'
-    ],
-    relatedPackageSlug: 'golden-triangle-tour',
-    overview: 'India’s premier cultural circuit connecting Old Delhi’s bazaar history, Agra’s ethereal Taj Mahal at dawn, and Jaipur’s royal terracotta palaces.',
-    highlights: [
-      'Sunrise view at the Taj Mahal with licensed guide',
-      'Private air-conditioned car from Delhi pickup to Delhi drop',
-      'Agra Fort & Amer Fort guided tours included',
-      'Chandni Chowk Old Delhi rickshaw experience included'
-    ],
-    inclusions: [
-      '4 Nights in 4-star verified hotels with breakfast & dinner',
-      'Private AC Sedan / Crysta for the complete journey',
-      'Yamuna Expressway and national highway tolls and taxes',
-      'Monument guides in Delhi, Agra, and Jaipur'
-    ],
-    terms: [
-      'Customized for couples, families, and private groups',
-      'Flexible start from Delhi Airport, Gurgaon, or Noida'
-    ]
-  },
+
   {
     id: 'off-gt-02',
     slug: 'golden-triangle-same-day-offer',

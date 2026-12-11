@@ -13,7 +13,11 @@
     { "source": "/jaisalmer-tour-packages", "destination": "/tour-packages/jaisalmer-tour-packages", "permanent": true },
     { "source": "/ranthambore-tour-packages", "destination": "/tour-packages/ranthambore-tour-packages", "permanent": true },
     { "source": "/golden-triangle-tour-with-udaipur", "destination": "/tour-packages/golden-triangle-tour-with-udaipur", "permanent": true },
-    { "source": "/same-day-agra-tour-from-delhi", "destination": "/tour-packages/same-day-agra-tour-from-delhi", "permanent": true }
+    { "source": "/same-day-agra-tour-from-delhi", "destination": "/tour-packages/same-day-agra-tour-from-delhi", "permanent": true },
+    { "source": "/travel-blog/golden-triangle-tour-complete-guide", "destination": "/travel-blog/golden-triangle-tour-2027-guide", "permanent": true },
+    { "source": "/offers/golden-triangle-5d-offer", "destination": "/tour-packages/golden-triangle-tour", "permanent": true },
+    { "source": "/de", "destination": "/de/indien-rundreise", "permanent": true },
+    { "source": "/fr", "destination": "/fr/circuit-inde", "permanent": true }
   ],
   "headers": [
     {
@@ -28,15 +32,21 @@
     },
     {
       "source": "/assets/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
     },
     {
       "source": "/(images|videos)/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }]
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }
+      ]
     },
     {
       "source": "/(logo.png|logo-footer.png|favicon-48.png|icon-512.png|apple-touch-icon.png|og-default.jpg)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }]
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }
+      ]
     }
   ]
 }

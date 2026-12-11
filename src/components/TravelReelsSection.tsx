@@ -161,6 +161,8 @@ export const TravelReelsSection: React.FC<TravelReelsSectionProps> = ({ onOpenEn
             <img loading="lazy" decoding="async"
               src={reel.image}
               alt={reel.title}
+              width={400}
+              height={700}
               className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
               onError={(e) => {
                 // fallback to general hero
@@ -241,6 +243,8 @@ export const TravelReelsSection: React.FC<TravelReelsSectionProps> = ({ onOpenEn
                 <img
                   src={activeReel.image}
                   alt={activeReel.title}
+                  width={448}
+                  height={440}
                   className="w-full h-full object-cover"
                   onError={(e) => {
                     (e.target as HTMLImageElement).src = '/images/taj_mahal_hero.jpg';

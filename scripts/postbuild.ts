@@ -22,7 +22,7 @@ import { ALL_OFFERS } from '../src/data/offers';
 import { BLOG_POSTS } from '../src/data/blogs';
 import { ALL_FAQS } from '../src/data/faqs';
 import { LANDING_PAGES } from '../src/data/landingPages';
-import { OG_LOCALE, HTML_LANG } from '../src/seo/hreflang';
+import { OG_LOCALE, HTML_LANG, alternatesFor } from '../src/seo/hreflang';
 
 const DIST = path.resolve('dist');
 const { render: renderApp } = (await import(pathToFileURL(path.resolve('dist-ssr/entry-server.js')).href)) as {
@@ -111,15 +111,17 @@ const jsonLdBlock = (m: RouteMeta): string =>
     .map(o => `<script type="application/ld+json" data-seo="route">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`)
     .join('\n    ');
 
+// Replacements use functions, not strings: in a replacement string "$$", "$&", "$'" and "$`" are special
+// patterns, which silently corrupted content containing "$" (e.g. "$$$" became "$$", "US$" text could break).
 const render = (m: RouteMeta, appHtml: string): string =>
   template
-    .replace('<html lang="en-IN">', `<html lang="${HTML_LANG[m.lang]}">`)
-    .replace(/<!--seo:start-->[\s\S]*?<!--seo:end-->/, `<!--seo:start-->\n    ${seoBlock(m)}\n    <!--seo:end-->`)
+    .replace('<html lang="en-IN">', () => `<html lang="${HTML_LANG[m.lang]}">`)
+    .replace(/<!--seo:start-->[\s\S]*?<!--seo:end-->/, () => `<!--seo:start-->\n    ${seoBlock(m)}\n    <!--seo:end-->`)
     // No structured data on error pages
-    .replace('<!--seo:jsonld-->', m.noindex ? '' : jsonLdBlock(m))
+    .replace('<!--seo:jsonld-->', () => (m.noindex ? '' : jsonLdBlock(m)))
     .replace('<!--seo:noscript-->', '')
     // Real page content in the HTML, hydrated by src/main.tsx
-    .replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`);
+    .replace('<div id="root"></div>', () => `<div id="root">${appHtml}</div>`);
 
 const write = (urlPath: string, html: string) => {
   const target = urlPath === '/' ? path.join(DIST, 'index.html') : path.join(DIST, urlPath, 'index.html');
@@ -147,9 +149,15 @@ fs.writeFileSync(path.join(DIST, '404.html'), render(getMetaForPath('/__404__'),
 /* 4. sitemap.xml: only canonical, indexable URLs */
 const urls = metas
   .filter(m => m.inSitemap && !m.noindex)
-  .map(m => `  <url>\n    <loc>${SITE_URL}${m.canonicalPath === '/' ? '/' : m.canonicalPath}</loc>\n    <lastmod>${lastmodFor(m)}</lastmod>\n  </url>`)
+  .map(m => {
+    // Language alternates: the same groups as the hreflang <link> tags in each page head
+    const alts = alternatesFor(m.canonicalPath)
+      .map(a => `\n    <xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${absUrl(a.path)}" />`)
+      .join('');
+    return `  <url>\n    <loc>${SITE_URL}${m.canonicalPath === '/' ? '/' : m.canonicalPath}</loc>\n    <lastmod>${lastmodFor(m)}</lastmod>${alts}\n  </url>`;
+  })
   .join('\n');
-const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`;
 fs.writeFileSync(path.join(DIST, 'sitemap.xml'), sitemap);
 fs.writeFileSync(path.resolve('public/sitemap.xml'), sitemap); // keep the committed copy in sync
 

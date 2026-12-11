@@ -3,6 +3,16 @@ import { Link } from 'react-router-dom';
 import { Phone, Mail, MapPin, MessageCircle, ShieldCheck, Clock, CheckCircle } from 'lucide-react';
 import { BUSINESS, SITE_EMAIL, SITE_NAME, formattedAddress, hasAddress } from '../seo/siteConfig';
 
+/** "https://www.instagram.com/x/" -> "Instagram"; unknown sites show their hostname. */
+const SOCIAL_NAMES: Record<string, string> = {
+  'instagram.com': 'Instagram', 'facebook.com': 'Facebook', 'youtube.com': 'YouTube', 'linkedin.com': 'LinkedIn',
+  'tripadvisor.com': 'Tripadvisor', 'tripadvisor.in': 'Tripadvisor', 'x.com': 'X', 'twitter.com': 'X', 'pinterest.com': 'Pinterest'
+};
+const socialLabel = (url: string): string => {
+  const host = new URL(url).hostname.replace(/^www\./, '');
+  return SOCIAL_NAMES[host] || host;
+};
+
 export const Footer: React.FC = () => {
   return (
     <footer className="bg-[#650018] text-white border-t-2 border-[#C6A15B] pt-14 pb-12 sm:pb-8">
@@ -213,15 +223,49 @@ export const Footer: React.FC = () => {
                 </li>
               ))}
             </ul>
-            <p className="text-white/70 text-xs flex flex-wrap items-center gap-x-3">
-              <span>In other languages:</span>
-              <Link to="/fr/circuit-inde" hrefLang="fr" lang="fr" className="inline-block py-1 hover:text-white underline">
-                Circuit en Inde (Français)
-              </Link>
-              <Link to="/de/indien-rundreise" hrefLang="de" lang="de" className="inline-block py-1 hover:text-white underline">
-                Indien Rundreise (Deutsch)
-              </Link>
-            </p>
+            <div className="text-white/70 text-xs space-y-2">
+              <p className="font-semibold text-white/85">Popular travel guides</p>
+              <ul className="flex flex-wrap gap-x-4">
+                {[
+                  ['How to Plan a Trip to India (2027)', '/travel-blog/how-to-plan-a-trip-to-india-2027'],
+                  ['Golden Triangle Tour Guide 2027', '/travel-blog/golden-triangle-tour-2027-guide'],
+                  ['Golden Triangle Tour Cost 2027', '/travel-blog/golden-triangle-tour-package-2027'],
+                  ['First Time in India', '/travel-blog/first-time-in-india-2027']
+                ].map(([label, to]) => (
+                  <li key={to}>
+                    <Link to={to} className="inline-block py-1 hover:text-white transition-colors">{label}</Link>
+                  </li>
+                ))}
+              </ul>
+              <p className="font-semibold text-white/85 pt-1">Auf Deutsch</p>
+              <ul lang="de" className="flex flex-wrap gap-x-4">
+                {[
+                  ['Indien Rundreise', '/de/indien-rundreise'],
+                  ['Rajasthan Rundreise', '/de/rajasthan-rundreise'],
+                  ['Nordindien Rundreise', '/de/nordindien-rundreise'],
+                  ['Goldenes Dreieck Indien', '/de/goldenes-dreieck-indien'],
+                  ['Indien Privatreise mit Chauffeur', '/de/indien-privatreise-mit-fahrer']
+                ].map(([label, to]) => (
+                  <li key={to}>
+                    <Link to={to} hrefLang="de" className="inline-block py-1 hover:text-white underline">{label}</Link>
+                  </li>
+                ))}
+              </ul>
+              <p className="font-semibold text-white/85 pt-1">En français</p>
+              <ul lang="fr" className="flex flex-wrap gap-x-4">
+                {[
+                  ['Circuit en Inde', '/fr/circuit-inde'],
+                  ['Circuit au Rajasthan', '/fr/circuit-rajasthan'],
+                  ['Circuit Inde du Nord', '/fr/circuit-inde-du-nord'],
+                  ['Triangle d’or en Inde', '/fr/triangle-d-or-inde'],
+                  ['Voyage en Inde avec chauffeur', '/fr/voyage-inde-avec-chauffeur']
+                ].map(([label, to]) => (
+                  <li key={to}>
+                    <Link to={to} hrefLang="fr" className="inline-block py-1 hover:text-white underline">{label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
 
@@ -280,7 +324,7 @@ export const Footer: React.FC = () => {
               <p className="flex flex-wrap gap-x-3 justify-center sm:justify-start">
                 {BUSINESS.sameAs.filter(url => url !== BUSINESS.googleMapsUrl).map(url => (
                   <a key={url} href={url} target="_blank" rel="noopener noreferrer me" className="hover:underline py-2">
-                    {new URL(url).hostname.replace(/^www\./, '')}
+                    {socialLabel(url)}
                   </a>
                 ))}
               </p>

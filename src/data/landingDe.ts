@@ -27,7 +27,7 @@ export const DE_LANDING_PAGES: LandingPage[] = [
     lang: 'de',
     kind: 'tour',
     h1: 'Indien Rundreise mit privatem Auto und Fahrer',
-    seoTitle: 'Indien Rundreise: privat mit Auto und Fahrer',
+    seoTitle: 'Indien Rundreise privat mit Chauffeur (Fahrer)',
     metaDescription:
       'Indien Rundreise privat mit eigenem Auto und Fahrer: Goldenes Dreieck, Rajasthan, Varanasi. Reisedaten per WhatsApp senden und Angebot erhalten.',
     primaryKeyword: 'indien rundreise',
@@ -531,10 +531,10 @@ Nur einen Tag Zeit? Dann ist der [Tagesausflug nach Agra ab Delhi](/tour-package
     slug: 'de/indien-privatreise-mit-fahrer',
     lang: 'de',
     kind: 'tour',
-    h1: 'Indien Privatreise mit Fahrer: Ihre Rundreise individuell',
-    seoTitle: 'Indien Privatreise mit Fahrer: individuell',
+    h1: 'Indien Privatreise mit Chauffeur: Ihre Rundreise individuell',
+    seoTitle: 'Indien Privatreise mit Chauffeur & Fahrer',
     metaDescription:
-      'Indien Privatreise mit eigenem Fahrer: Rundreise individuell geplant, direkt beim Veranstalter vor Ort gebucht. Reisedaten per WhatsApp senden, Angebot holen.',
+      'Indien Privatreise mit Chauffeur: Rundreise individuell geplant, direkt beim Veranstalter vor Ort gebucht. Reisedaten per E-Mail oder WhatsApp senden.',
     primaryKeyword: 'indien privatreise',
     kicker: 'Individuell · Eigenes Auto · Eigener Fahrer',
     intro: `Eine Indien Privatreise mit Fahrer bedeutet: Sie reisen mit einem eigenen klimatisierten Auto und demselben Fahrer vom ersten bis zum letzten Tag, auf einer Route, die wir gemeinsam mit Ihnen festlegen. Nivasa India Journey ist ein kleiner Veranstalter in Nordindien und plant Rundreisen individuell durch Delhi, Agra, Rajasthan und Varanasi. Senden Sie uns Ihre Reisedaten für ein Angebot.`,

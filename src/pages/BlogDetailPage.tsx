@@ -1,7 +1,9 @@
 import React, { useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Clock, Calendar, Check, ArrowRight, MessageCircle, Phone, Compass } from 'lucide-react';
-import { getBlogPostBySlug, BLOG_POSTS } from '../data/blogs';
+import { getBlogPostBySlug, getRelatedPosts, getPackageSlugsForGuide } from '../data/blogs';
+import { getPackageBySlug } from '../data/packages';
+import type { TourPackage } from '../data/types';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { MarkdownContent } from '../components/MarkdownContent';
 
@@ -31,7 +33,17 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ onOpenEnquiry, o
     );
   }
 
-  const relatedPosts = BLOG_POSTS.filter(b => b.slug !== post.slug).slice(0, 2);
+  const relatedPosts = getRelatedPosts(post, 3);
+  const linkedTour: TourPackage | undefined = getPackageSlugsForGuide(post.slug)
+    .map(s => getPackageBySlug(s))
+    .find((p): p is TourPackage => Boolean(p));
+
+  // Split the article at the "## " heading nearest the middle, so a tour suggestion and enquiry box
+  // appear while the reader is still engaged (not only at the very end).
+  const sections = post.content.split(/\n(?=## )/);
+  const splitAt = sections.length >= 4 ? Math.ceil(sections.length / 2) : sections.length;
+  const firstHalf = sections.slice(0, splitAt).join('\n');
+  const secondHalf = sections.slice(splitAt).join('\n');
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-8 py-6 space-y-8">
@@ -80,7 +92,31 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ onOpenEnquiry, o
 
         {/* Article Body */}
         <div className="max-w-none text-sm sm:text-base text-[#262626] leading-relaxed space-y-4">
-          <MarkdownContent content={post.content} />
+          <MarkdownContent content={firstHalf} />
+
+          {secondHalf && (
+            <aside className="not-prose my-6 rounded-xl border border-[#C6A15B]/50 bg-[#FAF7F2] p-5 flex flex-col sm:flex-row sm:items-center gap-4">
+              <div className="flex-1 space-y-1">
+                <span className="block text-[11px] font-semibold uppercase tracking-wider text-[#C6A15B]">Plan this trip with a private driver</span>
+                {linkedTour ? (
+                  <Link to={`/tour-packages/${linkedTour.slug}`} className="block font-serif text-lg font-bold text-[#650018] hover:underline">
+                    {linkedTour.title} ({linkedTour.duration})
+                  </Link>
+                ) : (
+                  <span className="block font-serif text-lg font-bold text-[#650018]">Get a day-by-day plan for your dates</span>
+                )}
+                <span className="block text-xs text-[#6B7280]">Free itinerary and quote by email within 24 hours. No payment needed to ask.</span>
+              </div>
+              <button
+                onClick={() => onOpenEnquiry(linkedTour ? linkedTour.title : `Query regarding blog: ${post.title}`)}
+                className="shrink-0 px-5 py-2.5 bg-[#650018] hover:bg-[#4d0012] text-white text-xs font-semibold rounded cursor-pointer"
+              >
+                Get a free quote
+              </button>
+            </aside>
+          )}
+
+          {secondHalf && <MarkdownContent content={secondHalf} />}
         </div>
 
         {/* Planning Assistance CTA Box */}
@@ -123,7 +159,7 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ onOpenEnquiry, o
         {relatedPosts.length > 0 && (
           <div className="pt-6 border-t border-[#E8E1DA] space-y-4">
             <h3 className="font-serif text-lg font-bold text-[#650018]">Related Travel Guides</h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {relatedPosts.map(r => (
                 <div key={r.slug} className="p-4 bg-white rounded-lg border border-[#E8E1DA] space-y-2">
                   <span className="text-[11px] text-[#650018] font-semibold">{r.category}</span>

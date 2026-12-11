@@ -23,6 +23,7 @@ import { BLOG_POSTS } from '../data/blogs';
 import { ALL_FAQS } from '../data/faqs';
 import { TravelReelsSection } from '../components/TravelReelsSection';
 import { HeroVideo } from '../components/HeroVideo';
+import { imageVariant, variantErrorHandler } from '../components/ImageLightboxModal';
 
 interface HomePageProps {
   onOpenEnquiry: (packageName?: string) => void;
@@ -161,6 +162,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenEnquiry, onOpenAIPlann
           {/* Tourist Friendly 2026 award badge */}
           <a href="https://tourist.com/p/89513?s=website" target="_blank" rel="noopener" className="shrink-0">
             <img
+              loading="lazy"
               decoding="async"
               src="https://partners.tourist.com/badge/89513.svg?variant=award&theme=light&msg=discount&lang=en&v=2"
               width={132}
@@ -197,8 +199,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenEnquiry, onOpenAIPlann
             className="group relative h-80 rounded-xl overflow-hidden border border-[#E8E1DA] shadow-sm flex flex-col justify-end p-5"
           >
             <img loading="lazy" decoding="async"
-              src="/images/rajasthan/rajasthan_tour_package.jpg"
-              alt="Rajasthan Tours"
+              src={imageVariant('/images/rajasthan/rajasthan_tour_package.jpg', 'w800')}
+              alt="Rajasthan heritage fort and palace scene for Rajasthan tour packages"
+              width={600}
+              height={800}
+              onError={variantErrorHandler('/images/rajasthan/rajasthan_tour_package.jpg', '/images/taj_mahal_hero.jpg')}
               className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
@@ -220,8 +225,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenEnquiry, onOpenAIPlann
             className="group relative h-80 rounded-xl overflow-hidden border border-[#E8E1DA] shadow-sm flex flex-col justify-end p-5"
           >
             <img loading="lazy" decoding="async"
-              src="/images/agra_fort.jpg"
-              alt="Golden Triangle Tours"
+              src={imageVariant('/images/agra_fort.jpg', 'w800')}
+              alt="Red sandstone walls of Agra Fort on the Golden Triangle route"
+              width={600}
+              height={800}
+              onError={variantErrorHandler('/images/agra_fort.jpg', '/images/taj_mahal_hero.jpg')}
               className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
@@ -243,8 +251,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenEnquiry, onOpenAIPlann
             className="group relative h-80 rounded-xl overflow-hidden border border-[#E8E1DA] shadow-sm flex flex-col justify-end p-5"
           >
             <img loading="lazy" decoding="async"
-              src="/images/taj_mahal_hero.jpg"
-              alt="Agra and Taj Mahal Tours"
+              src={imageVariant('/images/taj_mahal_hero.jpg', 'w800')}
+              alt="Taj Mahal white marble mausoleum in Agra"
+              width={600}
+              height={800}
+              onError={variantErrorHandler('/images/taj_mahal_hero.jpg', '/images/taj_mahal_hero.jpg')}
               className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
@@ -266,8 +277,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenEnquiry, onOpenAIPlann
             className="group relative h-80 rounded-xl overflow-hidden border border-[#E8E1DA] shadow-sm flex flex-col justify-end p-5"
           >
             <img loading="lazy" decoding="async"
-              src="/images/delhi_qutub_minar.jpg"
-              alt="Same Day Express Tours"
+              src={imageVariant('/images/delhi_qutub_minar.jpg', 'w800')}
+              alt="Qutub Minar sandstone tower in Delhi"
+              width={600}
+              height={800}
+              onError={variantErrorHandler('/images/delhi_qutub_minar.jpg', '/images/taj_mahal_hero.jpg')}
               className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
@@ -362,8 +376,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenEnquiry, onOpenAIPlann
             <div className="space-y-3 p-5 rounded-lg border border-[#E8E1DA] bg-[#FAF7F2] overflow-hidden group">
               <div className="h-44 rounded-md overflow-hidden mb-3">
                 <img loading="lazy" decoding="async"
-                  src="/images/amber_fort_jaipur.jpg"
-                  alt="Forts and Palaces"
+                  src={imageVariant('/images/amber_fort_jaipur.jpg', 'w800')}
+                  alt="Amber Fort ramparts and palace courtyards in Jaipur"
+                  width={800}
+                  height={600}
+                  onError={variantErrorHandler('/images/amber_fort_jaipur.jpg', '/images/taj_mahal_hero.jpg')}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
               </div>
@@ -377,8 +394,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenEnquiry, onOpenAIPlann
             <div className="space-y-3 p-5 rounded-lg border border-[#E8E1DA] bg-[#FAF7F2] overflow-hidden group">
               <div className="h-44 rounded-md overflow-hidden mb-3">
                 <img loading="lazy" decoding="async"
-                  src="/images/taj_mahal_sunrise.jpg"
-                  alt="Sunrise Taj Mahal"
+                  src={imageVariant('/images/taj_mahal_sunrise.jpg', 'w800')}
+                  alt="Taj Mahal at sunrise seen from the gardens in Agra"
+                  width={800}
+                  height={600}
+                  onError={variantErrorHandler('/images/taj_mahal_sunrise.jpg', '/images/taj_mahal_hero.jpg')}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
               </div>
@@ -392,8 +412,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenEnquiry, onOpenAIPlann
             <div className="space-y-3 p-5 rounded-lg border border-[#E8E1DA] bg-[#FAF7F2] overflow-hidden group">
               <div className="h-44 rounded-md overflow-hidden mb-3">
                 <img loading="lazy" decoding="async"
-                  src="/images/jaisalmer_desert_camel.jpg"
-                  alt="Desert Safaris"
+                  src={imageVariant('/images/jaisalmer_desert_camel.jpg', 'w800')}
+                  alt="Camel safari on the Thar Desert sand dunes near Jaisalmer"
+                  width={800}
+                  height={600}
+                  onError={variantErrorHandler('/images/jaisalmer_desert_camel.jpg', '/images/taj_mahal_hero.jpg')}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
               </div>
@@ -425,8 +448,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenEnquiry, onOpenAIPlann
           <div className="bg-white rounded-lg border border-[#E8E1DA] overflow-hidden flex flex-col justify-between group">
             <div className="h-44 w-full relative">
               <img loading="lazy" decoding="async"
-                src="/images/royal_heritage_haveli.jpg"
-                alt="Rajasthan Royal Heritage"
+                src={imageVariant('/images/royal_heritage_haveli.jpg', 'w800')}
+                alt="Royal heritage haveli courtyard in Rajasthan"
+                width={800}
+                height={450}
+                onError={variantErrorHandler('/images/royal_heritage_haveli.jpg', '/images/taj_mahal_hero.jpg')}
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
@@ -463,8 +489,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenEnquiry, onOpenAIPlann
           <div className="bg-white rounded-lg border border-[#E8E1DA] overflow-hidden flex flex-col justify-between group">
             <div className="h-44 w-full relative">
               <img loading="lazy" decoding="async"
-                src="/images/taj_mahal_sunrise.jpg"
-                alt="Golden Triangle Offer"
+                src={imageVariant('/images/taj_mahal_sunrise.jpg', 'w800')}
+                alt="Taj Mahal in Agra, highlight of the Golden Triangle tour"
+                width={800}
+                height={450}
+                onError={variantErrorHandler('/images/taj_mahal_sunrise.jpg', '/images/taj_mahal_hero.jpg')}
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
@@ -475,7 +504,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenEnquiry, onOpenAIPlann
             </div>
             <div className="p-6 space-y-4">
               <h3 className="font-serif text-xl font-bold text-[#262626] hover:text-[#650018] transition-colors">
-                <Link to="/offers/golden-triangle-5d-offer">
+                <Link to="/tour-packages/golden-triangle-tour">
                   5-Day Classic Golden Triangle (Delhi · Agra · Jaipur)
                 </Link>
               </h3>
@@ -488,10 +517,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenEnquiry, onOpenAIPlann
                   <span className="font-serif text-base font-bold text-[#650018]">Quote on Request</span>
                 </div>
                 <Link
-                  to="/offers/golden-triangle-5d-offer"
+                  to="/tour-packages/golden-triangle-tour"
                   className="px-4 py-2 bg-[#650018] text-white text-xs font-semibold rounded hover:bg-[#4d0012] transition-colors shadow-xs"
                 >
-                  View Offer
+                  View Tour
                 </Link>
               </div>
             </div>
@@ -521,8 +550,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenEnquiry, onOpenAIPlann
             >
               <div className="h-28 w-full overflow-hidden">
                 <img loading="lazy" decoding="async"
-                  src={dest.image}
-                  alt={dest.name}
+                  src={imageVariant(dest.image, 'w800')}
+                  alt={`${dest.name}, India travel destination`}
+                  width={400}
+                  height={300}
+                  onError={variantErrorHandler(dest.image, '/images/taj_mahal_hero.jpg')}
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                 />
               </div>
@@ -555,8 +587,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenEnquiry, onOpenAIPlann
             <article key={post.slug} className="bg-white rounded-lg border border-[#E8E1DA] overflow-hidden flex flex-col justify-between group">
               <div className="h-44 w-full overflow-hidden">
                 <img loading="lazy" decoding="async"
-                  src={post.image}
+                  src={imageVariant(post.image, 'w800')}
                   alt={post.title}
+                  width={800}
+                  height={450}
+                  onError={variantErrorHandler(post.image, '/images/taj_mahal_hero.jpg')}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
               </div>

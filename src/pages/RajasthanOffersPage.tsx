@@ -4,6 +4,7 @@ import { ShieldCheck, Check, Phone, MessageCircle, ArrowRight, ChevronDown } fro
 import { RAJASTHAN_OFFERS } from '../data/offers';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { priceLabel } from '../lib/price';
+import { imageVariant, variantErrorHandler } from '../components/ImageLightboxModal';
 
 interface RajasthanOffersPageProps {
   onOpenEnquiry: (packageName: string) => void;
@@ -42,6 +43,8 @@ export const RajasthanOffersPage: React.FC<RajasthanOffersPageProps> = ({ onOpen
           <img
             src="/images/amber_fort_jaipur.jpg"
             alt="Amber Fort Jaipur"
+            width={1200}
+            height={800}
             className="w-full h-full object-cover opacity-35"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#650018]/95 via-[#650018]/85 to-black/70" />
@@ -88,12 +91,12 @@ export const RajasthanOffersPage: React.FC<RajasthanOffersPageProps> = ({ onOpen
                 {/* Visual Thumbnail */}
                 <div className="lg:col-span-4 relative min-h-[220px] bg-black group overflow-hidden">
                   <img loading="lazy" decoding="async"
-                    src={offer.image || '/images/amber_fort_jaipur.jpg'}
+                    src={imageVariant(offer.image || '/images/amber_fort_jaipur.jpg', 'w800')}
                     alt={offer.title}
+                    width={600}
+                    height={440}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    onError={(e) => {
-                      (e.target as HTMLImageElement).src = '/images/taj_mahal_hero.jpg';
-                    }}
+                    onError={variantErrorHandler(offer.image || '/images/amber_fort_jaipur.jpg', '/images/taj_mahal_hero.jpg')}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20 pointer-events-none" />
 

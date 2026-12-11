@@ -5,6 +5,7 @@ import { RAJASTHAN_OFFERS, GOLDEN_TRIANGLE_OFFERS } from '../data/offers';
 import { TourOffer } from '../data/types';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { priceLabel } from '../lib/price';
+import { imageVariant, variantErrorHandler } from '../components/ImageLightboxModal';
 
 interface OffersHubPageProps {
   onOpenEnquiry: (context: string) => void;
@@ -20,12 +21,12 @@ const OfferCardItem: React.FC<{
         {/* Top Visual Image */}
         <div className="relative h-44 w-full bg-[#1A1A1A] overflow-hidden">
           <img loading="lazy" decoding="async"
-            src={offer.image || '/images/amber_fort_jaipur.jpg'}
+            src={imageVariant(offer.image || '/images/amber_fort_jaipur.jpg', 'w800')}
             alt={offer.title}
+            width={800}
+            height={450}
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-            onError={(e) => {
-              (e.target as HTMLImageElement).src = '/images/taj_mahal_hero.jpg';
-            }}
+            onError={variantErrorHandler(offer.image || '/images/amber_fort_jaipur.jpg', '/images/taj_mahal_hero.jpg')}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20" />
 

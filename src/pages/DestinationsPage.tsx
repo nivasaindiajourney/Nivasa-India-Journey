@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { MapPin, Sun, Clock, Check, ArrowRight, Phone, MessageCircle } from 'lucide-react';
 import { DESTINATIONS, getDestinationBySlug } from '../data/destinations';
+import { MarkdownContent } from '../components/MarkdownContent';
 import { TOUR_PACKAGES } from '../data/packages';
 import { TourCard } from '../components/TourCard';
 import { Breadcrumb } from '../components/Breadcrumb';
@@ -95,6 +96,13 @@ export const DestinationsPage: React.FC<DestinationsPageProps> = ({ onOpenEnquir
             ))}
           </div>
         </section>
+
+        {/* Travel guide: what to see, how long, getting there, best time */}
+        {destination.guide && (
+          <section className="bg-white rounded-xl border border-[#E8E1DA] p-6 sm:p-8 text-sm sm:text-base text-[#262626] leading-relaxed space-y-4">
+            <MarkdownContent content={destination.guide} />
+          </section>
+        )}
 
         {/* Tour Packages Covering this Destination */}
         <section className="space-y-6">

@@ -12,10 +12,10 @@ export const BLOG_POSTS_2027: BlogPost[] = [
   {
     slug: 'golden-triangle-tour-2027-guide',
     title: 'Golden Triangle Tour 2027: 7-Day India Itinerary, Best Time & e-Visa Guide',
-    seoTitle: 'Golden Triangle Tour 2027: Itinerary, Best Time & e-Visa',
+    seoTitle: 'Golden Triangle Tour 2027: 7-Day Itinerary & Taj Tips',
     category: 'Golden Triangle',
     excerpt:
-      'Planning your first trip to India in 2027? A day-by-day 7-day Delhi, Agra and Jaipur itinerary, the best months and 2027 festival dates, e-Visa steps, Taj Mahal sunrise tips and how a private driver tour works.',
+      'Day-by-day 7-day Delhi, Agra & Jaipur plan for 2027: best months, festival dates, e-Visa steps, the Taj Friday closure and how a private driver tour works.',
     publishDate: 'November 27, 2026',
     readTime: '11 min read',
     author: 'Nivasa Travel Team',
@@ -59,7 +59,7 @@ For most visitors from the USA, UK, Europe and Australia, a **private car with a
 ## A 7-day Golden Triangle itinerary for 2027
 1. **Day 1, Arrive in Delhi:** airport pickup and hotel check-in. Rest after the long flight, or take an easy evening walk at India Gate.
 2. **Day 2, Old and New Delhi:** a cycle-rickshaw ride through Chandni Chowk, Jama Masjid, Humayun's Tomb and Qutub Minar.
-3. **Day 3, Delhi to Agra (about 210 km, 3.5 hours on the Yamuna Expressway):** Agra Fort in the afternoon, then sunset at Mehtab Bagh, facing the Taj Mahal across the Yamuna River.
+3. **Day 3, Delhi to Agra (about 230 km, 3.5 to 4 hours on the Yamuna Expressway):** Agra Fort in the afternoon, then sunset at Mehtab Bagh, facing the Taj Mahal across the Yamuna River.
 4. **Day 4, Taj Mahal at sunrise, then Jaipur (about 240 km):** the gates open about 30 minutes before sunrise, the best light and the smallest crowds of the day. On the way to Jaipur, stop at Fatehpur Sikri and the Chand Baori stepwell at Abhaneri.
 5. **Day 5, Jaipur's forts and palaces:** Amber Fort, the City Palace, the Jantar Mantar observatory and a photo stop at Hawa Mahal.
 6. **Day 6, Jaipur at your pace:** block-printing and gem workshops, the bazaars, or a cooking class with a local family.

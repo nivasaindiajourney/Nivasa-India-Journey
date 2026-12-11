@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://nivasaindiajourney.com/</loc>
     <lastmod>2026-12-02</lastmod>
@@ -7,14 +7,26 @@
   <url>
     <loc>https://nivasaindiajourney.com/tour-packages</loc>
     <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nivasaindiajourney.com/tour-packages" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nivasaindiajourney.com/fr/circuit-inde" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://nivasaindiajourney.com/de/indien-rundreise" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nivasaindiajourney.com/tour-packages" />
   </url>
   <url>
     <loc>https://nivasaindiajourney.com/rajasthan-tours</loc>
     <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nivasaindiajourney.com/rajasthan-tours" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nivasaindiajourney.com/fr/circuit-rajasthan" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://nivasaindiajourney.com/de/rajasthan-rundreise" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nivasaindiajourney.com/rajasthan-tours" />
   </url>
   <url>
     <loc>https://nivasaindiajourney.com/golden-triangle-tour</loc>
     <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nivasaindiajourney.com/golden-triangle-tour" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nivasaindiajourney.com/fr/triangle-d-or-inde" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://nivasaindiajourney.com/de/goldenes-dreieck-indien" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nivasaindiajourney.com/golden-triangle-tour" />
   </url>
   <url>
     <loc>https://nivasaindiajourney.com/agra-tour-packages</loc>
@@ -83,6 +95,10 @@
   <url>
     <loc>https://nivasaindiajourney.com/car-rental-with-driver</loc>
     <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nivasaindiajourney.com/car-rental-with-driver" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nivasaindiajourney.com/fr/voyage-inde-avec-chauffeur" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://nivasaindiajourney.com/de/indien-privatreise-mit-fahrer" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nivasaindiajourney.com/car-rental-with-driver" />
   </url>
   <url>
     <loc>https://nivasaindiajourney.com/delhi-to-agra-cab</loc>
@@ -119,6 +135,10 @@
   <url>
     <loc>https://nivasaindiajourney.com/north-india-tour-packages</loc>
     <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nivasaindiajourney.com/north-india-tour-packages" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nivasaindiajourney.com/fr/circuit-inde-du-nord" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://nivasaindiajourney.com/de/nordindien-rundreise" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nivasaindiajourney.com/north-india-tour-packages" />
   </url>
   <url>
     <loc>https://nivasaindiajourney.com/luxury-india-tours</loc>
@@ -143,42 +163,82 @@
   <url>
     <loc>https://nivasaindiajourney.com/fr/circuit-inde</loc>
     <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nivasaindiajourney.com/tour-packages" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nivasaindiajourney.com/fr/circuit-inde" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://nivasaindiajourney.com/de/indien-rundreise" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nivasaindiajourney.com/tour-packages" />
   </url>
   <url>
     <loc>https://nivasaindiajourney.com/fr/circuit-rajasthan</loc>
     <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nivasaindiajourney.com/rajasthan-tours" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nivasaindiajourney.com/fr/circuit-rajasthan" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://nivasaindiajourney.com/de/rajasthan-rundreise" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nivasaindiajourney.com/rajasthan-tours" />
   </url>
   <url>
     <loc>https://nivasaindiajourney.com/fr/circuit-inde-du-nord</loc>
     <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nivasaindiajourney.com/north-india-tour-packages" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nivasaindiajourney.com/fr/circuit-inde-du-nord" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://nivasaindiajourney.com/de/nordindien-rundreise" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nivasaindiajourney.com/north-india-tour-packages" />
   </url>
   <url>
     <loc>https://nivasaindiajourney.com/fr/triangle-d-or-inde</loc>
     <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nivasaindiajourney.com/golden-triangle-tour" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nivasaindiajourney.com/fr/triangle-d-or-inde" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://nivasaindiajourney.com/de/goldenes-dreieck-indien" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nivasaindiajourney.com/golden-triangle-tour" />
   </url>
   <url>
     <loc>https://nivasaindiajourney.com/fr/voyage-inde-avec-chauffeur</loc>
     <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nivasaindiajourney.com/car-rental-with-driver" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nivasaindiajourney.com/fr/voyage-inde-avec-chauffeur" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://nivasaindiajourney.com/de/indien-privatreise-mit-fahrer" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nivasaindiajourney.com/car-rental-with-driver" />
   </url>
   <url>
     <loc>https://nivasaindiajourney.com/de/indien-rundreise</loc>
     <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nivasaindiajourney.com/tour-packages" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nivasaindiajourney.com/fr/circuit-inde" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://nivasaindiajourney.com/de/indien-rundreise" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nivasaindiajourney.com/tour-packages" />
   </url>
   <url>
     <loc>https://nivasaindiajourney.com/de/rajasthan-rundreise</loc>
     <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nivasaindiajourney.com/rajasthan-tours" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nivasaindiajourney.com/fr/circuit-rajasthan" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://nivasaindiajourney.com/de/rajasthan-rundreise" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nivasaindiajourney.com/rajasthan-tours" />
   </url>
   <url>
     <loc>https://nivasaindiajourney.com/de/nordindien-rundreise</loc>
     <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nivasaindiajourney.com/north-india-tour-packages" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nivasaindiajourney.com/fr/circuit-inde-du-nord" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://nivasaindiajourney.com/de/nordindien-rundreise" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nivasaindiajourney.com/north-india-tour-packages" />
   </url>
   <url>
     <loc>https://nivasaindiajourney.com/de/goldenes-dreieck-indien</loc>
     <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nivasaindiajourney.com/golden-triangle-tour" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nivasaindiajourney.com/fr/triangle-d-or-inde" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://nivasaindiajourney.com/de/goldenes-dreieck-indien" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nivasaindiajourney.com/golden-triangle-tour" />
   </url>
   <url>
     <loc>https://nivasaindiajourney.com/de/indien-privatreise-mit-fahrer</loc>
     <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nivasaindiajourney.com/car-rental-with-driver" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nivasaindiajourney.com/fr/voyage-inde-avec-chauffeur" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://nivasaindiajourney.com/de/indien-privatreise-mit-fahrer" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nivasaindiajourney.com/car-rental-with-driver" />
   </url>
   <url>
     <loc>https://nivasaindiajourney.com/destinations</loc>
@@ -253,10 +313,6 @@
     <lastmod>2026-11-27</lastmod>
   </url>
   <url>
-    <loc>https://nivasaindiajourney.com/offers/golden-triangle-5d-offer</loc>
-    <lastmod>2026-11-27</lastmod>
-  </url>
-  <url>
     <loc>https://nivasaindiajourney.com/offers/golden-triangle-same-day-offer</loc>
     <lastmod>2026-11-27</lastmod>
   </url>
@@ -267,6 +323,14 @@
   <url>
     <loc>https://nivasaindiajourney.com/travel-blog</loc>
     <lastmod>2026-11-02</lastmod>
+  </url>
+  <url>
+    <loc>https://nivasaindiajourney.com/travel-blog/is-it-safe-to-hire-a-driver-in-india</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://nivasaindiajourney.com/travel-blog/how-to-choose-a-golden-triangle-tour-operator</loc>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://nivasaindiajourney.com/travel-blog/braj-holi-2027-barsana-vrindavan</loc>
@@ -327,10 +391,6 @@
   <url>
     <loc>https://nivasaindiajourney.com/travel-blog/rajasthan-trip-plan-2027</loc>
     <lastmod>2026-11-27</lastmod>
-  </url>
-  <url>
-    <loc>https://nivasaindiajourney.com/travel-blog/golden-triangle-tour-complete-guide</loc>
-    <lastmod>2026-10-15</lastmod>
   </url>
   <url>
     <loc>https://nivasaindiajourney.com/travel-blog/best-places-to-visit-rajasthan</loc>

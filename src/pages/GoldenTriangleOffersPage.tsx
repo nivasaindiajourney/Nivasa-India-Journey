@@ -4,6 +4,7 @@ import { Check, Phone, MessageCircle, ArrowRight, ChevronDown, ShieldCheck } fro
 import { GOLDEN_TRIANGLE_OFFERS } from '../data/offers';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { priceLabel } from '../lib/price';
+import { imageVariant, variantErrorHandler } from '../components/ImageLightboxModal';
 
 interface GoldenTriangleOffersPageProps {
   onOpenEnquiry: (packageName: string) => void;
@@ -42,6 +43,8 @@ export const GoldenTriangleOffersPage: React.FC<GoldenTriangleOffersPageProps> =
           <img
             src="/images/taj_mahal_hero.jpg"
             alt="Taj Mahal Agra"
+            width={1200}
+            height={800}
             className="w-full h-full object-cover opacity-40"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#650018]/95 via-[#650018]/85 to-black/70" />
@@ -88,12 +91,12 @@ export const GoldenTriangleOffersPage: React.FC<GoldenTriangleOffersPageProps> =
                 {/* Visual Thumbnail */}
                 <div className="lg:col-span-4 relative min-h-[220px] bg-black group overflow-hidden">
                   <img loading="lazy" decoding="async"
-                    src={offer.image || '/images/taj_mahal_hero.jpg'}
+                    src={imageVariant(offer.image || '/images/taj_mahal_hero.jpg', 'w800')}
                     alt={offer.title}
+                    width={600}
+                    height={440}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    onError={(e) => {
-                      (e.target as HTMLImageElement).src = '/images/amber_fort_jaipur.jpg';
-                    }}
+                    onError={variantErrorHandler(offer.image || '/images/taj_mahal_hero.jpg', '/images/amber_fort_jaipur.jpg')}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20 pointer-events-none" />
 

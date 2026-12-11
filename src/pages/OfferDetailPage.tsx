@@ -130,6 +130,8 @@ export const OfferDetailPage: React.FC<OfferDetailPageProps> = ({ onOpenEnquiry 
             <img
               src={offer.image || '/images/amber_fort_jaipur.jpg'}
               alt={offer.title}
+              width={1200}
+              height={800}
               onClick={() => {
                 setLightboxIndex(0);
                 setLightboxOpen(true);

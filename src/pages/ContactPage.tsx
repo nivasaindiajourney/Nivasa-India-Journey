@@ -40,7 +40,7 @@ export const ContactPage: React.FC = () => {
   const getWhatsAppDirectUrl = () => {
     const text = `Hello Nivasa India Journey, I would like to get in touch:
 • Name: ${name || 'Traveller'}
-• Phone: ${phone || 'Not specified'}
+• Email: ${email || 'Not specified'}
 • Preferred Tour: ${destination}
 • Message: ${message || 'Please send customized tour details.'}`;
     return `https://wa.me/918126716179?text=${encodeURIComponent(text)}`;
@@ -161,7 +161,7 @@ export const ContactPage: React.FC = () => {
               <CheckCircle className="w-12 h-12 text-emerald-600 mx-auto" />
               <h3 className="font-serif text-xl font-bold text-[#650018]">Enquiry Successfully Sent!</h3>
               <p className="text-xs text-[#262626] max-w-sm mx-auto leading-relaxed">
-                Thank you, <strong>{name}</strong>. Our senior itinerary manager will review your request and contact you at <strong>{phone}</strong> shortly.
+                Thank you, <strong>{name}</strong>. Our senior itinerary manager will review your request and email you at <strong>{email}</strong> within 24 hours.
               </p>
               <div className="pt-2 flex flex-col sm:flex-row gap-3 justify-center">
                 <a
@@ -202,7 +202,7 @@ export const ContactPage: React.FC = () => {
                   <input id="contact-your-full-name" autoComplete="name"
                     type="text"
                     required
-                    placeholder="e.g. Vikramaditya Rathore"
+                    placeholder="e.g. Emma Watson"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     className="w-full px-3 py-2 border border-[#E8E1DA] rounded focus:border-[#650018] text-xs"
@@ -210,11 +210,10 @@ export const ContactPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label htmlFor="contact-phone-whatsapp-number" className="block font-medium text-[#262626] mb-1">Phone / WhatsApp Number *</label>
+                  <label htmlFor="contact-phone-whatsapp-number" className="block font-medium text-[#262626] mb-1">Phone / WhatsApp Number <span className="font-normal text-[#6B7280]">(optional)</span></label>
                   <input id="contact-phone-whatsapp-number" autoComplete="tel"
                     type="tel"
-                    required
-                    placeholder="+91 8126716179"
+                    placeholder="With country code, e.g. +1 555 123 4567"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     className="w-full px-3 py-2 border border-[#E8E1DA] rounded focus:border-[#650018] text-xs"
@@ -224,9 +223,10 @@ export const ContactPage: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="contact-email-address" className="block font-medium text-[#262626] mb-1">Email Address</label>
+                  <label htmlFor="contact-email-address" className="block font-medium text-[#262626] mb-1">Email Address *</label>
                   <input id="contact-email-address" autoComplete="email"
                     type="email"
+                    required
                     placeholder="email@example.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}

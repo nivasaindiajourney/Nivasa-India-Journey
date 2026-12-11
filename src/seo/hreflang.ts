@@ -16,8 +16,8 @@ export const HREFLANG_GROUPS: Partial<Record<SiteLang, string>>[] = [
 
 const HREFLANG_CODE: Record<SiteLang, string> = { en: 'en', fr: 'fr', de: 'de' };
 
-export const OG_LOCALE: Record<SiteLang, string> = { en: 'en_IN', fr: 'fr_FR', de: 'de_DE' };
-export const HTML_LANG: Record<SiteLang, string> = { en: 'en-IN', fr: 'fr', de: 'de' };
+export const OG_LOCALE: Record<SiteLang, string> = { en: 'en_US', fr: 'fr_FR', de: 'de_DE' };
+export const HTML_LANG: Record<SiteLang, string> = { en: 'en', fr: 'fr', de: 'de' };
 
 /** hreflang alternates for a canonical path, or [] when it has no other-language version. */
 export const alternatesFor = (canonicalPath: string): { hreflang: string; path: string }[] => {

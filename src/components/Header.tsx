@@ -63,9 +63,8 @@ export const Header: React.FC<HeaderProps> = ({ onOpenEnquiry, onOpenAIPlanner }
           <img
             src="/logo.png"
             alt="Nivasa India Journey"
-            width={600}
-            height={324}
-            fetchPriority="high"
+            width={360}
+            height={194}
             className="h-14 sm:h-16 w-auto object-contain py-1"
           />
         </Link>
@@ -188,11 +187,11 @@ export const Header: React.FC<HeaderProps> = ({ onOpenEnquiry, onOpenAIPlanner }
                   With Spiritual Varanasi (8D/7N)
                 </Link>
                 <Link
-                  to="/offers/golden-triangle-tour-offers"
+                  to="/travel-blog/golden-triangle-tour-2027-guide"
                   onClick={() => setGoldenTriangleDropdown(false)}
                   className="block px-4 py-2 text-xs text-[#C6A15B] font-semibold hover:bg-[#FAF7F2]"
                 >
-                  ★ Golden Triangle Offers
+                  Golden Triangle Travel Guide 2027
                 </Link>
               </div>
             )}

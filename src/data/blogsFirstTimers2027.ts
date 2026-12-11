@@ -208,10 +208,10 @@ You do not have to, but many first-time visitors find a private tour takes the s
   {
     slug: 'how-to-plan-a-trip-to-india-2027',
     title: 'How to Plan a Trip to India in 2027: A Step-by-Step Guide for First-Timers',
-    seoTitle: 'How to Plan a Trip to India in 2027: Step-by-Step Guide',
+    seoTitle: 'How to Plan a Trip to India (2027): 8 Steps, Costs & Visa',
     category: 'India Travel Tips',
     excerpt:
-      'How to visit India for the first time in 2027, in 8 clear steps: choose your season, decide how many days, pick a route, apply for the e-Visa, set a budget, choose how to travel, book hotels and prepare for arrival.',
+      'Plan your first India trip in 8 steps: best months, how many days, the official e-Visa, a budget by travel style and a sample Golden Triangle route.',
     publishDate: 'November 28, 2026',
     readTime: '10 min read',
     author: 'Nivasa Travel Team',

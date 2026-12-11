@@ -21,6 +21,7 @@ import { TOUR_PACKAGES, isInCategory } from '../data/packages';
 import { TourCard } from '../components/TourCard';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { HeroVideo } from '../components/HeroVideo';
+import { imageVariant, variantErrorHandler } from '../components/ImageLightboxModal';
 
 interface TourListingPageProps {
   categoryFilter?: 'rajasthan' | 'golden-triangle' | 'agra-taj' | 'delhi' | 'same-day';
@@ -197,6 +198,8 @@ export const TourListingPage: React.FC<TourListingPageProps> = ({
             <img
               src={SCENIC_HERO_PHOTOS[activePhotoIdx].url}
               alt={SCENIC_HERO_PHOTOS[activePhotoIdx].caption}
+              width={1400}
+              height={600}
               className="w-full h-full object-cover opacity-75 transition-opacity duration-700"
             />
           )}
@@ -363,12 +366,12 @@ export const TourListingPage: React.FC<TourListingPageProps> = ({
                 >
                   <div className="w-14 h-14 rounded-full overflow-hidden shadow-xs mb-1.5 border border-white/60 relative">
                     <img loading="lazy" decoding="async"
-                      src={dest.image}
+                      src={imageVariant(dest.image, 'w800')}
                       alt={dest.name}
+                      width={400}
+                      height={400}
                       className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
-                      onError={(e) => {
-                        (e.target as HTMLImageElement).src = '/images/taj_mahal_hero.jpg';
-                      }}
+                      onError={variantErrorHandler(dest.image, '/images/taj_mahal_hero.jpg')}
                     />
                   </div>
                   <span className={`text-xs font-bold ${isSelected ? 'text-[#650018]' : 'text-[#262626]'}`}>

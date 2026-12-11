@@ -1,6 +1,33 @@
 import React, { useEffect, useCallback } from 'react';
 import { X, ChevronLeft, ChevronRight, Camera, MapPin, ZoomIn } from 'lucide-react';
 
+/**
+ * Resized WebP copies of every JPG under public/images live in /images/w800/ (800px wide)
+ * and /images/w120/ (120px wide), at the same relative path with a .webp extension.
+ * Regenerate them (sharp) whenever a JPG is added to public/images; if a copy is missing,
+ * variantErrorHandler falls back to the original JPG.
+ * Anything outside /images/ (remote URLs, other folders) is returned unchanged.
+ */
+export type ImageVariant = 'w800' | 'w120';
+export const imageVariant = (src: string | undefined, size: ImageVariant): string => {
+  if (!src) return '';
+  const m = /^\/images\/(?!w800\/|w120\/)(.+)\.jpe?g$/i.exec(src);
+  return m ? `/images/${size}/${m[1]}.webp` : src;
+};
+
+/** onError for a resized variant: retry the original file first, then the given fallback. */
+export const variantErrorHandler = (original: string, fallback: string) =>
+  (e: React.SyntheticEvent<HTMLImageElement>) => {
+    const target = e.currentTarget;
+    const current = target.getAttribute('src') || '';
+    if (original && current !== original && current !== fallback) {
+      target.src = original;
+    } else if (current !== fallback) {
+      target.src = fallback;
+    }
+  };
+
+
 export interface LightboxImage {
   url: string;
   title: string;
@@ -129,7 +156,9 @@ export const ImageLightboxModal: React.FC<ImageLightboxModalProps> = ({
             key={current.url}
             src={current.url}
             alt={current.title}
-            className="max-h-[70vh] max-w-[90vw] object-contain rounded-lg shadow-2xl transition-all duration-300"
+            width={1200}
+            height={800}
+            className="w-auto h-auto max-h-[70vh] max-w-[90vw] object-contain rounded-lg shadow-2xl transition-all duration-300"
             onError={(e) => {
               (e.target as HTMLImageElement).src = '/images/taj_mahal_hero.jpg';
             }}
@@ -176,12 +205,14 @@ export const ImageLightboxModal: React.FC<ImageLightboxModalProps> = ({
                 aria-label={`View ${img.title}`}
               >
                 <img
-                  src={img.url}
-                  alt=""
+                  src={imageVariant(img.url, 'w120')}
+                  alt={img.title}
+                  width={64}
+                  height={64}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover"
-                  onError={(e) => {
-                    (e.target as HTMLImageElement).src = '/images/amber_fort_jaipur.jpg';
-                  }}
+                  onError={variantErrorHandler(img.url, '/images/amber_fort_jaipur.jpg')}
                 />
                 {img.day && (
                   <span className="absolute bottom-0 inset-x-0 bg-black/70 text-[9px] text-white font-bold text-center leading-tight py-0.5">

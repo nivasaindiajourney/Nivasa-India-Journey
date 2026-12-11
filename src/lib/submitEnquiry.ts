@@ -3,8 +3,9 @@ import { trackEvent } from './analytics';
 export interface EnquiryPayload {
   source: 'enquiry-modal' | 'contact-page';
   fullName: string;
-  phone: string;
-  email?: string;
+  /** Optional: international visitors often prefer to give only an email. */
+  phone?: string;
+  email: string;
   destination?: string;
   travelDate?: string;
   travellers?: string;
@@ -32,7 +33,7 @@ export async function submitEnquiry(payload: EnquiryPayload): Promise<void> {
       /* non-JSON response */
     }
     if (!res.ok || !data.ok) {
-      throw new Error(data.error || 'Something went wrong. Please call or WhatsApp us on +91 8126716179.');
+      throw new Error(data.error || 'Something went wrong. Please email booking@nivasaindiajourney.com or WhatsApp us on +91 8126716179.');
     }
     // Conversion for GTM. The server also answers ok to bots that fill the honeypot, so skip those.
     // Only the form and tour name are sent: never the visitor's name, phone, email or message.

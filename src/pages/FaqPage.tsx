@@ -25,7 +25,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onOpenEnquiry }) => {
           Answers to Common Questions
         </span>
         <h1 className="font-serif text-3xl sm:text-4xl font-bold text-[#650018]">
-          Frequently Asked Questions
+          India Private Tour FAQs: Booking, Drivers, Payment &amp; Taj Mahal Timings
         </h1>
         <p className="text-xs sm:text-sm text-[#6B7280] leading-relaxed">
           Find accurate, up-to-date answers on booking procedures, vehicle standards, private chauffeurs, cancellation terms, and monument timings.
@@ -62,6 +62,8 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onOpenEnquiry }) => {
           const isOpen = openIndex === idx;
           return (
             <div key={idx} className="bg-white rounded-lg border border-[#E8E1DA] overflow-hidden">
+              {/* Question in an h3 so it stays a heading for search engines and AI answer tools (accordion pattern: h3 > button) */}
+              <h3 className="m-0">
               <button
                 onClick={() => setOpenIndex(isOpen ? null : idx)}
                 aria-expanded={isOpen}
@@ -72,6 +74,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onOpenEnquiry }) => {
                   className={`w-4 h-4 text-[#C6A15B] shrink-0 mt-1 transition-transform ${isOpen ? 'rotate-180' : ''}`}
                 />
               </button>
+              </h3>
               {/* Always in the HTML (crawlers see every answer); collapsed ones are just hidden */}
               <div
                 hidden={!isOpen}

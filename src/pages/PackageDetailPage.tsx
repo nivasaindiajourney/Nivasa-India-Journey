@@ -29,7 +29,7 @@ import { getPackageBySlug, TOUR_PACKAGES } from '../data/packages';
 import { getGuidesForPackage } from '../data/blogs';
 import { DESTINATIONS } from '../data/destinations';
 import { Breadcrumb } from '../components/Breadcrumb';
-import { ImageLightboxModal, LightboxImage } from '../components/ImageLightboxModal';
+import { ImageLightboxModal, LightboxImage, imageVariant, variantErrorHandler } from '../components/ImageLightboxModal';
 import { HeroVideo } from '../components/HeroVideo';
 import { priceLabel } from '../lib/price';
 
@@ -199,6 +199,8 @@ export const PackageDetailPage: React.FC<PackageDetailPageProps> = ({ onOpenEnqu
               <img
                 src={allMediaImages[selectedPhotoIndex]?.url || tour.featuredImage}
                 alt={tour.title}
+                width={1400}
+                height={800}
                 className="w-full h-full object-cover group-hover:scale-105 transition-all duration-700"
                 onError={(e) => {
                   (e.target as HTMLImageElement).src = '/images/taj_mahal_hero.jpg';
@@ -308,12 +310,12 @@ export const PackageDetailPage: React.FC<PackageDetailPageProps> = ({ onOpenEnqu
                   title="Click to view full screen popup"
                 >
                   <img loading="lazy" decoding="async"
-                    src={media.url}
+                    src={imageVariant(media.url, 'w800')}
                     alt={media.title}
+                    width={400}
+                    height={300}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    onError={(e) => {
-                      (e.target as HTMLImageElement).src = '/images/amber_fort_jaipur.jpg';
-                    }}
+                    onError={variantErrorHandler(media.url, '/images/amber_fort_jaipur.jpg')}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
 
@@ -550,8 +552,11 @@ export const PackageDetailPage: React.FC<PackageDetailPageProps> = ({ onOpenEnqu
                     {!isOpen && item.image && (
                       <div className="hidden sm:block w-14 h-14 rounded-md overflow-hidden border border-[#E8E1DA] shadow-xs relative">
                         <img
-                          src={item.image}
+                          src={imageVariant(item.image, 'w120')}
                           alt={item.title}
+                          width={56}
+                          height={56}
+                          onError={variantErrorHandler(item.image, '/images/taj_mahal_hero.jpg')}
                           className="w-full h-full object-cover"
                           loading="lazy"
                         />
@@ -582,6 +587,8 @@ export const PackageDetailPage: React.FC<PackageDetailPageProps> = ({ onOpenEnqu
                           <img
                             src={item.image}
                             alt={item.title}
+                            width={1200}
+                            height={600}
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                             loading="lazy"
                           />
@@ -649,7 +656,7 @@ export const PackageDetailPage: React.FC<PackageDetailPageProps> = ({ onOpenEnqu
                           <Bed className="w-3.5 h-3.5 text-[#C6A15B]" />
                           <span>Overnight Stay:</span>
                         </div>
-                        <p className="text-[#6B7280]">{item.stay || 'Heritage Haveli Hotel'}</p>
+                        <p className="text-[#6B7280]">{item.stay || 'Hotel as per your chosen category'}</p>
                       </div>
 
                       <div className="space-y-1">
@@ -813,8 +820,11 @@ export const PackageDetailPage: React.FC<PackageDetailPageProps> = ({ onOpenEnqu
                 <img
                   loading="lazy"
                   decoding="async"
-                  src={post.image}
+                  src={imageVariant(post.image, 'w800')}
                   alt={post.title}
+                  width={600}
+                  height={288}
+                  onError={variantErrorHandler(post.image, '/images/taj_mahal_hero.jpg')}
                   className="h-36 w-full object-cover"
                 />
                 <div className="p-5 space-y-2">

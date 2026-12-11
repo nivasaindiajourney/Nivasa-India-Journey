@@ -14,7 +14,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
     durationNights: 7,
     startingPrice: 'Quote on Request',
     priceNote: 'Inclusive of dedicated private AC Sedan/SUV, heritage stays & monument guides',
-    overview: 'Experience the regal heart of India across the fabled desert kingdom of Rajasthan. Wander through Jaipur’s terracotta palaces, stand atop Jodhpur’s impregnable Mehrangarh Fort, cross the sacred ghats of Pushkar, and cruise the shimmering waters of Lake Pichola in romantic Udaipur.',
+    overview: 'An 8-day private tour of Rajasthan’s best-known cities, starting in Jaipur and ending in Udaipur. You spend 2 nights in Jaipur for Amber Fort, the City Palace and Hawa Mahal, stop at Pushkar’s lake and Brahma Temple, then spend 2 nights in Jodhpur below Mehrangarh Fort. On the way south you see the Ranakpur Jain temple, and you finish with 3 nights in Udaipur, including a private sunset boat ride on Lake Pichola. You travel in one private air-conditioned car with the same driver, stay in 3-star and 4-star heritage hotels, and have licensed local guides in Jaipur, Jodhpur and Udaipur.',
     idealFor: 'Couples, heritage enthusiasts, and families seeking an authentic royal cultural immersion.',
     highlights: [
       'Private guided excursion of Amber Fort and the dazzling Sheesh Mahal',
@@ -137,7 +137,8 @@ export const TOUR_PACKAGES: TourPackage[] = [
       {
         day: 8,
         title: 'Udaipur Departure',
-        description: 'Enjoy a leisurely breakfast overlooking the morning lake waters. Your private chauffeur transfers you to Udaipur Airport (UDR) or Railway Station for your onward journey with unforgettable royal memories.',
+        description: 'Breakfast at your hotel, with time for a last walk by the lake. Your driver then takes you to Udaipur Airport (UDR) or the railway station for your onward journey.',
+        stay: 'No overnight stay (departure from Udaipur)',
         meals: 'Breakfast included',
         image: '/images/day8_udaipur_departure.jpg',
         timeOfDay: 'Morning Lakeside Farewell & Chauffeur Drop',
@@ -187,7 +188,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
     ],
     isFeatured: true,
     isOffer: true,
-    offerTag: 'Bestseller'
+    offerTag: 'Classic Route'
   },
   {
     id: 'raj-02',
@@ -201,7 +202,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
     durationNights: 3,
     startingPrice: 'Quote on Request',
     priceNote: 'Includes luxury Swiss tent stay with desert camel safari & gala dinner',
-    overview: 'Journey deep into the Thar Desert to the living sandstone citadel of Jaisalmer. Explore golden havelis with intricate jali latticework, visit the mysterious abandoned village of Kuldhara, and spend an unforgettable starlit night in luxury Swiss desert camps with folk music and camel safaris.',
+    overview: 'A 4-day, 3-night private tour of Jaisalmer in the Thar Desert of western Rajasthan. You spend 2 nights in a city hotel to see Jaisalmer Fort, which people still live in, its Jain temples and the carved merchant havelis. Then you visit the abandoned village of Kuldhara and spend 1 night in a Swiss-tent desert camp at the Sam dunes, with a sunset camel ride, folk dance and dinner. The tour starts and ends at Jaisalmer airport or railway station, with a private air-conditioned car for all transfers and sightseeing.',
     idealFor: 'Adventure seekers, couples, photographers, and lovers of desert landscapes.',
     highlights: [
       'Walk inside the living Golden Fort (Sonar Qila) housing active families and shops',
@@ -261,7 +262,8 @@ export const TOUR_PACKAGES: TourPackage[] = [
       {
         day: 4,
         title: 'Sunrise over Desert & Departure',
-        description: 'Awaken early to witness the sun rise over the golden sands. After breakfast, transfer back to Jaisalmer Airport or Railway Station for your return trip.',
+        description: 'Get up early to watch the sunrise over the dunes. After breakfast at the camp, your driver takes you back to Jaisalmer Airport or the railway station for your onward journey.',
+        stay: 'No overnight stay (departure from Jaisalmer)',
         meals: 'Breakfast included',
         image: '/images/jaisalmer_desert_camel.jpg',
         timeOfDay: 'Morning Dunes & Chauffeur Drop',
@@ -312,7 +314,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
     durationNights: 2,
     startingPrice: 'Quote on Request',
     priceNote: 'Private AC car, heritage hotel stay & guided fort tours',
-    overview: 'Discover why Jaipur was India’s first planned heritage city. From hilltop fortresses overlooking rugged Aravalli ridges to exquisite pink sandstone courtyards, authentic textile block-printing workshops, and mouthwatering culinary traditions.',
+    overview: 'A 3-day, 2-night private tour of Jaipur, the capital of Rajasthan. Day 2 covers the hill forts (Amber, Jaigarh and Nahargarh), Jantar Mantar and the City Palace. The other two days add the Albert Hall Museum, the old-city bazaars, the Panna Meena stepwell and Hawa Mahal. You can start at Jaipur airport or railway station, or be picked up in Delhi or Gurugram. The tour includes a heritage hotel with breakfast and dinner, a private air-conditioned car, and a guide at Amber Fort and the City Palace.',
     idealFor: 'Short weekend breaks, cultural breaks, culinary explorers, and shopping enthusiasts.',
     highlights: [
       'Amer Fort guided tour with Sheesh Mahal and Maota lake vistas',
@@ -346,6 +348,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
         day: 3,
         title: 'Panna Meena Stepwell, Hawa Mahal & Departure',
         description: 'Morning visit to the geometric wonder of Panna Meena Kund stepwell and the outer arcade of Hawa Mahal. Sample authentic lassi at MI Road before your transfer to airport/station.',
+        stay: 'No overnight stay (departure from Jaipur)',
         meals: 'Breakfast included',
         image: '/images/royal_heritage_haveli.jpg',
         timeOfDay: 'Morning to Midday',
@@ -384,7 +387,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
     durationNights: 2,
     startingPrice: 'Quote on Request',
     priceNote: 'Includes scheduled wildlife jungle safaris and resort stay',
-    overview: 'Track the majestic Royal Bengal Tiger amidst the deciduous dry forests, ancient ruins, and historic lakes of Ranthambore National Park, dominated by the 10th-century UNESCO Ranthambore Fort.',
+    overview: 'A 3-day, 2-night wildlife trip to Ranthambore National Park in eastern Rajasthan, one of the best places in India to look for wild tigers. You stay at a jungle resort near the park and take two forest department safaris, one in the morning and one in the afternoon, in an open Gypsy or Canter with a naturalist. On the last morning you visit Ranthambore Fort, a UNESCO-listed hill fort inside the reserve. Tiger sightings are never guaranteed. The park is about 3.5 to 4 hours by road from Jaipur, and its main zones close for the monsoon, roughly July to September.',
     idealFor: 'Wildlife photographers, nature enthusiasts, birdwatchers, and adventure families.',
     highlights: [
       'Two guided open-top Jungle Safaris (Jeep/Canter) into prime tiger zones',
@@ -396,7 +399,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
       {
         day: 1,
         title: 'Arrival in Sawai Madhopur / Ranthambore',
-        description: 'Pick up from Sawai Madhopur railway station or private drive from Jaipur (3 hours). Check in to wildlife resort. Relax by the pool. Evening nature walk and wildlife documentary screening.',
+        description: 'Pick up from Sawai Madhopur railway station or private drive from Jaipur (about 180 km, 3.5 to 4 hours). Check in to wildlife resort. Relax by the pool. Evening nature walk and wildlife documentary screening.',
         stay: 'Jungle Resort, Ranthambore',
         meals: 'Lunch & Dinner',
         image: '/images/ranthambore_tiger.jpg',
@@ -417,6 +420,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
         day: 3,
         title: 'Ranthambore Fort Visit & Departure',
         description: 'Post breakfast, hike or drive up to the massive Ranthambore Fort within the tiger reserve. Check out and transfer to Sawai Madhopur railway station or onward to Jaipur/Delhi.',
+        stay: 'No overnight stay (departure from Ranthambore)',
         meals: 'Breakfast included',
         image: '/images/amber_fort_jaipur.jpg',
         timeOfDay: 'Morning',
@@ -457,7 +461,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
     durationNights: 4,
     startingPrice: 'Quote on Request',
     priceNote: 'Includes private air-conditioned vehicle throughout and 4-star stays',
-    overview: 'India’s most celebrated travel circuit connecting the nation’s historic capitals. Marvel at the Mughal splendour of Old & New Delhi, witness the ethereal sunrise over the Taj Mahal in Agra, and immerse yourself in the majestic pink sandstone palaces and hilltop fortresses of Jaipur.',
+    overview: 'A 5-day, 4-night private tour of Delhi, Agra and Jaipur that starts and ends in Delhi. Day 1 covers Old and New Delhi, including a cycle-rickshaw ride in Chandni Chowk and Humayun’s Tomb. On Day 2 you drive to Agra (about 230 km, 3.5 to 4 hours on the Yamuna Expressway) for Agra Fort and sunset at Mehtab Bagh. Day 3 starts with the Taj Mahal at sunrise, then Fatehpur Sikri on the way to Jaipur. Day 4 is Amber Fort, the City Palace, Jantar Mantar and Hawa Mahal. The same private car and driver stay with you throughout, with 4-star or heritage hotels and licensed guides in each city.',
     idealFor: 'First-time visitors to India, international travelers, families, and history buffs.',
     highlights: [
       'Taj Mahal sunrise guided tour with guaranteed licensed monument guide',
@@ -480,12 +484,12 @@ export const TOUR_PACKAGES: TourPackage[] = [
       {
         day: 2,
         title: 'Delhi to Agra via Yamuna Expressway & Agra Fort',
-        description: 'Morning drive to Agra along the smooth Yamuna Expressway (3.5 hours). Check into hotel. Afternoon visit to the red sandstone Agra Fort, where Mughal Emperor Shah Jahan spent his final years gazing at the Taj Mahal. Sunset stroll in Mehtab Bagh gardens.',
+        description: 'Morning drive to Agra on the Yamuna Expressway (about 230 km, 3.5 to 4 hours). Check into hotel. Afternoon visit to the red sandstone Agra Fort, where Mughal Emperor Shah Jahan spent his final years gazing at the Taj Mahal. Sunset stroll in Mehtab Bagh gardens.',
         stay: 'Heritage/4-Star Hotel, Agra',
         meals: 'Breakfast & Dinner',
         image: '/images/agra_fort.jpg',
         timeOfDay: 'Morning Highway + Afternoon Fort',
-        approxDuration: '3.5h Highway, 3h Sightseeing'
+        approxDuration: '3.5-4h Highway, 3h Sightseeing'
       },
       {
         day: 3,
@@ -510,11 +514,12 @@ export const TOUR_PACKAGES: TourPackage[] = [
       {
         day: 5,
         title: 'Jaipur to Delhi Departure',
-        description: 'Leisurely breakfast. Drive back to Delhi via the express highway (approx. 4 hours). Drop-off at New Delhi Airport or your preferred Delhi hotel for onward journeys.',
+        description: 'Breakfast at your hotel, then drive back to Delhi (about 270 km, roughly 5 to 6 hours depending on traffic). Drop-off at Delhi Airport or your Delhi hotel for your onward journey.',
+        stay: 'No overnight stay (drop-off in Delhi)',
         meals: 'Breakfast included',
         image: '/images/delhi_humayun_tomb.jpg',
         timeOfDay: 'Morning Drive',
-        approxDuration: '4 Hours Highway'
+        approxDuration: '5-6 Hours Highway'
       }
     ],
     inclusions: [
@@ -549,7 +554,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
     ],
     isFeatured: true,
     isOffer: true,
-    offerTag: 'Most Popular'
+    offerTag: 'Private Tour'
   },
   {
     id: 'gt-02',
@@ -563,7 +568,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
     durationNights: 6,
     startingPrice: 'Quote on Request',
     priceNote: 'Includes Lake Pichola boat cruise and heritage lakeside stays',
-    overview: 'Combine India’s classic Golden Triangle with Rajasthan’s most romantic city of lakes. After exploring the monuments of Delhi, Agra, and Jaipur, travel south to Udaipur to relax along Lake Pichola surrounded by palatial marble architecture.',
+    overview: 'A 7-day, 6-night private tour that adds Udaipur to the classic Golden Triangle. You spend a day in Delhi, drive to Agra (about 230 km, 3.5 to 4 hours on the Yamuna Expressway) for Agra Fort and the Taj Mahal at sunrise, and stop at Fatehpur Sikri on the way to 2 nights in Jaipur. On Day 5 you travel on to Udaipur by road (about 6 to 7 hours) or by a short flight. There you have 2 nights for the City Palace, Jagdish Temple and a boat ride on Lake Pichola. The tour ends at Udaipur Airport.',
     idealFor: 'Honeymooners, couples, and leisure travellers wanting both monumental history and lakeside tranquility.',
     highlights: [
       'Complete Golden Triangle highlights (Delhi, Agra Taj Mahal, Jaipur Amer Fort)',
@@ -573,12 +578,12 @@ export const TOUR_PACKAGES: TourPackage[] = [
     ],
     itinerary: [
       { day: 1, title: 'Delhi Arrival & Capital Monuments', description: 'Arrive in Delhi; visit Qutub Minar, Humayun’s Tomb, and India Gate.', stay: 'Delhi Hotel', meals: 'Dinner', image: '/images/delhi_qutub_minar.jpg', timeOfDay: 'Afternoon', approxDuration: '5 Hours' },
-      { day: 2, title: 'Delhi to Agra & Agra Fort', description: 'Drive via Yamuna Expressway; visit Agra Fort and Mehtab Bagh at sunset.', stay: 'Agra Hotel', meals: 'Breakfast & Dinner', image: '/images/agra_fort.jpg', timeOfDay: 'Full Day', approxDuration: '7 Hours' },
+      { day: 2, title: 'Delhi to Agra & Agra Fort', description: 'Drive to Agra on the Yamuna Expressway (about 230 km, 3.5 to 4 hours); visit Agra Fort and Mehtab Bagh at sunset.', stay: 'Agra Hotel', meals: 'Breakfast & Dinner', image: '/images/agra_fort.jpg', timeOfDay: 'Full Day', approxDuration: '7 Hours' },
       { day: 3, title: 'Sunrise Taj Mahal & Drive to Jaipur', description: 'Sunrise at Taj Mahal; drive to Jaipur via Fatehpur Sikri.', stay: 'Jaipur Hotel', meals: 'Breakfast & Dinner', image: '/images/taj_mahal_sunrise.jpg', timeOfDay: 'Sunrise & Highway', approxDuration: '8 Hours' },
       { day: 4, title: 'Jaipur Palaces & Amer Fort', description: 'Explore Amer Fort, Jal Mahal, City Palace, and Hawa Mahal.', stay: 'Jaipur Hotel', meals: 'Breakfast & Dinner', image: '/images/hawa_mahal_jaipur.jpg', timeOfDay: 'Full Day', approxDuration: '7 Hours' },
       { day: 5, title: 'Jaipur to Udaipur (Drive or short flight)', description: 'Scenic drive to Udaipur via Pushkar or Ajmer; evening lakeside stroll.', stay: 'Udaipur Lakeview Hotel', meals: 'Breakfast & Dinner', image: '/images/day3_pushkar_ghats.jpg', timeOfDay: 'Scenic Travel', approxDuration: '6 Hours' },
       { day: 6, title: 'Regal Udaipur Sightseeing & Lake Boat Cruise', description: 'City Palace, Jagdish Temple, Saheliyon Ki Bari, and Lake Pichola boat cruise.', stay: 'Udaipur Lakeview Hotel', meals: 'Breakfast & Dinner', image: '/images/udaipur_lake_palace.jpg', timeOfDay: 'Full Day', approxDuration: '6 Hours' },
-      { day: 7, title: 'Departure from Udaipur', description: 'Breakfast; drop-off at Udaipur Airport (UDR) for your connecting flight.', meals: 'Breakfast', image: '/images/royal_heritage_haveli.jpg', timeOfDay: 'Morning Departure', approxDuration: 'Transfer' }
+      { day: 7, title: 'Departure from Udaipur', description: 'Breakfast; drop-off at Udaipur Airport (UDR) for your connecting flight.', stay: 'No overnight stay (departure from Udaipur)', meals: 'Breakfast', image: '/images/royal_heritage_haveli.jpg', timeOfDay: 'Morning Departure', approxDuration: 'Transfer' }
     ],
     inclusions: ['6 Nights hotel stays with breakfast and dinners', 'All intercity private transportation', 'Local monument guides', 'Lake Pichola boat cruise', 'Meet & assist on arrival and departure at the airport or railway station', 'Dedicated tour escort / trip coordinator who manages hotel check-ins, guides and timings for you'],
     exclusions: ['Airfare', 'Monument entry tickets', 'Personal expenses'],
@@ -602,7 +607,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
     durationNights: 7,
     startingPrice: 'Quote on Request',
     priceNote: 'Includes Varanasi Ganga Aarti boat cruise and private chauffeur throughout',
-    overview: 'From the architectural brilliance of the Mughals and Rajputs to the eternal spiritual soul of Hinduism along the sacred River Ganges in Varanasi. Witness ancient rituals, evening Ganga Aarti, and sunrise boat rides along the historic bathing ghats.',
+    overview: 'An 8-day, 7-night private tour that combines the Golden Triangle with Varanasi on the River Ganges. The first four days follow the classic route: Delhi, then Agra (about 230 km, 3.5 to 4 hours on the Yamuna Expressway) for the Taj Mahal at sunrise, Fatehpur Sikri and Jaipur. On Day 5 you travel back towards Delhi and take a flight or train to Varanasi. There you spend 3 nights: the evening Ganga Aarti at Dashashwamedh Ghat, a sunrise boat ride past the bathing ghats, and a trip to Sarnath, where the Buddha gave his first sermon. The tour ends at Varanasi Airport.',
     idealFor: 'Culture seekers, spiritual explorers, photographers, and experiential travellers.',
     highlights: [
       'Taj Mahal sunrise & Amer Fort private guided tours',
@@ -612,13 +617,13 @@ export const TOUR_PACKAGES: TourPackage[] = [
     ],
     itinerary: [
       { day: 1, title: 'Arrival in Delhi', description: 'Airport pickup, explore New Delhi monuments.', stay: 'Delhi Hotel', meals: 'Dinner', image: '/images/delhi_qutub_minar.jpg', timeOfDay: 'Afternoon', approxDuration: '4 Hours' },
-      { day: 2, title: 'Delhi to Agra', description: 'Agra Fort and Mehtab Bagh sunset.', stay: 'Agra Hotel', meals: 'Breakfast & Dinner', image: '/images/agra_fort.jpg', timeOfDay: 'Full Day', approxDuration: '7 Hours' },
+      { day: 2, title: 'Delhi to Agra', description: 'Drive to Agra on the Yamuna Expressway (about 230 km, 3.5 to 4 hours). Agra Fort and sunset at Mehtab Bagh.', stay: 'Agra Hotel', meals: 'Breakfast & Dinner', image: '/images/agra_fort.jpg', timeOfDay: 'Full Day', approxDuration: '7 Hours' },
       { day: 3, title: 'Taj Mahal Sunrise to Jaipur', description: 'Sunrise Taj Mahal, Fatehpur Sikri visit, drive to Jaipur.', stay: 'Jaipur Hotel', meals: 'Breakfast & Dinner', image: '/images/taj_mahal_sunrise.jpg', timeOfDay: 'Sunrise & Travel', approxDuration: '8 Hours' },
       { day: 4, title: 'Jaipur Sightseeing', description: 'Amer Fort, City Palace, Hawa Mahal.', stay: 'Jaipur Hotel', meals: 'Breakfast & Dinner', image: '/images/amber_fort_jaipur.jpg', timeOfDay: 'Full Day', approxDuration: '7 Hours' },
       { day: 5, title: 'Jaipur to Delhi & Flight/Train to Varanasi', description: 'Transfer to airport/railway station for transit to Varanasi.', stay: 'Varanasi Heritage Hotel', meals: 'Breakfast & Dinner', image: '/images/delhi_humayun_tomb.jpg', timeOfDay: 'Transit Day', approxDuration: 'Flight/Train' },
       { day: 6, title: 'Varanasi Ghats & Evening Ganga Aarti', description: 'Walk through narrow ancient alleys, silk weaving centers, and evening Grand Aarti at Dashashwamedh Ghat.', stay: 'Varanasi Heritage Hotel', meals: 'Breakfast & Dinner', image: '/images/varanasi_ganga_aarti.jpg', timeOfDay: 'Evening Aarti', approxDuration: '5 Hours' },
       { day: 7, title: 'Sunrise Ganges Boat Ride & Sarnath Excursion', description: 'Dawn boat ride on Ganges, afternoon tour of Sarnath Buddhist stupas and museum.', stay: 'Varanasi Heritage Hotel', meals: 'Breakfast & Dinner', image: '/images/varanasi_ganga_aarti.jpg', timeOfDay: 'Dawn 05:30 AM', approxDuration: '6 Hours' },
-      { day: 8, title: 'Varanasi Departure', description: 'Airport drop-off for flight to Delhi or onward home destination.', meals: 'Breakfast', image: '/images/varanasi_ganga_aarti.jpg', timeOfDay: 'Morning Departure', approxDuration: 'Transfer' }
+      { day: 8, title: 'Varanasi Departure', description: 'Airport drop-off for flight to Delhi or onward home destination.', stay: 'No overnight stay (departure from Varanasi)', meals: 'Breakfast', image: '/images/varanasi_ganga_aarti.jpg', timeOfDay: 'Morning Departure', approxDuration: 'Transfer' }
     ],
     inclusions: ['7 Nights accommodation in 3/4 Star verified hotels', 'Daily breakfast & dinner', 'Private AC vehicle throughout', 'Sunrise Ganges boat ride', 'Local guides', 'Meet & assist on arrival and departure at the airport or railway station', 'Dedicated tour escort / trip coordinator who manages hotel check-ins, guides and timings for you'],
     exclusions: ['Monument tickets', 'Personal shopping and gratuities'],
@@ -645,11 +650,11 @@ export const TOUR_PACKAGES: TourPackage[] = [
     durationNights: 0,
     startingPrice: 'Quote on Request',
     priceNote: 'Private door-to-door AC car from Delhi NCR with licensed monument guide',
-    overview: 'The quintessential one-day journey from Delhi to Agra. Depart early morning in comfort via the Yamuna Expressway to witness the ethereal beauty of the Taj Mahal in the peaceful morning light, followed by Agra Fort, marble inlay crafts, and optional sunset at Mehtab Bagh.',
+    overview: 'A one-day private trip from Delhi to Agra and back. Your driver collects you anywhere in Delhi, Noida or Gurugram at about 3:00 AM for sunrise at the Taj Mahal, or 6:00 AM for a standard morning visit. Agra is about 230 km away, 3.5 to 4 hours each way on the Yamuna Expressway. In Agra a licensed guide takes you round the Taj Mahal and Agra Fort, with a stop at a marble-inlay workshop and an optional view of the Taj from Mehtab Bagh. You are back in Delhi between about 8:30 and 9:30 PM. The Taj Mahal is closed on Fridays.',
     idealFor: 'Business travellers with a free day in Delhi, transit passengers, and day-trippers.',
     highlights: [
       'Early 3:00 AM or 6:00 AM hotel/airport pickup in Delhi NCR in private air-conditioned car',
-      'Smooth transit via the 6-lane Yamuna Expressway (approx. 3.5 hours)',
+      'About 230 km each way on the 6-lane Yamuna Expressway (3.5 to 4 hours)',
       'Skip-the-line entrance assistance and guided Taj Mahal exploration',
       'Guided tour of Agra Fort, the royal seat of Mughal emperors',
       'Lunch at an authentic Mughlai restaurant (optional add-on)',
@@ -660,6 +665,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
         day: 1,
         title: 'Complete Day Itinerary: Delhi to Agra & Back',
         description: '03:00 AM (for sunrise) or 06:00 AM (standard morning): Chauffeur picks you up from your hotel or Delhi Airport. Smooth drive along Yamuna Expressway. 06:30 AM/09:30 AM: Meet your licensed Agra tour guide and enter the Taj Mahal. Spend 2.5 hours exploring the main mausoleum, gardens, and reflecting pool. 11:30 AM: Visit the historic Agra Fort. 01:30 PM: Enjoy traditional Mughlai cuisine. 03:00 PM: Discover the traditional art of Pietra Dura marble inlay. 04:30 PM: Optional view of the Taj Mahal from Mehtab Bagh across the river. 05:30 PM: Relax on the return drive to Delhi, arriving between 08:30 PM and 09:30 PM.',
+        stay: 'No overnight stay (same-day return to Delhi)',
         meals: 'Bottled water included in car',
         image: '/images/taj_mahal_sunrise.jpg',
         timeOfDay: '03:00 AM to 09:30 PM',
@@ -690,7 +696,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
     ],
     isFeatured: true,
     isOffer: true,
-    offerTag: 'Top Same Day'
+    offerTag: 'Same-Day Trip'
   },
   {
     id: 'agra-02',
@@ -704,7 +710,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
     durationNights: 1,
     startingPrice: 'Quote on Request',
     priceNote: 'Includes 4-star Agra hotel stay and sunrise Taj Mahal entrance assistance',
-    overview: 'A relaxed two-day immersion into Agra’s Mughal legacy. Visit the Taj Mahal at sunrise without the rush of a day trip, explore the red sandstone courts of Agra Fort, the Baby Taj (Itmad-ud-Daulah), and the ghost city of Fatehpur Sikri.',
+    overview: 'A 2-day, 1-night private tour from Delhi to Agra, for travellers who want the Taj Mahal at sunrise without a 3:00 AM start. On Day 1 you drive to Agra (about 230 km, 3.5 to 4 hours on the Yamuna Expressway), then see Agra Fort, the Baby Taj (Itmad-ud-Daulah) and sunset over the Taj from Mehtab Bagh. You stay one night in a 4-star hotel in Agra. On Day 2 you visit the Taj Mahal at sunrise, return to the hotel for breakfast, see Fatehpur Sikri, and drive back to Delhi for an evening drop-off. Plan the dates so Day 2 is not a Friday, when the Taj Mahal is closed.',
     idealFor: 'Travellers who prefer unhurried sightseeing, photography, and fine dining.',
     highlights: [
       'Leisurely 2-day itinerary avoiding long same-day highway rush',
@@ -716,7 +722,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
       {
         day: 1,
         title: 'Delhi to Agra, Agra Fort & Sunset at Mehtab Bagh',
-        description: 'Morning pickup from Delhi. Arrive in Agra around noon and check into hotel. Afternoon visit to the grand Agra Fort and the exquisite tomb of Itmad-ud-Daulah (Baby Taj). Watch the sun set behind the Taj Mahal from Mehtab Bagh.',
+        description: 'Morning pickup from Delhi and drive to Agra on the Yamuna Expressway (about 230 km, 3.5 to 4 hours). Arrive in Agra around noon and check into hotel. Afternoon visit to the grand Agra Fort and the exquisite tomb of Itmad-ud-Daulah (Baby Taj). Watch the sun set behind the Taj Mahal from Mehtab Bagh.',
         stay: '4-Star Agra Hotel',
         meals: 'Dinner included',
         image: '/images/agra_fort.jpg',
@@ -726,7 +732,8 @@ export const TOUR_PACKAGES: TourPackage[] = [
       {
         day: 2,
         title: 'Taj Mahal Sunrise, Fatehpur Sikri & Return to Delhi',
-        description: 'Witness sunrise at the Taj Mahal. Return to hotel for breakfast. Check out and drive to the magnificent abandoned Mughal city of Fatehpur Sikri. Return to Delhi by evening.',
+        description: 'Visit the Taj Mahal at sunrise with your guide. Return to the hotel for breakfast, check out and drive to Fatehpur Sikri, Emperor Akbar’s abandoned sandstone capital. Then drive back to Delhi (about 4 to 5 hours) for drop-off at your hotel, the airport or your home in the evening.',
+        stay: 'No overnight stay (return to Delhi and drop-off)',
         meals: 'Breakfast included',
         image: '/images/taj_mahal_hero.jpg',
         timeOfDay: 'Sunrise & Afternoon',
@@ -757,7 +764,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
     durationNights: 0,
     startingPrice: 'Quote on Request',
     priceNote: 'Dedicated private AC car with experienced city chauffeur',
-    overview: 'Uncover the two contrasting souls of India’s historic capital: the narrow bustling alleys, Mughal mosques, and spice aromas of Old Delhi, juxtaposed against the wide tree-lined avenues, British colonial monuments, and lush gardens of New Delhi.',
+    overview: 'A full-day private tour of Delhi, about 8 to 9 hours, with pick-up and drop-off anywhere in Delhi, Noida or Gurugram. The morning covers Old Delhi: Jama Masjid, a cycle-rickshaw ride through Chandni Chowk, the Red Fort from outside and Raj Ghat. After lunch you see New Delhi: India Gate and the government buildings along Kartavya Path, Humayun’s Tomb and the Qutub Minar. The tour includes the car, driver, fuel, parking and the rickshaw ride. A licensed guide can be added on request.',
     idealFor: 'Transit travelers, solo explorers, families, and history enthusiasts.',
     highlights: [
       'Jama Masjid — India’s largest 17th-century congregational mosque',
@@ -771,7 +778,8 @@ export const TOUR_PACKAGES: TourPackage[] = [
       {
         day: 1,
         title: 'Full Day Capital Heritage Itinerary',
-        description: '09:00 AM: Pickup from your hotel/airport. 09:30 AM: Explore Jama Masjid and take a rickshaw ride through Chandni Chowk and Dariba Kalan. 11:30 AM: Drive past Red Fort and visit Raj Ghat. 12:30 PM: Lunch at a curated North Indian restaurant. 01:45 PM: Drive down the ceremonial Rajpath past India Gate, Rashtrapati Bhavan (Presidential Palace), and Parliament. 03:00 PM: Walk the Mughal gardens of Humayun’s Tomb. 04:30 PM: Marvel at the intricate carving of Qutub Minar and the rust-free Iron Pillar. 06:00 PM: Drop off back at hotel.',
+        description: '09:00 AM: Pickup from your hotel/airport. 09:30 AM: Explore Jama Masjid and take a rickshaw ride through Chandni Chowk and Dariba Kalan. 11:30 AM: Drive past Red Fort and visit Raj Ghat. 12:30 PM: Lunch at a curated North Indian restaurant. 01:45 PM: Drive down Kartavya Path (formerly Rajpath) past India Gate, Rashtrapati Bhavan (Presidential Palace), and Parliament. 03:00 PM: Walk the Mughal gardens of Humayun’s Tomb. 04:30 PM: Marvel at the intricate carving of Qutub Minar and the rust-free Iron Pillar. 06:00 PM: Drop off back at hotel.',
+        stay: 'No overnight stay (drop-off at your hotel)',
         meals: 'Bottled water provided',
         image: '/images/delhi_qutub_minar.jpg',
         timeOfDay: '09:00 AM to 06:00 PM',
@@ -811,7 +819,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
     durationNights: 0,
     startingPrice: 'Quote on Request',
     priceNote: 'Private AC car via express corridor with experienced chauffeur',
-    overview: 'Experience the magic of Rajasthan’s Pink City in a single action-packed day trip from Delhi via the high-speed Delhi-Mumbai Expressway. Visit the grand Amer Fort, see the floating Jal Mahal, photograph the iconic Hawa Mahal, and enjoy royal Rajasthani hospitality.',
+    overview: 'A one-day private trip from Delhi to Jaipur and back, about 14 hours door to door. Your driver collects you at about 5:00 AM in Delhi or Gurugram and takes the Delhi–Mumbai Expressway, reaching Amber Fort at around 9:30 AM after a breakfast stop. With a licensed local guide you see Amber Fort, Jal Mahal (a photo stop), the City Palace, Jantar Mantar and Hawa Mahal, with time for a Rajasthani thali lunch. You are back in Delhi at around 9:30 PM. It is a long day; if you have more time, a night in Jaipur makes it easier.',
     idealFor: 'Travellers short on time wanting to experience Rajasthan without booking multiple hotel nights.',
     highlights: [
       'Early 5:00 AM private pickup from Delhi/Gurgaon',
@@ -825,6 +833,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
         day: 1,
         title: 'Delhi to Jaipur Express Day Trip',
         description: '05:00 AM: Chauffeur picks you up from Delhi NCR. 08:30 AM: Breakfast stop at clean highway food court. 09:30 AM: Arrive in Amer Fort, Jaipur; explore courtyards and Sheesh Mahal. 12:30 PM: Photo stop at Jal Mahal. 01:30 PM: Traditional Rajasthani thali lunch. 02:45 PM: Visit City Palace and Jantar Mantar. 04:30 PM: Photograph Hawa Mahal from Wind View Cafe. 05:30 PM: Relax on the return drive to Delhi, arriving around 09:30 PM.',
+        stay: 'No overnight stay (same-day return to Delhi)',
         meals: 'Chilled water bottles in car',
         image: '/images/hawa_mahal_jaipur.jpg',
         timeOfDay: '05:00 AM to 09:30 PM',
@@ -853,7 +862,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
     durationNights: 0,
     startingPrice: 'Quote on Request',
     priceNote: 'Private AC car covering Mathura birthplace and Vrindavan evening Aarti',
-    overview: 'Visit the sacred birthplace of Lord Krishna in Mathura and the ancient transcendental temple town of Vrindavan. Attend temple aartis, stroll sacred parikramas, and witness the famous Banke Bihari and Prem Mandir evening illuminations.',
+    overview: 'A one-day private trip from Delhi to Mathura and Vrindavan, the two towns most closely linked with Lord Krishna. Mathura is about 180 km from Delhi, roughly 2.5 to 3 hours each way on the Yamuna Expressway. In Mathura you visit the Shri Krishna Janmasthan complex and Dwarkadhish Temple. In Vrindavan you see the ISKCON temple, Banke Bihari Temple and the evening lights at Prem Mandir. Many temples close their inner shrines from about midday to 4:00 PM, so the day is planned around those hours. You are back in Delhi by about 10:00 PM.',
     idealFor: 'Spiritual pilgrims, families, and devotees seeking a soulful one-day journey from Delhi.',
     highlights: [
       'Krishna Janmabhoomi Temple Complex in Mathura',
@@ -866,6 +875,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
         day: 1,
         title: 'Sacred Braj Pilgrimage Itinerary',
         description: '06:00 AM: Pickup in Delhi NCR. Drive along Yamuna Expressway (2.5 hours). 08:30 AM: Arrive in Mathura, visit Shri Krishna Janmasthan and Dwarkadhish Temple. 12:00 PM: Move to Vrindavan; visit ISKCON Temple and taste authentic Mathura ke peda. 04:30 PM: Darshan at Banke Bihari Temple. 06:30 PM: Evening light show at Prem Mandir. 07:30 PM: Return drive to Delhi, arriving by 10:00 PM.',
+        stay: 'No overnight stay (same-day return to Delhi)',
         meals: 'Mineral water in car',
         image: '/images/mathura_vrindavan.jpg',
         timeOfDay: '06:00 AM to 10:00 PM',
@@ -921,7 +931,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
       {
         day: 2,
         title: 'Delhi to Agra, Agra Fort & Mehtab Bagh',
-        description: 'Drive to Agra on the Yamuna Expressway (about 3.5 to 4 hours). Afternoon guided visit to Agra Fort, then sunset at Mehtab Bagh across the Yamuna river from the Taj Mahal. Please note the Taj Mahal is closed on Fridays, so we plan the dates so that your sunrise visit on Day 3 does not fall on a Friday.',
+        description: 'Drive to Agra on the Yamuna Expressway (about 230 km, 3.5 to 4 hours). Afternoon guided visit to Agra Fort, then sunset at Mehtab Bagh across the Yamuna river from the Taj Mahal. Please note the Taj Mahal is closed on Fridays, so we plan the dates so that your sunrise visit on Day 3 does not fall on a Friday.',
         stay: 'Hotel, Agra',
         meals: 'Breakfast & Dinner',
         image: '/images/agra_fort.jpg',
@@ -972,6 +982,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
         day: 7,
         title: 'Jaipur to Delhi & Departure',
         description: 'After breakfast, drive back to Delhi (about 5 to 6 hours depending on traffic). Drop at Delhi Airport for your onward flight or at your Delhi hotel.',
+        stay: 'No overnight stay (drop-off in Delhi)',
         meals: 'Breakfast included',
         image: '/images/delhi_qutub_minar.jpg',
         timeOfDay: 'Morning Drive',

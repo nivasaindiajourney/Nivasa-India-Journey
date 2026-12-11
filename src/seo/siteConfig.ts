@@ -26,7 +26,7 @@ export const BUSINESS = {
   geo: { latitude: '', longitude: '' }, // from Google Maps, 5 decimals
   googleMapsUrl: 'https://share.google/BTWTdtsWmWBy6bXes', // Google Business Profile
   /** Public profile URLs: Google Business Profile, TripAdvisor, Instagram, Facebook, YouTube, LinkedIn… */
-  sameAs: ['https://share.google/BTWTdtsWmWBy6bXes'] as string[],
+  sameAs: ['https://share.google/BTWTdtsWmWBy6bXes', 'https://www.instagram.com/nivasaindiajourney/'] as string[],
   /** Registrations you actually hold, shown in the footer and About page. */
   credentials: {
     gstin: '09JOTPS7627B1Z5',

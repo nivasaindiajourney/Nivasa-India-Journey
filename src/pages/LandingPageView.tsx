@@ -4,6 +4,9 @@ import { ArrowRight, Check, MessageCircle, Phone, ShieldCheck, Clock, CheckCircl
 import type { LandingPage } from '../data/types';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { MarkdownContent } from '../components/MarkdownContent';
+import { alternatesFor } from '../seo/hreflang';
+
+const LANG_NAME: Record<string, string> = { en: 'English', fr: 'Français', de: 'Deutsch' };
 
 interface LandingPageViewProps {
   page: LandingPage;
@@ -59,6 +62,8 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({ page, onOpenEn
   }, [page.slug]);
 
   const t = UI[page.lang ?? 'en'];
+  // Visible links to this page in the other languages (same groups as the hreflang tags)
+  const languageLinks = alternatesFor(`/${page.slug}`).filter(a => a.hreflang !== 'x-default');
 
   const crumbs = [
     ...(page.parent ? [{ label: page.parent.name, href: page.parent.path }] : []),
@@ -104,12 +109,29 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({ page, onOpenEn
         <img
           src={page.image}
           alt={page.imageAlt}
+          width={1200}
+          height={800}
           fetchPriority="high"
           decoding="async"
           className="absolute inset-0 w-full h-full object-cover opacity-45"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#4d0012]/80 to-transparent" />
         <div className="relative max-w-6xl mx-auto px-4 sm:px-8 py-12 sm:py-16 space-y-4">
+          {languageLinks.length > 1 && (
+            <nav aria-label="Language" className="flex flex-wrap gap-2 text-xs">
+              {languageLinks.map(a =>
+                a.hreflang === (page.lang ?? 'en') ? (
+                  <span key={a.hreflang} aria-current="page" className="px-2 py-0.5 rounded bg-white/20 font-semibold">
+                    {LANG_NAME[a.hreflang]}
+                  </span>
+                ) : (
+                  <Link key={a.hreflang} to={a.path} hrefLang={a.hreflang} lang={a.hreflang} className="px-2 py-0.5 rounded bg-black/30 hover:bg-black/50 underline">
+                    {LANG_NAME[a.hreflang]}
+                  </Link>
+                )
+              )}
+            </nav>
+          )}
           <span className="inline-block text-xs font-medium uppercase tracking-widest text-[#DFCA95] bg-black/40 px-3 py-1 rounded-full border border-[#DFCA95]/30">
             {page.kicker}
           </span>

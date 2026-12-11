@@ -47,9 +47,19 @@ export const normalizePath = (p: string): string => {
 const clip = (text: string, max: number): string => {
   const clean = text.replace(/\s+/g, ' ').trim();
   if (clean.length <= max) return clean;
+  // Prefer ending on a whole sentence, so search snippets don't stop mid-sentence with "…"
+  const head = clean.slice(0, max);
+  const sentenceEnd = Math.max(head.lastIndexOf('. '), head.lastIndexOf('! '), head.lastIndexOf('? '));
+  if (sentenceEnd >= max * 0.55) return head.slice(0, sentenceEnd + 1);
   const cut = clean.slice(0, max - 1);
   const lastSpace = cut.lastIndexOf(' ');
   return (lastSpace > max * 0.6 ? cut.slice(0, lastSpace) : cut).replace(/[,.;:\-–—\s]+$/, '') + '…';
+};
+
+/** "5 Days / 4 Nights" -> "P5D", "1 Day" -> "P1D"; undefined when the duration has no day count. */
+const isoDuration = (duration: string): string | undefined => {
+  const m = duration.match(/(\d+)\s*Days?/i);
+  return m ? `P${m[1]}D` : undefined;
 };
 
 /** "<base> | Nivasa India Journey" when it fits in ~60 chars, then "<base> | Nivasa", otherwise the base alone. */
@@ -99,7 +109,7 @@ export const agencyLd = (): Record<string, unknown> => {
     image: absUrl(DEFAULT_OG_IMAGE),
     telephone: SITE_PHONE,
     email: SITE_EMAIL,
-    priceRange: '₹₹₹',
+    priceRange: '$$$',
     address: {
       '@type': 'PostalAddress',
       ...(a.streetAddress && { streetAddress: a.streetAddress }),
@@ -301,7 +311,13 @@ export const REDIRECTS: Record<string, string> = {
   '/jaisalmer-tour-packages': '/tour-packages/jaisalmer-tour-packages',
   '/ranthambore-tour-packages': '/tour-packages/ranthambore-tour-packages',
   '/golden-triangle-tour-with-udaipur': '/tour-packages/golden-triangle-tour-with-udaipur',
-  '/same-day-agra-tour-from-delhi': '/tour-packages/same-day-agra-tour-from-delhi'
+  '/same-day-agra-tour-from-delhi': '/tour-packages/same-day-agra-tour-from-delhi',
+  // merged duplicates (Golden Triangle pages were competing for the same searches)
+  '/travel-blog/golden-triangle-tour-complete-guide': '/travel-blog/golden-triangle-tour-2027-guide',
+  '/offers/golden-triangle-5d-offer': '/tour-packages/golden-triangle-tour',
+  // language roots
+  '/de': '/de/indien-rundreise',
+  '/fr': '/fr/circuit-inde'
 };
 
 /* ---------- main resolver ---------- */
@@ -334,7 +350,7 @@ export function getMetaForPath(rawPath: string): RouteMeta {
           '@id': `${SITE_URL}/#website`,
           url: SITE_URL,
           name: SITE_NAME,
-          inLanguage: 'en-IN',
+          inLanguage: 'en',
           publisher: { '@id': AGENCY_ID }
         }
       ],
@@ -387,9 +403,12 @@ export function getMetaForPath(rawPath: string): RouteMeta {
         {
           '@context': 'https://schema.org',
           '@type': 'TouristTrip',
+          '@id': `${absUrl(canonicalPath)}#trip`,
           name: tour.title,
           description: tour.overview,
           url: absUrl(canonicalPath),
+          inLanguage: 'en',
+          ...(isoDuration(tour.duration) ? { duration: isoDuration(tour.duration) } : {}),
           image: uniq([tour.featuredImage, ...tour.galleryImages]).slice(0, 4).map(absUrl),
           touristType: tour.categoryLabel,
           provider: providerRef,
@@ -399,7 +418,8 @@ export function getMetaForPath(rawPath: string): RouteMeta {
             itemListElement: tour.itinerary.map(d => ({
               '@type': 'ListItem',
               position: d.day,
-              item: { '@type': 'TouristAttraction', name: `Day ${d.day}: ${d.title}`, description: clip(d.description, 300) }
+              name: `Day ${d.day}: ${d.title}`,
+              description: clip(d.description, 300)
             }))
           },
           ...offerLd(tour.startingPrice, canonicalPath)

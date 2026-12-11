@@ -2,8 +2,15 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Clock, MapPin, Check, ArrowRight, Sparkles, Shield, Car, Hotel, Utensils, Compass, Camera, ZoomIn } from 'lucide-react';
 import { TourPackage } from '../data/types';
-import { ImageLightboxModal, LightboxImage } from './ImageLightboxModal';
+import { ImageLightboxModal, LightboxImage, imageVariant, variantErrorHandler } from './ImageLightboxModal';
 import { priceLabel } from '../lib/price';
+
+/**
+ * Card label: neutral labels only. Ratings/popularity claims ("Top Rated", "Bestseller",
+ * "Most Popular", "Top Same Day"...) are not shown because no verified reviews back them.
+ */
+const RATING_CLAIM = /\b(top|best|bestseller|best[- ]?seller|most popular|popular|rated|no\.?\s*1|#1|award)/i;
+const cardLabel = (tag?: string): string => (tag && !RATING_CLAIM.test(tag) ? tag : 'Private Tour');
 
 interface TourCardProps {
   tour: TourPackage;
@@ -78,16 +85,13 @@ export const TourCard: React.FC<TourCardProps> = ({ tour, onEnquire }) => {
         title="Click to view full screen photo popup"
       >
         <img loading="lazy" decoding="async"
-          src={previewImages[activeImageIndex] || tour.featuredImage}
+          src={imageVariant(previewImages[activeImageIndex] || tour.featuredImage, 'w800')}
           alt={tour.title}
+          width={800}
+          height={600}
           referrerPolicy="no-referrer"
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
-          onError={(e) => {
-            const target = e.target as HTMLImageElement;
-            if (target.src !== '/images/taj_mahal_hero.jpg') {
-              target.src = '/images/taj_mahal_hero.jpg';
-            }
-          }}
+          onError={variantErrorHandler(previewImages[activeImageIndex] || tour.featuredImage, '/images/taj_mahal_hero.jpg')}
         />
 
         {/* Ambient Dark Gradient Scrim */}
@@ -98,7 +102,7 @@ export const TourCard: React.FC<TourCardProps> = ({ tour, onEnquire }) => {
           <div className="flex items-center gap-1.5">
             <span className="bg-[#650018] text-white text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded shadow-sm flex items-center gap-1">
               <Sparkles className="w-3 h-3 text-[#DFCA95]" />
-              {tour.offerTag || (tour.isFeatured ? 'Bestseller' : 'Top Rated')}
+              {cardLabel(tour.offerTag)}
             </span>
             <span className="bg-black/60 backdrop-blur-xs text-white text-[11px] font-medium px-2 py-1 rounded border border-white/20">
               Customizable
@@ -138,7 +142,16 @@ export const TourCard: React.FC<TourCardProps> = ({ tour, onEnquire }) => {
                 title={`Preview photo ${idx + 1}`}
                 aria-label={`Show photo ${idx + 1} of ${tour.title}`}
               >
-                <img loading="lazy" decoding="async" src={img} alt="" className="w-full h-full object-cover" />
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src={imageVariant(img, 'w120')}
+                  alt={lightboxImages[idx]?.title || `${tour.title} photo ${idx + 1}`}
+                  width={20}
+                  height={20}
+                  className="w-full h-full object-cover"
+                  onError={variantErrorHandler(img, '/images/taj_mahal_hero.jpg')}
+                />
               </button>
             ))}
           </div>
@@ -229,12 +242,12 @@ export const TourCard: React.FC<TourCardProps> = ({ tour, onEnquire }) => {
                     title={`Click to view full screen Day ${m.day}: ${m.title}`}
                   >
                     <img loading="lazy" decoding="async"
-                      src={m.image}
+                      src={imageVariant(m.image, 'w120')}
                       alt={m.title}
+                      width={20}
+                      height={20}
                       className="w-5 h-5 rounded object-cover"
-                      onError={(e) => {
-                        (e.target as HTMLImageElement).src = '/images/amber_fort_jaipur.jpg';
-                      }}
+                      onError={variantErrorHandler(m.image, '/images/amber_fort_jaipur.jpg')}
                     />
                     <span className="text-[10px] font-medium text-[#262626] max-w-[90px] truncate">
                       D{m.day}: {m.title}
